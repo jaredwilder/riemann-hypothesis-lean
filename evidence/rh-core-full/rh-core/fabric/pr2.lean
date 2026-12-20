@@ -1,0 +1,17 @@
+import Mathlib
+open Complex
+#print HurwitzZeta.evenKernel
+#print HurwitzZeta.cosKernel
+#check @HurwitzZeta.evenKernel_def
+#check @HurwitzZeta.cosKernel_def
+#check @HurwitzZeta.evenKernel_functional_equation
+#check @HurwitzZeta.evenKernel_eq_cosKernel_of_zero
+#check @HurwitzZeta.completedHurwitzZetaEven₀
+#print HurwitzZeta.completedHurwitzZetaEven₀
+#check @completedRiemannZeta₀
+#check @HurwitzZeta.evenKernel_zero_eq_jacobiTheta
+#check @jacobiTheta_eq_tsum
+#check @WeakFEPair.Λ₀_eq
+#check @HurwitzZeta.hasSum_int_evenKernel₀
+#check @HurwitzZeta.hasSum_int_evenKernel
+#check @HurwitzZeta.evenKernel_pos

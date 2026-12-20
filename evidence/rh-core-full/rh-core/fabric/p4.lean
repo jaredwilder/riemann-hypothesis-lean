@@ -1,0 +1,11 @@
+import Mathlib
+#check @completedRiemannZeta_eq
+#check @riemannZeta_def_of_ne_zero
+#check @differentiable_completedZeta₀
+#check @Complex.Gammaℝ_ne_zero_of_re_pos
+#check @Complex.differentiableAt_Gammaℝ
+#check @Complex.Gammaℝ_def
+#check @Complex.differentiableAt_Gamma
+#check @DifferentiableOn.analyticOnNhd
+#check @IsCompact.exists_bound_of_continuousOn
+#check @Complex.Gammaℝ_one

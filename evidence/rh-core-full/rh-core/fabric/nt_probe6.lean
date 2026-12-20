@@ -1,0 +1,17 @@
+import Mathlib
+open DirichletCharacter
+#check @DirichletCharacter.completedLFunction_one_sub_of_isPrimitive
+#check @DirichletCharacter.IsPrimitive.completedLFunction_one_sub
+#check @DirichletCharacter.differentiable_completedLFunction
+#print DirichletCharacter.gammaFactor
+#check @DirichletCharacter.rootNumber
+#check @DirichletCharacter.rootNumber_ne_zero
+#check @DirichletCharacter.gammaFactor_def
+#check @DirichletCharacter.Even.gammaFactor_def
+#check @DirichletCharacter.Odd.gammaFactor_def
+#check @DirichletCharacter.even_or_odd
+#check @DirichletCharacter.IsPrimitive
+#check @DirichletCharacter.differentiable_completedLFunction_of_ne_one
+#check @DirichletCharacter.completedLFunction_def
+#check @DirichletCharacter.LFunction_eq_completed_div_gammaFactor
+#check @DirichletCharacter.norm_rootNumber

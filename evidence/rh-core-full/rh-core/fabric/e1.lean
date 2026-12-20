@@ -1,0 +1,12 @@
+import Mathlib
+open Complex
+#check @ZetaAsymptotics.term
+#check @ZetaAsymptotics.zeta_limit_aux1
+#check @ZetaAsymptotics.tendsto_riemannZeta_sub_one_div
+#check @riemannZeta_two
+#check @zeta_nat_eq_tsum_of_gt_one
+#check @LSeries_eta
+#check @Complex.tendsto_riemannZeta_sub_one_div
+#check @HurwitzZeta.hurwitzZetaEven
+#check @riemannZeta_neg_nat_eq_bernoulli
+#check @riemannZeta_residue_one

@@ -1,0 +1,13 @@
+import Mathlib
+
+open scoped Real
+
+
+
+
+
+set_option maxHeartbeats 400000 in
+theorem check_me  : ∑ j ∈ Finset.range 2, ((-1 : ℂ) ^ j * (Nat.choose 1 j : ℂ) / riemannZeta (2 + 2 * (j : ℂ))) = 1 / riemannZeta 2 - 1 / riemannZeta 4 := by
+  simp [Finset.sum_range_succ, Nat.choose_zero_right, Nat.choose_succ_self]
+
+#print axioms check_me

@@ -1,0 +1,15 @@
+import Mathlib
+open ZetaAsymptotics
+#print ZetaAsymptotics.term
+#print ZetaAsymptotics.termTSum
+#check @term_nonneg
+#check @term_welldef
+#check @summable_term
+#check @term_sum
+#check @termTSum_one
+#check @zeta_limit_aux2
+#check @term_one
+#check @ZetaAsymptotics.term_sum_one
+#check @zeta_nat_eq_tsum_of_gt_one
+#check @riemannZeta_ofReal
+#check @Complex.ofReal_tsum

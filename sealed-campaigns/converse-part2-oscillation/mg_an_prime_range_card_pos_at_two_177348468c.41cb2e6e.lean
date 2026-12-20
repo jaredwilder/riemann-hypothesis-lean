@@ -1,0 +1,4 @@
+import Mathlib
+
+theorem mg_an_prime_range_card_pos_at_two_177348468c  : 0 < (Finset.filter Nat.Prime (Finset.range 6)).card := by
+  first | (intros; grind) | (intros; nlinarith) | (intros; positivity) | (decide; done) | (norm_num; done) | (simp; done) | (omega; done) | (intros; omega) | (intros; simp_all; done) | (aesop; done)

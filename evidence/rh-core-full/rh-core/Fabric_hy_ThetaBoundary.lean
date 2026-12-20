@@ -1,0 +1,94 @@
+import Mathlib
+
+open Complex
+
+/-- the constant: ∑ over ℤ of exp(-π n² + π n) -/
+noncomputable def hyC : ℝ := ∑' n : ℤ, Real.exp (-Real.pi * (n:ℝ)^2 + Real.pi * n)
+
+lemma hy_term_norm_one (n : ℤ) :
+    ‖jacobiTheta₂_term n (-I/2) I‖ = Real.exp (-Real.pi * (n:ℝ)^2 + Real.pi * n) := by
+  rw [norm_jacobiTheta₂_term]
+  congr 1
+  simp
+  ring
+
+lemma hy_summable_C : Summable (fun n : ℤ => Real.exp (-Real.pi * (n:ℝ)^2 + Real.pi * n)) := by
+  have h : Summable (fun n : ℤ => jacobiTheta₂_term n (-I/2) I) :=
+    (summable_jacobiTheta₂_term_iff _ _).mpr (by simp)
+  have h2 := summable_norm_iff.mpr h
+  simpa [hy_term_norm_one] using h2
+
+lemma hy_int_nonneg (n : ℤ) : (0:ℝ) ≤ (n:ℝ)^2 - n := by
+  have : (0:ℤ) ≤ n^2 - n := by nlinarith [sq_nonneg (n:ℤ), sq_nonneg (n-1)]
+  rcases le_or_gt n 0 with h | h
+  · have h0 : (n:ℝ) ≤ 0 := by exact_mod_cast h
+    nlinarith [sq_nonneg (n:ℝ)]
+  · have h1 : (1:ℝ) ≤ n := by exact_mod_cast h
+    nlinarith
+
+lemma hy_term_bound (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (n : ℤ) :
+    ‖jacobiTheta₂_term n (-I / (2*δ)) (I / δ)‖ ≤ Real.exp (-Real.pi * (n:ℝ)^2 + Real.pi * n) := by
+  rw [norm_jacobiTheta₂_term]
+  apply Real.exp_le_exp.mpr
+  have him1 : (I / (δ:ℂ)).im = 1/δ := by
+    rw [show I / (δ:ℂ) = ((1/δ : ℝ) : ℂ) * I by push_cast; ring]
+    simp
+  have him2 : (-I / (2*(δ:ℂ))).im = -(1/(2*δ)) := by
+    rw [show -I / (2*(δ:ℂ)) = ((-(1/(2*δ)) : ℝ) : ℂ) * I by push_cast; ring]
+    simp
+  rw [him1, him2]
+  have hn := hy_int_nonneg n
+  have hinv : 1 ≤ 1/δ := by rw [le_div_iff₀ hδ]; linarith
+  have e : -Real.pi * (n:ℝ)^2 * (1/δ) - 2 * Real.pi * n * (-(1/(2*δ)))
+      = -(Real.pi * ((n:ℝ)^2 - n)) * (1/δ) := by field_simp; ring
+  rw [e]
+  have hp : 0 ≤ Real.pi * ((n:ℝ)^2 - n) := mul_nonneg Real.pi_pos.le hn
+  nlinarith
+
+lemma hy_theta_dual_bound (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+    ‖jacobiTheta₂ (-I / (2*δ)) (I / δ)‖ ≤ hyC := by
+  have him : 0 < (I / (δ:ℂ)).im := by
+    rw [show I / (δ:ℂ) = ((1/δ : ℝ) : ℂ) * I by push_cast; ring]
+    simp; positivity
+  have hs : Summable (fun n : ℤ => jacobiTheta₂_term n (-I / (2*δ)) (I / δ)) :=
+    (summable_jacobiTheta₂_term_iff _ _).mpr him
+  rw [jacobiTheta₂]
+  calc ‖∑' n : ℤ, jacobiTheta₂_term n (-I / (2*δ)) (I / δ)‖
+      ≤ ∑' n : ℤ, ‖jacobiTheta₂_term n (-I / (2*δ)) (I / δ)‖ :=
+        norm_tsum_le_tsum_norm (summable_norm_iff.mpr hs)
+    _ ≤ hyC := Summable.tsum_le_tsum (fun n => hy_term_bound δ hδ hδ1 n)
+        (summable_norm_iff.mpr hs) hy_summable_C
+
+/-- Theta boundary behaviour at the cusp 1: the alternating theta sum
+    θ₂(1/2, iδ) = ∑ (-1)^n e^{-π n² δ} is O(δ^{-1/2} e^{-π/(4δ)}). -/
+theorem hy_theta_half_bound (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+    ‖jacobiTheta₂ (1/2) (I * δ)‖ ≤ hyC * Real.exp (-Real.pi / (4*δ)) / Real.sqrt δ := by
+  have hδc : (δ:ℂ) ≠ 0 := ofReal_ne_zero.mpr hδ.ne'
+  rw [jacobiTheta₂_functional_equation]
+  have e1 : -I * (I * (δ:ℂ)) = (δ:ℂ) := by
+    have : -I * (I * (δ:ℂ)) = -(I*I) * δ := by ring
+    rw [this, I_mul_I]; ring
+  have e2 : (1/2:ℂ) / (I * δ) = -I / (2*δ) := by
+    field_simp
+    ring_nf
+    rw [I_sq]; ring
+  have e3 : (-1:ℂ) / (I * δ) = I / δ := by
+    field_simp
+    ring_nf
+    rw [I_sq]
+  have e4 : -(Real.pi:ℂ) * I * (1/2)^2 / (I * δ) = ((-Real.pi / (4*δ) : ℝ) : ℂ) := by
+    push_cast
+    field_simp
+    ring
+  rw [e1, e2, e3, e4]
+  have hsq : ‖(δ:ℂ) ^ (1/2:ℂ)‖ = Real.sqrt δ := by
+    rw [norm_cpow_eq_rpow_re_of_pos hδ]
+    simp [Real.sqrt_eq_rpow]
+  rw [norm_mul, norm_mul, norm_div, norm_one, hsq, norm_exp_ofReal]
+  have hb := hy_theta_dual_bound δ hδ hδ1
+  have hsp : 0 < Real.sqrt δ := Real.sqrt_pos.mpr hδ
+  have hE := Real.exp_pos (-Real.pi / (4*δ))
+  rw [div_mul_eq_mul_div, one_mul, div_mul_eq_mul_div, div_le_div_iff_of_pos_right hsp]
+  nlinarith [norm_nonneg (jacobiTheta₂ (-I / (2*δ)) (I / δ))]
+
+#print axioms hy_theta_half_bound

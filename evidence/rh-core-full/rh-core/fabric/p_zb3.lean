@@ -1,0 +1,11 @@
+import Mathlib
+open ArithmeticFunction
+#check @riemannZeta_residue_one
+#check @ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux
+#print ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux
+#check @ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux
+#check @ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux'
+#check @ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux
+#check @ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div
+#check @riemannZeta_sub_one_div
+#check @analyticAt_riemannZeta_sub_one_div

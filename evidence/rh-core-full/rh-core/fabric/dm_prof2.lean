@@ -1,0 +1,757 @@
+import Mathlib
+open Complex
+namespace EM
+theorem zeta_ne_zero_of_main_gt (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1)
+    (h : ‖s‖ * (N:ℝ) ^ (-s.re) / s.re <
+      ‖∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s + (N : ℂ) ^ (1 - s) / (s - 1)‖) :
+    riemannZeta s ≠ 0 := by sorry
+
+/-! ## DMSL rh_boxes: generic N-term Euler–Maclaurin box machinery (oracle/dmsl/rh_boxes.py) -/
+
+noncomputable def rr (n : ℕ) (σ t : ℝ) : ℝ := (n:ℝ)^(-σ) * Real.cos (t * Real.log n)
+noncomputable def ii (n : ℕ) (σ t : ℝ) : ℝ := (n:ℝ)^(-σ) * Real.sin (t * Real.log n)
+noncomputable def SR (N : ℕ) (σ t : ℝ) : ℝ := ∑ k ∈ Finset.range N, rr (k+1) σ t
+noncomputable def SI (N : ℕ) (σ t : ℝ) : ℝ := ∑ k ∈ Finset.range N, ii (k+1) σ t
+noncomputable def PRe (N : ℕ) (σ t : ℝ) : ℝ := (σ-1) * SR N σ t + t * SI N σ t + (N:ℝ) * rr N σ t
+noncomputable def PIm (N : ℕ) (σ t : ℝ) : ℝ := t * SR N σ t - (σ-1) * SI N σ t - (N:ℝ) * ii N σ t
+def critN (N : ℕ) (σ t : ℝ) : Prop :=
+  (σ^2+t^2)*((σ-1)^2+t^2)*((N:ℝ)^(-σ))^2 < σ^2*(PRe N σ t^2 + PIm N σ t^2)
+def ZC (σ t : ℝ) : Prop := ∃ N : ℕ, 1 ≤ N ∧ critN N σ t
+
+theorem ncpow_eq (n : ℕ) (hn : 0 < n) (s : ℂ) :
+    ((n:ℂ))^(-s) = ⟨rr n s.re s.im, -ii n s.re s.im⟩ := by
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  have hne : (n:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
+  rw [Complex.cpow_def_of_ne_zero hne]
+  have hre : (Complex.log (n:ℂ)).re = Real.log n := by
+    rw [Complex.log_re]; simp
+  have him : (Complex.log (n:ℂ)).im = 0 := by
+    rw [Complex.log_im]; simpa using Complex.arg_ofReal_of_nonneg hn'.le
+  unfold rr ii
+  rw [Real.rpow_def_of_pos hn']
+  apply Complex.ext
+  · simp [Complex.exp_re, hre, him, mul_comm]
+  · simp [Complex.exp_im, hre, him, mul_comm]
+
+theorem term_re (k : ℕ) (s : ℂ) : (1 / ((k:ℂ) + 1) ^ s).re = rr (k+1) s.re s.im := by
+  have e : ((k:ℂ) + 1) = (((k+1:ℕ)):ℂ) := by push_cast; ring
+  rw [e, one_div, ← Complex.cpow_neg, ncpow_eq (k+1) (by omega) s]
+
+theorem term_im (k : ℕ) (s : ℂ) : (1 / ((k:ℂ) + 1) ^ s).im = -ii (k+1) s.re s.im := by
+  have e : ((k:ℂ) + 1) = (((k+1:ℕ)):ℂ) := by push_cast; ring
+  rw [e, one_div, ← Complex.cpow_neg, ncpow_eq (k+1) (by omega) s]
+
+theorem zeta_ne_zero_crit (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1)
+    (hC : critN N s.re s.im) : riemannZeta s ≠ 0 := by
+  apply zeta_ne_zero_of_main_gt N hN s h0 h1
+  have hu : s - 1 ≠ 0 := sub_ne_zero.2 h1
+  have hN0 : 0 < N := by omega
+  have hNe : (N:ℂ) ≠ 0 := by exact_mod_cast hN0.ne'
+  set S : ℂ := ∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s with hS
+  set P : ℂ := (s-1) * S + (N:ℂ) * (N:ℂ)^(-s) with hP
+  have hX : S + (N : ℂ) ^ (1 - s) / (s - 1) = P / (s-1) := by
+    rw [hP, Complex.cpow_sub _ _ hNe, Complex.cpow_one, Complex.cpow_neg]
+    field_simp
+  have hSre : S.re = SR N s.re s.im := by
+    rw [hS, Complex.re_sum]; unfold SR; exact Finset.sum_congr rfl (fun k _ => term_re k s)
+  have hSim : S.im = -SI N s.re s.im := by
+    rw [hS, Complex.im_sum]; unfold SI; rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl (fun k _ => term_im k s)
+  have hw := ncpow_eq N hN0 s
+  have hPre : P.re = PRe N s.re s.im := by
+    rw [hP, hw]
+    simp only [Complex.add_re, Complex.mul_re, Complex.sub_re, Complex.sub_im, Complex.one_re,
+      Complex.one_im, Complex.natCast_re, Complex.natCast_im, hSre, hSim]
+    unfold PRe; ring
+  have hPim : P.im = PIm N s.re s.im := by
+    rw [hP, hw]
+    simp only [Complex.add_im, Complex.mul_im, Complex.sub_re, Complex.sub_im, Complex.one_re,
+      Complex.one_im, Complex.natCast_re, Complex.natCast_im, hSre, hSim]
+    unfold PIm; ring
+  rw [hX, norm_div]
+  have hun : 0 < ‖s - 1‖ := norm_pos_iff.2 hu
+  rw [div_lt_div_iff₀ h0 hun]
+  apply lt_of_pow_lt_pow_left₀ 2 (by positivity)
+  have hQ : ‖P‖^2 = PRe N s.re s.im ^2 + PIm N s.re s.im ^2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply, hPre, hPim]; ring
+  have hs2 : ‖s‖^2 = s.re^2 + s.im^2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]; ring
+  have hu2 : ‖s - 1‖^2 = (s.re-1)^2 + s.im^2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring
+  have : (‖s‖ * (N:ℝ) ^ (-s.re) * ‖s - 1‖)^2
+      = (s.re^2 + s.im^2) * ((s.re-1)^2 + s.im^2) * ((N:ℝ)^(-s.re))^2 := by
+    rw [mul_pow, mul_pow, hs2, hu2]; ring
+  rw [this, mul_pow, hQ]
+  unfold critN at hC
+  linarith
+
+theorem rr_neg (n : ℕ) (σ t : ℝ) : rr n σ (-t) = rr n σ t := by
+  unfold rr; rw [neg_mul, Real.cos_neg]
+theorem ii_neg (n : ℕ) (σ t : ℝ) : ii n σ (-t) = -ii n σ t := by
+  unfold ii; rw [neg_mul, Real.sin_neg]; ring
+theorem SR_neg (N : ℕ) (σ t : ℝ) : SR N σ (-t) = SR N σ t := by
+  unfold SR; exact Finset.sum_congr rfl (fun k _ => rr_neg _ _ _)
+theorem SI_neg (N : ℕ) (σ t : ℝ) : SI N σ (-t) = -SI N σ t := by
+  unfold SI; rw [← Finset.sum_neg_distrib]; exact Finset.sum_congr rfl (fun k _ => ii_neg _ _ _)
+theorem crit_neg {N : ℕ} {σ t : ℝ} (h : critN N σ t) : critN N σ (-t) := by
+  unfold critN PRe PIm at *
+  rw [SR_neg, SI_neg, rr_neg, ii_neg]
+  exact lt_of_eq_of_lt (by ring) (lt_of_lt_of_eq h (by ring))
+
+theorem zeta_of_ZC (s : ℂ) (h0 : 0 < s.re) (h1 : s.re < 1) (h : ZC s.re |s.im|) :
+    riemannZeta s ≠ 0 := by
+  obtain ⟨N, hN, hC⟩ := h
+  have hs1 : s ≠ 1 := by rintro rfl; simp at h1
+  apply zeta_ne_zero_crit N hN s h0 hs1
+  rcases abs_cases s.im with ⟨he, _⟩ | ⟨he, _⟩
+  · rw [he] at hC; exact hC
+  · rw [he] at hC; have := crit_neg hC; rwa [neg_neg] at this
+
+theorem iadd (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : lo ≤ a + c ∧ b + d ≤ hi) : lo ≤ x + y ∧ x + y ≤ hi :=
+  ⟨by linarith [hx.1, hy.1, h.1], by linarith [hx.2, hy.2, h.2]⟩
+theorem isub (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : lo ≤ a - d ∧ b - c ≤ hi) : lo ≤ x - y ∧ x - y ≤ hi :=
+  ⟨by linarith [hx.1, hy.2, h.1], by linarith [hx.2, hy.1, h.2]⟩
+theorem icmul (lo hi c : ℝ) (hc : 0 ≤ c) {x a b : ℝ} (hx : a ≤ x ∧ x ≤ b)
+    (h : lo ≤ c * a ∧ c * b ≤ hi) : lo ≤ c * x ∧ c * x ≤ hi :=
+  ⟨le_trans h.1 (mul_le_mul_of_nonneg_left hx.1 hc), le_trans (mul_le_mul_of_nonneg_left hx.2 hc) h.2⟩
+theorem imul_nn (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : 0 ≤ a ∧ 0 ≤ c ∧ lo ≤ a * c ∧ b * d ≤ hi) : lo ≤ x * y ∧ x * y ≤ hi := by
+  obtain ⟨h0, h1, h2, h3⟩ := h
+  constructor
+  · exact le_trans h2 (mul_le_mul hx.1 hy.1 h1 (by linarith [hx.1]))
+  · exact le_trans (mul_le_mul hx.2 hy.2 (by linarith [hy.1]) (by linarith [hx.1, hx.2])) h3
+theorem imul_px (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : 0 ≤ a ∧ lo ≤ a*c ∧ lo ≤ b*c ∧ a*d ≤ hi ∧ b*d ≤ hi) : lo ≤ x * y ∧ x * y ≤ hi := by
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hy1, hy2⟩ := hy
+  obtain ⟨h0, g1, g2, g3, g4⟩ := h
+  have hx0 : 0 ≤ x := le_trans h0 hx1
+  have e1 : x*c ≤ x*y := mul_le_mul_of_nonneg_left hy1 hx0
+  have e2 : x*y ≤ x*d := mul_le_mul_of_nonneg_left hy2 hx0
+  constructor
+  · rcases le_total 0 c with hc | hc
+    · have := mul_le_mul_of_nonneg_right hx1 hc; linarith
+    · have := mul_le_mul_of_nonpos_right hx2 hc; linarith
+  · rcases le_total 0 d with hd | hd
+    · have := mul_le_mul_of_nonneg_right hx2 hd; linarith
+    · have := mul_le_mul_of_nonpos_right hx1 hd; linarith
+theorem imul_py (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : 0 ≤ c ∧ lo ≤ a*c ∧ lo ≤ a*d ∧ b*c ≤ hi ∧ b*d ≤ hi) : lo ≤ x * y ∧ x * y ≤ hi := by
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hy1, hy2⟩ := hy
+  obtain ⟨h0, g1, g2, g3, g4⟩ := h
+  have hy0 : 0 ≤ y := le_trans h0 hy1
+  have e1 : a*y ≤ x*y := mul_le_mul_of_nonneg_right hx1 hy0
+  have e2 : x*y ≤ b*y := mul_le_mul_of_nonneg_right hx2 hy0
+  constructor
+  · rcases le_total 0 a with ha | ha
+    · have := mul_le_mul_of_nonneg_left hy1 ha; linarith
+    · have := mul_le_mul_of_nonpos_left hy2 ha; linarith
+  · rcases le_total 0 b with hb | hb
+    · have := mul_le_mul_of_nonneg_left hy2 hb; linarith
+    · have := mul_le_mul_of_nonpos_left hy1 hb; linarith
+theorem imul_nx (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : b ≤ 0 ∧ lo ≤ a*d ∧ lo ≤ b*d ∧ a*c ≤ hi ∧ b*c ≤ hi) : lo ≤ x * y ∧ x * y ≤ hi := by
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hy1, hy2⟩ := hy
+  obtain ⟨h0, g1, g2, g3, g4⟩ := h
+  have hx0 : x ≤ 0 := le_trans hx2 h0
+  have e1 : x*d ≤ x*y := mul_le_mul_of_nonpos_left hy2 hx0
+  have e2 : x*y ≤ x*c := mul_le_mul_of_nonpos_left hy1 hx0
+  constructor
+  · rcases le_total 0 d with hd | hd
+    · have := mul_le_mul_of_nonneg_right hx1 hd; linarith
+    · have := mul_le_mul_of_nonpos_right hx2 hd; linarith
+  · rcases le_total 0 c with hc | hc
+    · have := mul_le_mul_of_nonneg_right hx2 hc; linarith
+    · have := mul_le_mul_of_nonpos_right hx1 hc; linarith
+theorem imul (lo hi : ℝ) {x y a b c d : ℝ} (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : lo ≤ a*c ∧ lo ≤ a*d ∧ lo ≤ b*c ∧ lo ≤ b*d ∧ a*c ≤ hi ∧ a*d ≤ hi ∧ b*c ≤ hi ∧ b*d ≤ hi) :
+    lo ≤ x * y ∧ x * y ≤ hi := by
+  obtain ⟨hx1, hx2⟩ := hx
+  obtain ⟨hy1, hy2⟩ := hy
+  obtain ⟨g1, g2, g3, g4, g5, g6, g7, g8⟩ := h
+  constructor
+  · rcases le_total 0 y with hy0 | hy0
+    · have e1 : a*y ≤ x*y := mul_le_mul_of_nonneg_right hx1 hy0
+      rcases le_total 0 a with ha | ha
+      · have := mul_le_mul_of_nonneg_left hy1 ha; linarith
+      · have := mul_le_mul_of_nonpos_left hy2 ha; linarith
+    · have e1 : b*y ≤ x*y := mul_le_mul_of_nonpos_right hx2 hy0
+      rcases le_total 0 b with hb | hb
+      · have := mul_le_mul_of_nonneg_left hy1 hb; linarith
+      · have := mul_le_mul_of_nonpos_left hy2 hb; linarith
+  · rcases le_total 0 y with hy0 | hy0
+    · have e1 : x*y ≤ b*y := mul_le_mul_of_nonneg_right hx2 hy0
+      rcases le_total 0 b with hb | hb
+      · have := mul_le_mul_of_nonneg_left hy2 hb; linarith
+      · have := mul_le_mul_of_nonpos_left hy1 hb; linarith
+    · have e1 : x*y ≤ a*y := mul_le_mul_of_nonpos_right hx1 hy0
+      rcases le_total 0 a with ha | ha
+      · have := mul_le_mul_of_nonneg_left hy2 ha; linarith
+      · have := mul_le_mul_of_nonpos_left hy1 ha; linarith
+
+theorem SR_one (σ t : ℝ) : SR 1 σ t = 1 := by simp [SR, rr]
+theorem SI_one (σ t : ℝ) : SI 1 σ t = 0 := by simp [SI, ii]
+theorem SR_step (n : ℕ) {σ t lo1 hi1 lo2 hi2 lo hi : ℝ} (h : lo1 ≤ SR n σ t ∧ SR n σ t ≤ hi1)
+    (hr : lo2 ≤ rr (n+1) σ t ∧ rr (n+1) σ t ≤ hi2) (hc : lo ≤ lo1 + lo2 ∧ hi1 + hi2 ≤ hi) :
+    lo ≤ SR (n+1) σ t ∧ SR (n+1) σ t ≤ hi := by
+  have e : SR (n+1) σ t = SR n σ t + rr (n+1) σ t := Finset.sum_range_succ _ _
+  rw [e]; exact iadd lo hi h hr hc
+theorem SI_step (n : ℕ) {σ t lo1 hi1 lo2 hi2 lo hi : ℝ} (h : lo1 ≤ SI n σ t ∧ SI n σ t ≤ hi1)
+    (hr : lo2 ≤ ii (n+1) σ t ∧ ii (n+1) σ t ≤ hi2) (hc : lo ≤ lo1 + lo2 ∧ hi1 + hi2 ≤ hi) :
+    lo ≤ SI (n+1) σ t ∧ SI (n+1) σ t ≤ hi := by
+  have e : SI (n+1) σ t = SI n σ t + ii (n+1) σ t := Finset.sum_range_succ _ _
+  rw [e]; exact iadd lo hi h hr hc
+
+theorem rpow_key (n : ℕ) (hn : 1 ≤ n) (m : ℕ) (hm : 0 < m) (k : ℕ) :
+    ((n:ℝ)^(-((k:ℝ)/m)))^m = 1 / (n:ℝ)^k := by
+  have hn0 : (0:ℝ) < n := by have : (1:ℝ) ≤ n := by exact_mod_cast hn
+                             linarith
+  have hm0 : (m:ℝ) ≠ 0 := by exact_mod_cast hm.ne'
+  rw [← Real.rpow_natCast, ← Real.rpow_mul hn0.le]
+  have : -((k:ℝ)/m) * m = -(k:ℝ) := by field_simp
+  rw [this, Real.rpow_neg hn0.le, Real.rpow_natCast]; simp
+
+theorem rpow_lo (n : ℕ) (hn : 1 ≤ n) (b : ℝ) (kb m : ℕ) (q0 : ℝ) (hm : 0 < m)
+    (hb : b = (kb:ℝ)/m) (hq0 : 0 ≤ q0) (h0 : q0^m * (n:ℝ)^kb ≤ 1) : q0 ≤ (n:ℝ)^(-b) := by
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have hpk : (0:ℝ) < (n:ℝ)^kb := by positivity
+  rw [hb]
+  have hp : 0 ≤ (n:ℝ)^(-((kb:ℝ)/m)) := by positivity
+  by_contra hc
+  have hc' : (n:ℝ)^(-((kb:ℝ)/m)) < q0 := not_le.1 hc
+  have := pow_lt_pow_left₀ hc' hp (Nat.pos_iff_ne_zero.1 hm)
+  rw [rpow_key n hn m hm kb] at this
+  have h3 : q0^m ≤ 1 / (n:ℝ)^kb := by rw [le_div_iff₀ hpk]; exact h0
+  linarith
+
+theorem rpow_hi (n : ℕ) (hn : 1 ≤ n) (a : ℝ) (ka m : ℕ) (q1 : ℝ) (hm : 0 < m)
+    (ha : a = (ka:ℝ)/m) (hq1 : 0 ≤ q1) (h1 : 1 ≤ q1^m * (n:ℝ)^ka) : (n:ℝ)^(-a) ≤ q1 := by
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have hpk : (0:ℝ) < (n:ℝ)^ka := by positivity
+  rw [ha]
+  by_contra hc
+  have hc' : q1 < (n:ℝ)^(-((ka:ℝ)/m)) := not_le.1 hc
+  have := pow_lt_pow_left₀ hc' hq1 (Nat.pos_iff_ne_zero.1 hm)
+  rw [rpow_key n hn m hm ka] at this
+  have h3 : 1 / (n:ℝ)^ka ≤ q1^m := by rw [div_le_iff₀ hpk]; linarith
+  linarith
+
+theorem rpow_mid (n : ℕ) (hn : 1 ≤ n) {σ a b q0 q1 : ℝ} (hlo : q0 ≤ (n:ℝ)^(-b)) (hhi : (n:ℝ)^(-a) ≤ q1)
+    (h1 : a ≤ σ) (h2 : σ ≤ b) : q0 ≤ (n:ℝ)^(-σ) ∧ (n:ℝ)^(-σ) ≤ q1 := by
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+  exact ⟨le_trans hlo (Real.rpow_le_rpow_of_exponent_le hn1 (by linarith)),
+    le_trans (Real.rpow_le_rpow_of_exponent_le hn1 (by linarith)) hhi⟩
+
+theorem log_next (k : ℕ) (hk : 1 ≤ k) (K : ℕ) (lo hi lo' hi' : ℝ)
+    (h1 : lo ≤ Real.log (k:ℝ)) (h2 : Real.log (k:ℝ) ≤ hi)
+    (h3 : lo' ≤ lo + (∑ i ∈ Finset.range K, (1/((k:ℝ)+1))^(i+1)/((i:ℝ)+1))
+      - (1/((k:ℝ)+1))^(K+1)/(1 - 1/((k:ℝ)+1)))
+    (h4 : hi + (∑ i ∈ Finset.range K, (1/((k:ℝ)+1))^(i+1)/((i:ℝ)+1))
+      + (1/((k:ℝ)+1))^(K+1)/(1 - 1/((k:ℝ)+1)) ≤ hi') :
+    lo' ≤ Real.log ((k+1:ℕ):ℝ) ∧ Real.log ((k+1:ℕ):ℝ) ≤ hi' := by
+  have hk1 : (1:ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (k:ℝ) + 1 ≠ 0 := by positivity
+  set x : ℝ := 1/((k:ℝ)+1) with hx
+  have hx0 : 0 < x := by positivity
+  have hx1 : x < 1 := by rw [hx, div_lt_one (by linarith)]; linarith
+  have hb := Real.abs_log_sub_add_sum_range_le (show |x| < 1 by rw [abs_of_pos hx0]; exact hx1) K
+  rw [abs_of_pos hx0] at hb
+  have hl : Real.log (1 - x) = Real.log (k:ℝ) - Real.log ((k+1:ℕ):ℝ) := by
+    have e : 1 - x = (k:ℝ) / ((k+1:ℕ):ℝ) := by
+      rw [hx]; push_cast; field_simp <;> ring
+    have hkp : (0:ℝ) < ((k+1:ℕ):ℝ) := by push_cast; linarith
+    rw [e, Real.log_div (ne_of_gt (by linarith)) hkp.ne']
+  rw [hl] at hb
+  have := abs_le.1 hb
+  constructor <;> linarith [this.1, this.2]
+
+noncomputable def Cp (p : ℝ) : ℝ := ∑ j ∈ Finset.range 20, (-1:ℝ)^j * p^(2*j) / ((2*j).factorial : ℝ)
+noncomputable def Sp (p : ℝ) : ℝ := ∑ j ∈ Finset.range 20, (-1:ℝ)^j * p^(2*j+1) / ((2*j+1).factorial : ℝ)
+
+theorem sum_even_odd (f : ℕ → ℂ) (n : ℕ) :
+    ∑ m ∈ Finset.range (2*n), f m = ∑ j ∈ Finset.range n, (f (2*j) + f (2*j+1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [show 2*(n+1) = 2*n+1+1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih,
+      Finset.sum_range_succ]; ring
+
+theorem pI_pow_even (p : ℝ) (j : ℕ) : ((p:ℂ)*Complex.I)^(2*j) = (((-1:ℝ)^j * p^(2*j) : ℝ) : ℂ) := by
+  rw [pow_mul, mul_pow, Complex.I_sq]; push_cast; ring
+
+theorem cs_taylor (p : ℝ) (hp0 : 0 ≤ p) (hp : p ≤ 20) :
+    |Real.cos p - Cp p| ≤ p^40 / (Nat.factorial 40) * 2 ∧
+    |Real.sin p - Sp p| ≤ p^40 / (Nat.factorial 40) * 2 := by
+  have hn : ‖(p:ℂ)*Complex.I‖ = p := by
+    rw [norm_mul, Complex.norm_real, Complex.norm_I, mul_one, Real.norm_of_nonneg hp0]
+  have hb := Complex.exp_bound' (x := (p:ℂ) * Complex.I) (n := 40) (by rw [hn]; norm_num; linarith)
+  rw [hn] at hb
+  have hs : ∑ m ∈ Finset.range 40, ((p:ℂ)*Complex.I)^m / (m.factorial : ℂ)
+      = ((Cp p : ℝ) : ℂ) + ((Sp p : ℝ) : ℂ) * Complex.I := by
+    rw [show (40:ℕ) = 2*20 from rfl, sum_even_odd]
+    unfold Cp Sp
+    push_cast
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [pow_succ, pI_pow_even]
+    push_cast
+    ring
+  have he : Complex.exp ((p:ℂ)*Complex.I) = ((Real.cos p : ℝ):ℂ) + ((Real.sin p:ℝ):ℂ) * Complex.I := by
+    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+  rw [hs, he] at hb
+  have hre : (((Real.cos p:ℝ):ℂ) + ((Real.sin p:ℝ):ℂ) * Complex.I - (((Cp p:ℝ):ℂ) + ((Sp p:ℝ):ℂ)*Complex.I)).re
+      = Real.cos p - Cp p := by simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+  have him : (((Real.cos p:ℝ):ℂ) + ((Real.sin p:ℝ):ℂ) * Complex.I - (((Cp p:ℝ):ℂ) + ((Sp p:ℝ):ℂ)*Complex.I)).im
+      = Real.sin p - Sp p := by simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+  constructor
+  · rw [← hre]; exact le_trans (Complex.abs_re_le_norm _) hb
+  · rw [← him]; exact le_trans (Complex.abs_im_le_norm _) hb
+
+theorem cs_pt (p cl ch sl sh : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 20)
+    (h : cl ≤ Cp p - p^40 / (Nat.factorial 40) * 2 ∧ Cp p + p^40 / (Nat.factorial 40) * 2 ≤ ch ∧
+         sl ≤ Sp p - p^40 / (Nat.factorial 40) * 2 ∧ Sp p + p^40 / (Nat.factorial 40) * 2 ≤ sh) :
+    (cl ≤ Real.cos p ∧ Real.cos p ≤ ch) ∧ (sl ≤ Real.sin p ∧ Real.sin p ≤ sh) := by
+  obtain ⟨hc, hs⟩ := cs_taylor p h0 h1
+  obtain ⟨a1, a2, a3, a4⟩ := h
+  have c := abs_le.1 hc
+  have s := abs_le.1 hs
+  exact ⟨⟨by linarith [c.1], by linarith [c.2]⟩, by linarith [s.1], by linarith [s.2]⟩
+
+theorem dtrig (x c w : ℝ) {lo hi : ℝ} (hw : 0 ≤ w ∧ w ≤ 1 ∧ c - w ≤ lo ∧ hi ≤ c + w)
+    (hx : lo ≤ x ∧ x ≤ hi) :
+    (1 - w^2/2 ≤ Real.cos (x - c) ∧ Real.cos (x - c) ≤ 1) ∧ (-w ≤ Real.sin (x - c) ∧ Real.sin (x - c) ≤ w) := by
+  obtain ⟨hw0, hw1, hl, hh⟩ := hw
+  have hp := Real.pi_gt_three
+  have d1 : -w ≤ x - c := by linarith [hx.1]
+  have d2 : x - c ≤ w := by linarith [hx.2]
+  have hsq : (x - c)^2 ≤ w^2 := by nlinarith
+  refine ⟨⟨by linarith [Real.one_sub_sq_div_two_le_cos (x := x - c)], Real.cos_le_one _⟩, ?_⟩
+  rcases le_total 0 (x - c) with h | h
+  · have := Real.sin_le h
+    have := Real.sin_nonneg_of_nonneg_of_le_pi h (by linarith)
+    constructor <;> linarith
+  · have e1 := Real.sin_le (show 0 ≤ -(x - c) by linarith)
+    have e2 := Real.sin_nonneg_of_nonneg_of_le_pi (show 0 ≤ -(x - c) by linarith) (by linarith)
+    rw [Real.sin_neg] at e1 e2
+    constructor <;> linarith
+
+theorem cos_encl2 (x c : ℝ) {lo hi : ℝ}
+    (h : lo ≤ Real.cos c * Real.cos (x - c) - Real.sin c * Real.sin (x - c) ∧
+         Real.cos c * Real.cos (x - c) - Real.sin c * Real.sin (x - c) ≤ hi) :
+    lo ≤ Real.cos x ∧ Real.cos x ≤ hi := by
+  have e := Real.cos_add c (x - c)
+  rw [show c + (x - c) = x by ring] at e
+  rw [e]; exact h
+
+theorem sin_encl2 (x c : ℝ) {lo hi : ℝ}
+    (h : lo ≤ Real.sin c * Real.cos (x - c) + Real.cos c * Real.sin (x - c) ∧
+         Real.sin c * Real.cos (x - c) + Real.cos c * Real.sin (x - c) ≤ hi) :
+    lo ≤ Real.sin x ∧ Real.sin x ≤ hi := by
+  have e := Real.sin_add c (x - c)
+  rw [show c + (x - c) = x by ring] at e
+  rw [e]; exact h
+
+theorem sq_lo_pos {x lo hi d : ℝ} (h : lo ≤ x ∧ x ≤ hi) (hd : 0 ≤ d) (hdl : d ≤ lo) : d^2 ≤ x^2 :=
+  pow_le_pow_left₀ hd (le_trans hdl h.1) 2
+theorem sq_lo_neg {x lo hi d : ℝ} (h : lo ≤ x ∧ x ≤ hi) (hd : 0 ≤ d) (hdh : hi ≤ -d) : d^2 ≤ x^2 := by
+  have := pow_le_pow_left₀ hd (show d ≤ -x by linarith [h.2]) 2
+  rwa [neg_sq] at this
+theorem sq_lo_zero {x : ℝ} : (0:ℝ)^2 ≤ x^2 := by nlinarith [sq_nonneg x]
+
+theorem crit_of_bounds (N : ℕ) (σ t a b t1 r1 dR dI : ℝ) (ha : 0 < a) (h1 : a ≤ σ) (h2 : σ ≤ b)
+    (hb : b ≤ 1) (ht : 0 ≤ t) (ht1 : t ≤ t1) (hr : (N:ℝ)^(-σ) ≤ r1)
+    (hR : dR^2 ≤ PRe N σ t ^ 2) (hI : dI^2 ≤ PIm N σ t ^ 2)
+    (hnum : r1^2*((b^2+t1^2)*((1-a)^2+t1^2)) < a^2*(dR^2+dI^2)) : critN N σ t := by
+  unfold critN
+  have hr0 : 0 ≤ (N:ℝ)^(-σ) := by positivity
+  have hrr : ((N:ℝ)^(-σ))^2 ≤ r1^2 := pow_le_pow_left₀ hr0 hr 2
+  have hσ2 : σ^2 ≤ b^2 := pow_le_pow_left₀ (by linarith) h2 2
+  have hτ2 : t^2 ≤ t1^2 := pow_le_pow_left₀ ht ht1 2
+  have hs3 : (σ-1)^2 ≤ (1-a)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.2 h1) (show (0:ℝ) ≤ 2 - a - σ by linarith)]
+  have hA : (σ^2+t^2)*((σ-1)^2+t^2) ≤ (b^2+t1^2)*((1-a)^2+t1^2) :=
+    mul_le_mul (by linarith) (by linarith) (by positivity) (by positivity)
+  have hL : (σ^2+t^2)*((σ-1)^2+t^2)*((N:ℝ)^(-σ))^2 ≤ r1^2*((b^2+t1^2)*((1-a)^2+t1^2)) := by
+    calc _ ≤ ((b^2+t1^2)*((1-a)^2+t1^2)) * r1^2 := mul_le_mul hA hrr (by positivity) (by positivity)
+      _ = _ := by ring
+  have hσa : a^2 ≤ σ^2 := pow_le_pow_left₀ ha.le h1 2
+  have hR2 : a^2*(dR^2+dI^2) ≤ σ^2*(PRe N σ t^2 + PIm N σ t^2) :=
+    mul_le_mul hσa (by linarith) (by positivity) (by positivity)
+  linarith
+
+theorem logb1 : (0:ℝ) ≤ Real.log ((1:ℕ):ℝ) ∧ Real.log ((1:ℕ):ℝ) ≤ 0 := by simp
+
+theorem Cp_eq (p : ℝ) : Cp p = 0 + p^0/1 - p^2/2 + p^4/24 - p^6/720 + p^8/40320 - p^10/3628800 + p^12/479001600 - p^14/87178291200 + p^16/20922789888000 - p^18/6402373705728000 + p^20/2432902008176640000 - p^22/1124000727777607680000 + p^24/620448401733239439360000 - p^26/403291461126605635584000000 + p^28/304888344611713860501504000000 - p^30/265252859812191058636308480000000 + p^32/263130836933693530167218012160000000 - p^34/295232799039604140847618609643520000000 + p^36/371993326789901217467999448150835200000000 - p^38/523022617466601111760007224100074291200000000 := by
+  simp only [Cp, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [Nat.factorial]
+  ring
+
+theorem Sp_eq (p : ℝ) : Sp p = 0 + p^1/1 - p^3/6 + p^5/120 - p^7/5040 + p^9/362880 - p^11/39916800 + p^13/6227020800 - p^15/1307674368000 + p^17/355687428096000 - p^19/121645100408832000 + p^21/51090942171709440000 - p^23/25852016738884976640000 + p^25/15511210043330985984000000 - p^27/10888869450418352160768000000 + p^29/8841761993739701954543616000000 - p^31/8222838654177922817725562880000000 + p^33/8683317618811886495518194401280000000 - p^35/10333147966386144929666651337523200000000 + p^37/13763753091226345046315979581580902400000000 - p^39/20397882081197443358640281739902897356800000000 := by
+  simp only [Sp, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [Nat.factorial]
+  ring
+
+-- @@PRELUDE_END
+set_option profiler true
+set_option profiler.threshold 100
+
+namespace RB_stub
+open EM
+
+theorem logb2 : (346573590279507/500000000000000) ≤ Real.log (((2:ℕ)):ℝ) ∧ Real.log (((2:ℕ)):ℝ) ≤ (346573590280417/500000000000000) :=
+  log_next 1 (by norm_num) 40 (0) (0) (346573590279507/500000000000000) (346573590280417/500000000000000) logb1.1 logb1.2
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+theorem logb3 : (549306144333589/500000000000000) ≤ Real.log (((3:ℕ)):ℝ) ∧ Real.log (((3:ℕ)):ℝ) ≤ (1098612288668999/1000000000000000) :=
+  log_next 2 (by norm_num) 40 (346573590279507/500000000000000) (346573590280417/500000000000000) (549306144333589/500000000000000) (1098612288668999/1000000000000000) logb2.1 logb2.2
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+theorem pt0 : ((9368019193/10000000000) ≤ Real.cos (183/512) ∧ Real.cos (183/512) ≤ (4684009597/5000000000)) ∧ ((1749301031/5000000000) ≤ Real.sin (183/512) ∧ Real.sin (183/512) ≤ (3498602063/10000000000)) :=
+  cs_pt _ _ _ _ _ (by norm_num) (by norm_num) (by rw [Cp_eq, Sp_eq]; norm_num)
+
+theorem rp1 : (11609075/16777216) ≤ (((2:ℕ)):ℝ)^(-(17/32)) :=
+  rpow_lo 2 (by norm_num) (17/32) 17 32 (11609075/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp2 : (((2:ℕ)):ℝ)^(-(1/2)) ≤ (5931643/8388608) :=
+  rpow_hi 2 (by norm_num) (1/2) 16 32 (5931643/8388608) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem pt3 : ((843834837/1000000000) ≤ Real.cos (145/256) ∧ Real.cos (145/256) ≤ (8438348371/10000000000)) ∧ ((5366029889/10000000000) ≤ Real.sin (145/256) ∧ Real.sin (145/256) ≤ (536602989/1000000000)) :=
+  cs_pt _ _ _ _ _ (by norm_num) (by norm_num) (by rw [Cp_eq, Sp_eq]; norm_num)
+
+theorem rp4 : (146241/262144) ≤ (((3:ℕ)):ℝ)^(-(17/32)) :=
+  rpow_lo 3 (by norm_num) (17/32) 17 32 (146241/262144) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp5 : (((3:ℕ)):ℝ)^(-(1/2)) ≤ (9686333/16777216) :=
+  rpow_hi 3 (by norm_num) (1/2) 16 32 (9686333/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp6 : (2840079/4194304) ≤ (((2:ℕ)):ℝ)^(-(9/16)) :=
+  rpow_lo 2 (by norm_num) (9/16) 18 32 (2840079/4194304) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp7 : (((2:ℕ)):ℝ)^(-(17/32)) ≤ (1451135/2097152) :=
+  rpow_hi 2 (by norm_num) (17/32) 17 32 (1451135/2097152) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem pt8 : ((4645348871/5000000000) ≤ Real.cos (97/256) ∧ Real.cos (97/256) ≤ (9290697743/10000000000)) ∧ ((462380651/1250000000) ≤ Real.sin (97/256) ∧ Real.sin (97/256) ≤ (3699045209/10000000000)) :=
+  cs_pt _ _ _ _ _ (by norm_num) (by norm_num) (by rw [Cp_eq, Sp_eq]; norm_num)
+
+theorem pt9 : ((206251157/250000000) ≤ Real.cos (615/1024) ∧ Real.cos (615/1024) ≤ (8250046281/10000000000)) ∧ ((1130251943/2000000000) ≤ Real.sin (615/1024) ∧ Real.sin (615/1024) ≤ (1412814929/2500000000)) :=
+  cs_pt _ _ _ _ _ (by norm_num) (by norm_num) (by rw [Cp_eq, Sp_eq]; norm_num)
+
+theorem rp10 : (9043553/16777216) ≤ (((3:ℕ)):ℝ)^(-(9/16)) :=
+  rpow_lo 3 (by norm_num) (9/16) 18 32 (9043553/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp11 : (((3:ℕ)):ℝ)^(-(17/32)) ≤ (9359429/16777216) :=
+  rpow_hi 3 (by norm_num) (17/32) 17 32 (9359429/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem pt12 : ((2332474193/2500000000) ≤ Real.cos (377/1024) ∧ Real.cos (377/1024) ≤ (9329896773/10000000000)) ∧ ((3599031287/10000000000) ≤ Real.sin (377/1024) ∧ Real.sin (377/1024) ≤ (449878911/1250000000)) :=
+  cs_pt _ _ _ _ _ (by norm_num) (by norm_num) (by rw [Cp_eq, Sp_eq]; norm_num)
+
+theorem rp13 : (2719669/4194304) ≤ (((2:ℕ)):ℝ)^(-(5/8)) :=
+  rpow_lo 2 (by norm_num) (5/8) 10 16 (2719669/4194304) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp14 : (((2:ℕ)):ℝ)^(-(9/16)) ≤ (11360321/16777216) :=
+  rpow_hi 2 (by norm_num) (9/16) 9 16 (11360321/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem pt15 : ((2086353997/2500000000) ≤ Real.cos (1195/2048) ∧ Real.cos (1195/2048) ≤ (8345415989/10000000000)) ∧ ((1101889867/2000000000) ≤ Real.sin (1195/2048) ∧ Real.sin (1195/2048) ≤ (688681167/1250000000)) :=
+  cs_pt _ _ _ _ _ (by norm_num) (by norm_num) (by rw [Cp_eq, Sp_eq]; norm_num)
+
+theorem rp16 : (8443431/16777216) ≤ (((3:ℕ)):ℝ)^(-(5/8)) :=
+  rpow_lo 3 (by norm_num) (5/8) 10 16 (8443431/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp17 : (((3:ℕ)):ℝ)^(-(9/16)) ≤ (4521779/8388608) :=
+  rpow_hi 3 (by norm_num) (9/16) 9 16 (4521779/8388608) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp18 : (4987895/8388608) ≤ (((2:ℕ)):ℝ)^(-(3/4)) :=
+  rpow_lo 2 (by norm_num) (3/4) 6 8 (4987895/8388608) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp19 : (((2:ℕ)):ℝ)^(-(5/8)) ≤ (10878681/16777216) :=
+  rpow_hi 2 (by norm_num) (5/8) 5 8 (10878681/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp20 : (4194303/8388608) ≤ (((2:ℕ)):ℝ)^(-(1)) :=
+  rpow_lo 2 (by norm_num) (1) 4 4 (4194303/8388608) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+theorem rp21 : (((2:ℕ)):ℝ)^(-(3/4)) ≤ (9975795/16777216) :=
+  rpow_hi 2 (by norm_num) (3/4) 3 4 (9975795/16777216) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx0 (σ t : ℝ) (h1 : (1/2) ≤ σ) (h2 : σ ≤ (17/32)) (h3 : (1/2) ≤ t) (h4 : t ≤ (17/32)) : ZC σ t := by
+  refine ⟨3, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (1/2) ≤ t ∧ t ≤ (17/32) := ⟨h3, h4⟩
+  have hM : (-1/2) ≤ σ - 1 ∧ σ - 1 ≤ (-15/32) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (11609075/16777216) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (5931643/8388608) := rpow_mid 2 (by norm_num) rp1 rp2 h1 h2
+  have hx2 : (22713/65536) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (24135/65536) := imul_nn (22713/65536) (24135/65536) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (183/512) (711/65536) (by norm_num) hx2
+  have hc2 : (186590231/200000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (376239021/400000000) := cos_encl2 _ (183/512) (isub (186590231/200000000) (376239021/400000000) (imul_nn (9367467881/10000000000) (4684009597/5000000000) pt0.1 hd2.1 (by norm_num)) (imul_px (-37956331/10000000000) (37956331/10000000000) pt0.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (679352507/2000000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (720047139/2000000000) := sin_encl2 _ (183/512) (iadd (679352507/2000000000) (720047139/2000000000) (imul_nn (3498396167/10000000000) (3498602063/10000000000) pt0.2 hd2.1 (by norm_num)) (imul_px (-3176051/312500000) (3176051/312500000) pt0.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (6455600219/10000000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (3325515323/5000000000) := imul_nn (6455600219/10000000000) (3325515323/5000000000) hp2 hc2 (by norm_num)
+  have hi2 : (2350406111/10000000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (101830067/400000000) := imul_nn (2350406111/10000000000) (101830067/400000000) hp2 hs2 (by norm_num)
+  have hS2 : (16455600219/10000000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (8325515323/5000000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (2350406111/10000000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (101830067/400000000) := SI_step 1 hI1 hi2 (by norm_num)
+  have hL3 := logb3
+  have hp3 : (146241/262144) ≤ (((3:ℕ)):ℝ)^(-σ) ∧ (((3:ℕ)):ℝ)^(-σ) ≤ (9686333/16777216) := rpow_mid 3 (by norm_num) rp4 rp5 h1 h2
+  have hx3 : (575851/1048576) ≤ t * Real.log (((3:ℕ)):ℝ) ∧ t * Real.log (((3:ℕ)):ℝ) ≤ (611989/1048576) := imul_nn (575851/1048576) (611989/1048576) hT hL3 (by norm_num)
+  have hd3 := dtrig _ (145/256) (18069/1048576) (by norm_num) hx3
+  have hc3 : (8344628417/10000000000) ≤ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ≤ (8530815483/10000000000) := cos_encl2 _ (145/256) (isub (8344628417/10000000000) (8530815483/10000000000) (imul_nn (8437095529/10000000000) (8438348371/10000000000) pt3.1 hd3.1 (by norm_num)) (imul_px (-11558389/1250000000) (11558389/1250000000) pt3.2 hd3.2 (by norm_num)) (by norm_num))
+  have hs3 : (5219824071/10000000000) ≤ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ≤ (2755719507/5000000000) := sin_encl2 _ (145/256) (iadd (5219824071/10000000000) (2755719507/5000000000) (imul_nn (1073046639/2000000000) (536602989/1000000000) pt3.2 hd3.1 (by norm_num)) (imul_px (-36352281/2500000000) (36352281/2500000000) pt3.1 hd3.2 (by norm_num)) (by norm_num))
+  have hr3 : (4655177323/10000000000) ≤ rr 3 σ t ∧ rr 3 σ t ≤ (4925270053/10000000000) := imul_nn (4655177323/10000000000) (4925270053/10000000000) hp3 hc3 (by norm_num)
+  have hi3 : (29119579/100000000) ≤ ii 3 σ t ∧ ii 3 σ t ≤ (3182031727/10000000000) := imul_nn (29119579/100000000) (3182031727/10000000000) hp3 hs3 (by norm_num)
+  have hS3 : (10555388771/5000000000) ≤ SR 3 σ t ∧ SR 3 σ t ≤ (21576300699/10000000000) := SR_step 2 hS2 hr3 (by norm_num)
+  have hI3 : (5262364011/10000000000) ≤ SI 3 σ t ∧ SI 3 σ t ≤ (2863891701/5000000000) := SI_step 2 hI2 hi3 (by norm_num)
+  have e1 := imul_py (-215763007/200000000) (-2473919243/2500000000) hM hS3 (by norm_num)
+  have e2 := imul_nn (526236401/2000000000) (3042884933/10000000000) hT hI3 (by norm_num)
+  have e3 := icmul (13965531969/10000000000) (14775810159/10000000000) (((3:ℕ)):ℝ) (by positivity) hr3 (by norm_num)
+  have hPR : (726070453/1250000000) ≤ PRe 3 σ t ∧ PRe 3 σ t ≤ (198075453/250000000) := iadd (726070453/1250000000) (198075453/250000000) (iadd (-1631393669/2000000000) (-6852792039/10000000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (10555388771/10000000000) (11462409747/10000000000) hT hS3 (by norm_num)
+  have f2 := imul_py (-2863891701/10000000000) (-246673313/1000000000) hM hI3 (by norm_num)
+  have f3 := icmul (87358737/100000000) (9546095181/10000000000) (((3:ℕ)):ℝ) (by positivity) hi3 (by norm_num)
+  have hPI : (21725167/62500000) ≤ PIm 3 σ t ∧ PIm 3 σ t ≤ (1397606937/2500000000) := isub (21725167/62500000) (1397606937/2500000000) (isub (13022121901/10000000000) (1790787681/1250000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (726070453/1250000000)^2 ≤ PRe 3 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (21725167/62500000)^2 ≤ PIm 3 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 3 σ t (1/2) (17/32) (17/32) (9686333/16777216) (726070453/1250000000) (21725167/62500000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp3.2 hdR hdI (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx1 (σ t : ℝ) (h1 : (17/32) ≤ σ) (h2 : σ ≤ (9/16)) (h3 : (1/2) ≤ t) (h4 : t ≤ (17/32)) : ZC σ t := by
+  refine ⟨2, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (1/2) ≤ t ∧ t ≤ (17/32) := ⟨h3, h4⟩
+  have hM : (-15/32) ≤ σ - 1 ∧ σ - 1 ≤ (-7/16) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (2840079/4194304) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (1451135/2097152) := rpow_mid 2 (by norm_num) rp6 rp7 h1 h2
+  have hx2 : (22713/65536) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (24135/65536) := imul_nn (22713/65536) (24135/65536) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (183/512) (711/65536) (by norm_num) hx2
+  have hc2 : (186590231/200000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (376239021/400000000) := cos_encl2 _ (183/512) (isub (186590231/200000000) (376239021/400000000) (imul_nn (9367467881/10000000000) (4684009597/5000000000) pt0.1 hd2.1 (by norm_num)) (imul_px (-37956331/10000000000) (37956331/10000000000) pt0.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (679352507/2000000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (720047139/2000000000) := sin_encl2 _ (183/512) (iadd (679352507/2000000000) (720047139/2000000000) (imul_nn (3498396167/10000000000) (3498602063/10000000000) pt0.2 hd2.1 (by norm_num)) (imul_px (-3176051/312500000) (3176051/312500000) pt0.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (3158634881/5000000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (6508512637/10000000000) := imul_nn (3158634881/5000000000) (6508512637/10000000000) hp2 hc2 (by norm_num)
+  have hi2 : (1150020831/5000000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (2491201413/10000000000) := imul_nn (1150020831/5000000000) (2491201413/10000000000) hp2 hs2 (by norm_num)
+  have hS2 : (8158634881/5000000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (16508512637/10000000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (1150020831/5000000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (2491201413/10000000000) := SI_step 1 hI1 hi2 (by norm_num)
+  have e1 := imul_py (-7738365299/10000000000) (-89235069/125000000) hM hS2 (by norm_num)
+  have e2 := imul_nn (1150020831/10000000000) (1323450751/10000000000) hT hI2 (by norm_num)
+  have e3 := icmul (3158634881/2500000000) (6508512637/5000000000) (((2:ℕ)):ℝ) (by positivity) hr2 (by norm_num)
+  have hPR : (377887191/625000000) ≤ PRe 2 σ t ∧ PRe 2 σ t ≤ (1440334101/2000000000) := iadd (377887191/625000000) (1440334101/2000000000) (iadd (-1647086117/2500000000) (-5815354769/10000000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (8158634881/10000000000) (8770147339/10000000000) hT hS2 (by norm_num)
+  have f2 := imul_py (-1167750663/10000000000) (-1006268227/10000000000) hM hI2 (by norm_num)
+  have f3 := icmul (1150020831/2500000000) (2491201413/5000000000) (((2:ℕ)):ℝ) (by positivity) hi2 (by norm_num)
+  have hPI : (2091250141/5000000000) ≤ PIm 2 σ t ∧ PIm 2 σ t ≤ (2668907339/5000000000) := isub (2091250141/5000000000) (2668907339/5000000000) (isub (2291225777/2500000000) (4968949001/5000000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (377887191/625000000)^2 ≤ PRe 2 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (2091250141/5000000000)^2 ≤ PIm 2 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 2 σ t (17/32) (9/16) (17/32) (1451135/2097152) (377887191/625000000) (2091250141/5000000000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp2.2 hdR hdI (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx2 (σ t : ℝ) (h1 : (1/2) ≤ σ) (h2 : σ ≤ (17/32)) (h3 : (17/32) ≤ t) (h4 : t ≤ (9/16)) : ZC σ t := by
+  refine ⟨3, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (17/32) ≤ t ∧ t ≤ (9/16) := ⟨h3, h4⟩
+  have hM : (-1/2) ≤ σ - 1 ∧ σ - 1 ≤ (-15/32) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (11609075/16777216) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (5931643/8388608) := rpow_mid 2 (by norm_num) rp1 rp2 h1 h2
+  have hx2 : (385789/1048576) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (408835/1048576) := imul_nn (385789/1048576) (408835/1048576) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (97/256) (11523/1048576) (by norm_num) hx2
+  have hc2 : (9249487251/10000000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (9331347251/10000000000) := cos_encl2 _ (97/256) (isub (9249487251/10000000000) (9331347251/10000000000) (imul_nn (9290136759/10000000000) (9290697743/10000000000) pt8.1 hd2.1 (by norm_num)) (imul_px (-10162377/2500000000) (10162377/2500000000) pt8.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (179836231/500000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (950285611/2500000000) := sin_encl2 _ (97/256) (iadd (179836231/500000000) (950285611/2500000000) (imul_nn (739764371/2000000000) (3699045209/10000000000) pt8.2 hd2.1 (by norm_num)) (imul_px (-20419447/2000000000) (20419447/2000000000) pt8.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (3200113511/5000000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (263930419/400000000) := imul_nn (3200113511/5000000000) (263930419/400000000) hp2 hc2 (by norm_num)
+  have hi2 : (1244385417/5000000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (2687814233/10000000000) := imul_nn (1244385417/5000000000) (2687814233/10000000000) hp2 hs2 (by norm_num)
+  have hS2 : (8200113511/5000000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (663930419/400000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (1244385417/5000000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (2687814233/10000000000) := SI_step 1 hI1 hi2 (by norm_num)
+  have hL3 := logb3
+  have hp3 : (146241/262144) ≤ (((3:ℕ)):ℝ)^(-σ) ∧ (((3:ℕ)):ℝ)^(-σ) ≤ (9686333/16777216) := rpow_mid 3 (by norm_num) rp4 rp5 h1 h2
+  have hx3 : (152883/262144) ≤ t * Real.log (((3:ℕ)):ℝ) ∧ t * Real.log (((3:ℕ)):ℝ) ≤ (161997/262144) := imul_nn (152883/262144) (161997/262144) hT hL3 (by norm_num)
+  have hd3 := dtrig _ (615/1024) (4557/262144) (by norm_num) hx3
+  have hc3 : (2037640161/2500000000) ≤ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ≤ (8348285381/10000000000) := cos_encl2 _ (615/1024) (isub (2037640161/2500000000) (8348285381/10000000000) (imul_nn (16110937/19531250) (8250046281/10000000000) pt9.1 hd3.1 (by norm_num)) (imul_px (-982391/100000000) (982391/100000000) pt9.2 hd3.2 (by norm_num)) (by norm_num))
+  have hs3 : (5506990539/10000000000) ≤ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ≤ (2897337509/5000000000) := sin_encl2 _ (615/1024) (iadd (5506990539/10000000000) (2897337509/5000000000) (imul_nn (5650405841/10000000000) (1412814929/2500000000) pt9.2 hd3.1 (by norm_num)) (imul_px (-71707651/5000000000) (71707651/5000000000) pt9.1 hd3.2 (by norm_num)) (by norm_num))
+  have hr3 : (4546913677/10000000000) ≤ rr 3 σ t ∧ rr 3 σ t ≤ (4819886219/10000000000) := imul_nn (4546913677/10000000000) (4819886219/10000000000) hp3 hc3 (by norm_num)
+  have hi3 : (3072158063/10000000000) ≤ ii 3 σ t ∧ ii 3 σ t ≤ (1672779079/5000000000) := imul_nn (3072158063/10000000000) (1672779079/5000000000) hp3 hs3 (by norm_num)
+  have hS3 : (20947140699/10000000000) ≤ SR 3 σ t ∧ SR 3 σ t ≤ (10709073347/5000000000) := SR_step 2 hS2 hr3 (by norm_num)
+  have hI3 : (5560928897/10000000000) ≤ SI 3 σ t ∧ SI 3 σ t ≤ (6033372391/10000000000) := SI_step 2 hI2 hi3 (by norm_num)
+  have e1 := imul_py (-10709073347/10000000000) (-4909486101/5000000000) hM hS3 (by norm_num)
+  have e2 := imul_nn (738560869/2500000000) (339377197/1000000000) hT hI3 (by norm_num)
+  have e3 := icmul (13640741031/10000000000) (14459658657/10000000000) (((3:ℕ)):ℝ) (by positivity) hr3 (by norm_num)
+  have hPR : (147147779/250000000) ≤ PRe 3 σ t ∧ PRe 3 σ t ≤ (321378337/400000000) := iadd (147147779/250000000) (321378337/400000000) (iadd (-7754829871/10000000000) (-803150029/1250000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (695510531/625000000) (3011926879/2500000000) hT hS3 (by norm_num)
+  have f2 := imul_py (-754171549/2500000000) (-130334271/500000000) hM hI3 (by norm_num)
+  have f3 := icmul (9216474189/10000000000) (5018337237/5000000000) (((3:ℕ)):ℝ) (by positivity) hi3 (by norm_num)
+  have hPI : (1849089721/5000000000) ≤ PIm 3 σ t ∧ PIm 3 σ t ≤ (5847919523/10000000000) := isub (1849089721/5000000000) (5847919523/10000000000) (isub (3433713479/2500000000) (941524607/625000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (147147779/250000000)^2 ≤ PRe 3 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (1849089721/5000000000)^2 ≤ PIm 3 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 3 σ t (1/2) (17/32) (9/16) (9686333/16777216) (147147779/250000000) (1849089721/5000000000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp3.2 hdR hdI (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx3 (σ t : ℝ) (h1 : (17/32) ≤ σ) (h2 : σ ≤ (9/16)) (h3 : (17/32) ≤ t) (h4 : t ≤ (9/16)) : ZC σ t := by
+  refine ⟨3, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (17/32) ≤ t ∧ t ≤ (9/16) := ⟨h3, h4⟩
+  have hM : (-15/32) ≤ σ - 1 ∧ σ - 1 ≤ (-7/16) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (2840079/4194304) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (1451135/2097152) := rpow_mid 2 (by norm_num) rp6 rp7 h1 h2
+  have hx2 : (385789/1048576) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (408835/1048576) := imul_nn (385789/1048576) (408835/1048576) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (97/256) (11523/1048576) (by norm_num) hx2
+  have hc2 : (9249487251/10000000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (9331347251/10000000000) := cos_encl2 _ (97/256) (isub (9249487251/10000000000) (9331347251/10000000000) (imul_nn (9290136759/10000000000) (9290697743/10000000000) pt8.1 hd2.1 (by norm_num)) (imul_px (-10162377/2500000000) (10162377/2500000000) pt8.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (179836231/500000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (950285611/2500000000) := sin_encl2 _ (97/256) (iadd (179836231/500000000) (950285611/2500000000) (imul_nn (739764371/2000000000) (3699045209/10000000000) pt8.2 hd2.1 (by norm_num)) (imul_px (-20419447/2000000000) (20419447/2000000000) pt8.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (62630831/100000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (6456873223/10000000000) := imul_nn (62630831/100000000) (6456873223/10000000000) hp2 hc2 (by norm_num)
+  have hi2 : (608860377/2500000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (2630219861/10000000000) := imul_nn (608860377/2500000000) (2630219861/10000000000) hp2 hs2 (by norm_num)
+  have hS2 : (162630831/100000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (16456873223/10000000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (608860377/2500000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (2630219861/10000000000) := SI_step 1 hI1 hi2 (by norm_num)
+  have hL3 := logb3
+  have hp3 : (9043553/16777216) ≤ (((3:ℕ)):ℝ)^(-σ) ∧ (((3:ℕ)):ℝ)^(-σ) ≤ (9359429/16777216) := rpow_mid 3 (by norm_num) rp10 rp11 h1 h2
+  have hx3 : (152883/262144) ≤ t * Real.log (((3:ℕ)):ℝ) ∧ t * Real.log (((3:ℕ)):ℝ) ≤ (161997/262144) := imul_nn (152883/262144) (161997/262144) hT hL3 (by norm_num)
+  have hd3 := dtrig _ (615/1024) (4557/262144) (by norm_num) hx3
+  have hc3 : (2037640161/2500000000) ≤ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ≤ (8348285381/10000000000) := cos_encl2 _ (615/1024) (isub (2037640161/2500000000) (8348285381/10000000000) (imul_nn (16110937/19531250) (8250046281/10000000000) pt9.1 hd3.1 (by norm_num)) (imul_px (-982391/100000000) (982391/100000000) pt9.2 hd3.2 (by norm_num)) (by norm_num))
+  have hs3 : (5506990539/10000000000) ≤ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ≤ (2897337509/5000000000) := sin_encl2 _ (615/1024) (iadd (5506990539/10000000000) (2897337509/5000000000) (imul_nn (5650405841/10000000000) (1412814929/2500000000) pt9.2 hd3.1 (by norm_num)) (imul_px (-71707651/5000000000) (71707651/5000000000) pt9.1 hd3.2 (by norm_num)) (by norm_num))
+  have hr3 : (878691997/2000000000) ≤ rr 3 σ t ∧ rr 3 σ t ≤ (931443981/2000000000) := imul_nn (878691997/2000000000) (931443981/2000000000) hp3 hc3 (by norm_num)
+  have hi3 : (1484237933/5000000000) ≤ ii 3 σ t ∧ ii 3 σ t ≤ (1616324467/5000000000) := imul_nn (1484237933/5000000000) (1616324467/5000000000) hp3 hs3 (by norm_num)
+  have hS3 : (4131308617/2000000000) ≤ SR 3 σ t ∧ SR 3 σ t ≤ (2639261641/1250000000) := SR_step 2 hS2 hr3 (by norm_num)
+  have hI3 : (2701958687/5000000000) ≤ SI 3 σ t ∧ SI 3 σ t ≤ (1172573759/2000000000) := SI_step 2 hI2 hi3 (by norm_num)
+  have e1 := imul_py (-4948615577/5000000000) (-9037237599/10000000000) hM hS3 (by norm_num)
+  have e2 := imul_nn (2803546/9765625) (1648931849/5000000000) hT hI3 (by norm_num)
+  have e3 := icmul (2636075991/2000000000) (2794331943/2000000000) (((3:ℕ)):ℝ) (by positivity) hr3 (by norm_num)
+  have hPR : (1230795981/2000000000) ≤ PRe 3 σ t ∧ PRe 3 σ t ≤ (4116142907/5000000000) := iadd (1230795981/2000000000) (4116142907/5000000000) (iadd (-140528001/200000000) (-5739373901/10000000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (10973788513/10000000000) (2375335477/2000000000) hT hS3 (by norm_num)
+  have f2 := imul_py (-687054937/2500000000) (-2364213851/10000000000) hM hI3 (by norm_num)
+  have f3 := icmul (4452713799/5000000000) (4848973401/5000000000) (((3:ℕ)):ℝ) (by positivity) hi3 (by norm_num)
+  have hPI : (1820027781/5000000000) ≤ PIm 3 σ t ∧ PIm 3 σ t ≤ (1143893907/2000000000) := isub (1820027781/5000000000) (1143893907/2000000000) (isub (3334500591/2500000000) (14624897133/10000000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (1230795981/2000000000)^2 ≤ PRe 3 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (1820027781/5000000000)^2 ≤ PIm 3 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 3 σ t (17/32) (9/16) (9/16) (9359429/16777216) (1230795981/2000000000) (1820027781/5000000000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp3.2 hdR hdI (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx4 (σ t : ℝ) (h1 : (9/16) ≤ σ) (h2 : σ ≤ (5/8)) (h3 : (1/2) ≤ t) (h4 : t ≤ (9/16)) : ZC σ t := by
+  refine ⟨3, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (1/2) ≤ t ∧ t ≤ (9/16) := ⟨h3, h4⟩
+  have hM : (-7/16) ≤ σ - 1 ∧ σ - 1 ≤ (-3/8) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (2719669/4194304) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (11360321/16777216) := rpow_mid 2 (by norm_num) rp13 rp14 h1 h2
+  have hx2 : (363261/1048576) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (408835/1048576) := imul_nn (363261/1048576) (408835/1048576) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (377/1024) (22787/1048576) (by norm_num) hx2
+  have hc2 : (1156185229/1250000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (4704054339/5000000000) := cos_encl2 _ (377/1024) (isub (1156185229/1250000000) (4704054339/5000000000) (imul_nn (9327693737/10000000000) (9329896773/10000000000) pt12.1 hd2.1 (by norm_num)) (imul_px (-15642381/2000000000) (15642381/2000000000) pt12.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (3395429959/10000000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (3801782789/10000000000) := sin_encl2 _ (377/1024) (iadd (3395429959/10000000000) (3801782789/10000000000) (imul_nn (179909073/500000000) (449878911/1250000000) pt12.2 hd2.1 (by norm_num)) (imul_px (-202751501/10000000000) (202751501/10000000000) pt12.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (5997545481/10000000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (6370492851/10000000000) := imul_nn (5997545481/10000000000) (6370492851/10000000000) hp2 hc2 (by norm_num)
+  have hi2 : (2201663399/10000000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (643573297/2500000000) := imul_nn (2201663399/10000000000) (643573297/2500000000) hp2 hs2 (by norm_num)
+  have hS2 : (15997545481/10000000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (16370492851/10000000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (2201663399/10000000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (643573297/2500000000) := SI_step 1 hI1 hi2 (by norm_num)
+  have hL3 := logb3
+  have hp3 : (8443431/16777216) ≤ (((3:ℕ)):ℝ)^(-σ) ∧ (((3:ℕ)):ℝ)^(-σ) ≤ (4521779/8388608) := rpow_mid 3 (by norm_num) rp16 rp17 h1 h2
+  have hx3 : (143923/262144) ≤ t * Real.log (((3:ℕ)):ℝ) ∧ t * Real.log (((3:ℕ)):ℝ) ≤ (161997/262144) := imul_nn (143923/262144) (161997/262144) hT hL3 (by norm_num)
+  have hd3 := dtrig _ (1195/2048) (9037/262144) (by norm_num) hx3
+  have hc3 : (1630105503/2000000000) ≤ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((3:ℕ)):ℝ)) ≤ (4267672773/5000000000) := cos_encl2 _ (1195/2048) (isub (1630105503/2000000000) (4267672773/5000000000) (imul_nn (521278567/625000000) (8345415989/10000000000) pt15.1 hd3.1 (by norm_num)) (imul_px (-189929557/10000000000) (189929557/10000000000) pt15.2 hd3.2 (by norm_num)) (by norm_num))
+  have hs3 : (104369611/200000000) ≤ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((3:ℕ)):ℝ)) ≤ (144928609/250000000) := sin_encl2 _ (1195/2048) (iadd (104369611/200000000) (144928609/250000000) (imul_nn (2753087787/5000000000) (688681167/1250000000) pt15.2 hd3.1 (by norm_num)) (imul_px (-17980939/625000000) (17980939/625000000) pt15.1 hd3.2 (by norm_num)) (by norm_num))
+  have hr3 : (12818429/31250000) ≤ rr 3 σ t ∧ rr 3 σ t ≤ (4600876123/10000000000) := imul_nn (12818429/31250000) (4600876123/10000000000) hp3 hc3 (by norm_num)
+  have hi3 : (656573183/2500000000) ≤ ii 3 σ t ∧ ii 3 σ t ≤ (1562440731/5000000000) := imul_nn (656573183/2500000000) (1562440731/5000000000) hp3 hs3 (by norm_num)
+  have hS3 : (20099442761/10000000000) ≤ SR 3 σ t ∧ SR 3 σ t ≤ (10485684487/5000000000) := SR_step 2 hS2 hr3 (by norm_num)
+  have hI3 : (4827956131/10000000000) ≤ SI 3 σ t ∧ SI 3 σ t ≤ (113983493/200000000) := SI_step 2 hI2 hi3 (by norm_num)
+  have e1 := imul_py (-9174973927/10000000000) (-1507458207/2000000000) hM hS3 (by norm_num)
+  have e2 := imul_nn (482795613/2000000000) (3205785741/10000000000) hT hI3 (by norm_num)
+  have e3 := icmul (38455287/31250000) (13802628369/10000000000) (((3:ℕ)):ℝ) (by positivity) hr3 (by norm_num)
+  have hPR : (2772347989/5000000000) ≤ PRe 3 σ t ∧ PRe 3 σ t ≤ (378844923/400000000) := iadd (2772347989/5000000000) (378844923/400000000) (iadd (-3380497931/5000000000) (-2165752647/5000000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (502486069/500000000) (1474549381/1250000000) hT hS3 (by norm_num)
+  have f2 := imul_py (-249338891/1000000000) (-1810483549/10000000000) hM hI3 (by norm_num)
+  have f3 := icmul (1969719549/2500000000) (4687322193/5000000000) (((3:ℕ)):ℝ) (by positivity) hi3 (by norm_num)
+  have hPI : (2485560543/10000000000) ≤ PIm 3 σ t ∧ PIm 3 σ t ≤ (3205452881/5000000000) := isub (2485560543/10000000000) (3205452881/5000000000) (isub (11860204929/10000000000) (7144891979/5000000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (2772347989/5000000000)^2 ≤ PRe 3 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (2485560543/10000000000)^2 ≤ PIm 3 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 3 σ t (9/16) (5/8) (9/16) (4521779/8388608) (2772347989/5000000000) (2485560543/10000000000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp3.2 hdR hdI (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx5 (σ t : ℝ) (h1 : (5/8) ≤ σ) (h2 : σ ≤ (3/4)) (h3 : (1/2) ≤ t) (h4 : t ≤ (9/16)) : ZC σ t := by
+  refine ⟨2, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (1/2) ≤ t ∧ t ≤ (9/16) := ⟨h3, h4⟩
+  have hM : (-3/8) ≤ σ - 1 ∧ σ - 1 ≤ (-1/4) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (4987895/8388608) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (10878681/16777216) := rpow_mid 2 (by norm_num) rp18 rp19 h1 h2
+  have hx2 : (363261/1048576) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (408835/1048576) := imul_nn (363261/1048576) (408835/1048576) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (377/1024) (22787/1048576) (by norm_num) hx2
+  have hc2 : (1156185229/1250000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (4704054339/5000000000) := cos_encl2 _ (377/1024) (isub (1156185229/1250000000) (4704054339/5000000000) (imul_nn (9327693737/10000000000) (9329896773/10000000000) pt12.1 hd2.1 (by norm_num)) (imul_px (-15642381/2000000000) (15642381/2000000000) pt12.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (3395429959/10000000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (3801782789/10000000000) := sin_encl2 _ (377/1024) (iadd (3395429959/10000000000) (3801782789/10000000000) (imul_nn (179909073/500000000) (449878911/1250000000) pt12.2 hd2.1 (by norm_num)) (imul_px (-202751501/10000000000) (202751501/10000000000) pt12.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (1374943381/2500000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (1220081009/2000000000) := imul_nn (1374943381/2500000000) (1220081009/2000000000) hp2 hc2 (by norm_num)
+  have hi2 : (2018934263/10000000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (7703599/31250000) := imul_nn (2018934263/10000000000) (7703599/31250000) hp2 hs2 (by norm_num)
+  have hS2 : (3874943381/2500000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (3220081009/2000000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (2018934263/10000000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (7703599/31250000) := SI_step 1 hI1 hi2 (by norm_num)
+  have e1 := imul_py (-1509412973/2500000000) (-3874943381/10000000000) hM hS2 (by norm_num)
+  have e2 := imul_nn (1009467131/10000000000) (69332391/500000000) hT hI2 (by norm_num)
+  have e3 := icmul (1374943381/1250000000) (1220081009/1000000000) (((2:ℕ)):ℝ) (by positivity) hr2 (by norm_num)
+  have hPR : (5971362287/10000000000) ≤ PRe 2 σ t ∧ PRe 2 σ t ≤ (9712514529/10000000000) := iadd (5971362287/10000000000) (9712514529/10000000000) (iadd (-5028184761/10000000000) (-2488295561/10000000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (3874943381/5000000000) (4528238919/5000000000) hT hS2 (by norm_num)
+  have f2 := imul_py (-23110797/250000000) (-100946713/2000000000) hM hI2 (by norm_num)
+  have f3 := icmul (2018934263/5000000000) (7703599/15625000) (((2:ℕ)):ℝ) (by positivity) hi2 (by norm_num)
+  have hPI : (3324316967/10000000000) ≤ PIm 2 σ t ∧ PIm 2 σ t ≤ (742880149/1250000000) := isub (3324316967/10000000000) (742880149/1250000000) (isub (8254620327/10000000000) (4990454859/5000000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (5971362287/10000000000)^2 ≤ PRe 2 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (3324316967/10000000000)^2 ≤ PIm 2 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 2 σ t (5/8) (3/4) (9/16) (10878681/16777216) (5971362287/10000000000) (3324316967/10000000000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp2.2 hdR hdI (by norm_num)
+
+set_option maxHeartbeats 4000000 in
+theorem bx6 (σ t : ℝ) (h1 : (3/4) ≤ σ) (h2 : σ ≤ (1)) (h3 : (1/2) ≤ t) (h4 : t ≤ (9/16)) : ZC σ t := by
+  refine ⟨2, by norm_num, ?_⟩
+  have hS1 : (1) ≤ SR 1 σ t ∧ SR 1 σ t ≤ (1) := by rw [SR_one]; norm_num
+  have hI1 : (0) ≤ SI 1 σ t ∧ SI 1 σ t ≤ (0) := by rw [SI_one]; norm_num
+  have hT : (1/2) ≤ t ∧ t ≤ (9/16) := ⟨h3, h4⟩
+  have hM : (-1/4) ≤ σ - 1 ∧ σ - 1 ≤ (0) := ⟨by linarith, by linarith⟩
+  have hL2 := logb2
+  have hp2 : (4194303/8388608) ≤ (((2:ℕ)):ℝ)^(-σ) ∧ (((2:ℕ)):ℝ)^(-σ) ≤ (9975795/16777216) := rpow_mid 2 (by norm_num) rp20 rp21 h1 h2
+  have hx2 : (363261/1048576) ≤ t * Real.log (((2:ℕ)):ℝ) ∧ t * Real.log (((2:ℕ)):ℝ) ≤ (408835/1048576) := imul_nn (363261/1048576) (408835/1048576) hT hL2 (by norm_num)
+  have hd2 := dtrig _ (377/1024) (22787/1048576) (by norm_num) hx2
+  have hc2 : (1156185229/1250000000) ≤ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.cos (t * Real.log (((2:ℕ)):ℝ)) ≤ (4704054339/5000000000) := cos_encl2 _ (377/1024) (isub (1156185229/1250000000) (4704054339/5000000000) (imul_nn (9327693737/10000000000) (9329896773/10000000000) pt12.1 hd2.1 (by norm_num)) (imul_px (-15642381/2000000000) (15642381/2000000000) pt12.2 hd2.2 (by norm_num)) (by norm_num))
+  have hs2 : (3395429959/10000000000) ≤ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ∧ Real.sin (t * Real.log (((2:ℕ)):ℝ)) ≤ (3801782789/10000000000) := sin_encl2 _ (377/1024) (iadd (3395429959/10000000000) (3801782789/10000000000) (imul_nn (179909073/500000000) (449878911/1250000000) pt12.2 hd2.1 (by norm_num)) (imul_px (-202751501/10000000000) (202751501/10000000000) pt12.1 hd2.2 (by norm_num)) (by norm_num))
+  have hr2 : (4624739813/10000000000) ≤ rr 2 σ t ∧ rr 2 σ t ≤ (5594096393/10000000000) := imul_nn (4624739813/10000000000) (5594096393/10000000000) hp2 hc2 (by norm_num)
+  have hi2 : (848857287/5000000000) ≤ ii 2 σ t ∧ ii 2 σ t ≤ (2260554179/10000000000) := imul_nn (848857287/5000000000) (2260554179/10000000000) hp2 hs2 (by norm_num)
+  have hS2 : (14624739813/10000000000) ≤ SR 2 σ t ∧ SR 2 σ t ≤ (15594096393/10000000000) := SR_step 1 hS1 hr2 (by norm_num)
+  have hI2 : (848857287/5000000000) ≤ SI 2 σ t ∧ SI 2 σ t ≤ (2260554179/10000000000) := SI_step 1 hI1 hi2 (by norm_num)
+  have e1 := imul_py (-3898524099/10000000000) (0) hM hS2 (by norm_num)
+  have e2 := imul_nn (848857287/10000000000) (635780863/5000000000) hT hI2 (by norm_num)
+  have e3 := icmul (4624739813/5000000000) (5594096393/5000000000) (((2:ℕ)):ℝ) (by positivity) hr2 (by norm_num)
+  have hPR : (3099906407/5000000000) ≤ PRe 2 σ t ∧ PRe 2 σ t ≤ (778734657/625000000) := iadd (3099906407/5000000000) (778734657/625000000) (iadd (-762416703/2500000000) (635780863/5000000000) e1 e2 (by norm_num)) e3 (by norm_num)
+  have f1 := imul_nn (3656184953/5000000000) (4385839611/5000000000) hT hS2 (by norm_num)
+  have f2 := imul_py (-113027709/2000000000) (0) hM hI2 (by norm_num)
+  have f3 := icmul (848857287/2500000000) (2260554179/5000000000) (((2:ℕ)):ℝ) (by positivity) hi2 (by norm_num)
+  have hPI : (697815387/2500000000) ≤ PIm 2 σ t ∧ PIm 2 σ t ≤ (5941388619/10000000000) := isub (697815387/2500000000) (5941388619/10000000000) (isub (3656184953/5000000000) (9336817767/10000000000) f1 f2 (by norm_num)) f3 (by norm_num)
+  have hdR : (3099906407/5000000000)^2 ≤ PRe 2 σ t ^ 2 := sq_lo_pos hPR (by norm_num) (by norm_num)
+  have hdI : (697815387/2500000000)^2 ≤ PIm 2 σ t ^ 2 := sq_lo_pos hPI (by norm_num) (by norm_num)
+  exact crit_of_bounds 2 σ t (3/4) (1) (9/16) (9975795/16777216) (3099906407/5000000000) (697815387/2500000000) (by norm_num) h1 h2 (by norm_num) (by linarith) h4 hp2.2 hdR hdI (by norm_num)
+
+theorem cover (σ t : ℝ) (h1 : (1/2) ≤ σ) (h2 : σ ≤ (1)) (h3 : (1/2) ≤ t) (h4 : t ≤ (9/16)) : ZC σ t := by
+  rcases le_total σ (3/4) with hh | hh
+  · 
+    rcases le_total σ (5/8) with hh | hh
+    · 
+      rcases le_total σ (9/16) with hh | hh
+      · 
+        rcases le_total t (17/32) with hh | hh
+        · 
+          rcases le_total σ (17/32) with hh | hh
+          · 
+            exact bx0 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+          · 
+            exact bx1 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+        · 
+          rcases le_total σ (17/32) with hh | hh
+          · 
+            exact bx2 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+          · 
+            exact bx3 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+      · 
+        exact bx4 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+    · 
+      exact bx5 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+  · 
+    exact bx6 σ t (by linarith) (by linarith) (by linarith) (by linarith)
+
+theorem zeta_ne_zero_rect (s : ℂ) : (1/2) ≤ s.re → s.re < 1 → (1/2) ≤ |s.im| → |s.im| ≤ (9/16) → riemannZeta s ≠ 0 := by
+  intro h1 h2 h0 h3
+  exact zeta_of_ZC s (by linarith) h2 (cover s.re |s.im| h1 h2.le h0 h3)
+
+end RB_stub
+end EM
+
+#print axioms EM.RB_stub.zeta_ne_zero_rect

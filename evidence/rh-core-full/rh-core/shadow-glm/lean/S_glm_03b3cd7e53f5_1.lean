@@ -1,0 +1,14 @@
+import Mathlib
+
+open scoped Real
+
+
+
+
+
+set_option maxHeartbeats 400000 in
+theorem check_me (a b : ℝ) : -(a ^ 2 + b ^ 2) ≤ 2 * a * b := by
+  have h : 0 ≤ (a + b) ^ 2 := sq_nonneg (a + b)
+  linarith
+
+#print axioms check_me

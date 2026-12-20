@@ -1,0 +1,12 @@
+import Mathlib
+open DirichletCharacter
+#check @DirichletCharacter.LSeriesSummable_twist_vonMangoldt
+#check @ArithmeticFunction.LSeriesSummable_vonMangoldt
+#check @LSeriesSummable.of_norm_le
+#check @LSeriesSummable_of_le
+#check @LSeriesSummable.congr'
+#check @ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div
+#check @DirichletCharacter.LFunctionTrivChar
+#print DirichletCharacter.LFunctionTrivChar
+#check @LSeries.norm_term_le
+#check @LSeriesSummable.of_le

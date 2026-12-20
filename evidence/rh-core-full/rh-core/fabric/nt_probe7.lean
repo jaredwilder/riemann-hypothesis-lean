@@ -1,0 +1,15 @@
+import Mathlib
+open DirichletCharacter
+#check @DirichletCharacter.LFunctionTrivChar₁
+#print DirichletCharacter.LFunctionTrivChar₁
+#check @DirichletCharacter.differentiable_LFunctionTrivChar₁
+#check @DirichletCharacter.LFunctionTrivChar₁_apply_of_ne_one
+#check @DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero
+#check @DirichletCharacter.LFunctionTrivChar₁_ne_zero
+#check @MulChar.star_apply
+#check @MulChar.star_apply'
+#check @MulChar.inv_apply_eq_conj
+#check @DirichletCharacter.star_apply
+#check @MulChar.inv_apply'
+#check @MulChar.inv_apply
+#check @DirichletCharacter.LFunction_conj

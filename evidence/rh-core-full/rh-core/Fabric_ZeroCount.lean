@@ -1,0 +1,313 @@
+import Mathlib
+
+lemma conjA_cpow_aux (n : ℕ) (s : ℂ) :
+    (1 : ℂ) / (n : ℂ) ^ (starRingEnd ℂ s) = starRingEnd ℂ (1 / (n : ℂ) ^ s) := by
+  have hx : ((n : ℂ)).arg ≠ Real.pi := by
+    rw [show (n : ℂ) = ((n : ℝ) : ℂ) by simp]
+    rw [Complex.arg_ofReal_of_nonneg (by positivity)]
+    exact Real.pi_pos.ne
+  rw [Complex.cpow_conj _ _ hx, Complex.conj_natCast, map_div₀, map_one]
+
+lemma conjA_zeta_of_one_lt {s : ℂ} (hs : 1 < s.re) :
+    riemannZeta (starRingEnd ℂ s) = starRingEnd ℂ (riemannZeta s) := by
+  have hs' : 1 < (starRingEnd ℂ s).re := by simpa using hs
+  rw [zeta_eq_tsum_one_div_nat_cpow hs, zeta_eq_tsum_one_div_nat_cpow hs', Complex.conj_tsum]
+  apply tsum_congr
+  intro n
+  exact conjA_cpow_aux n s
+
+lemma conjA_conj_ne_one {s : ℂ} (hs : s ≠ 1) : starRingEnd ℂ s ≠ 1 := by
+  intro h
+  apply hs
+  simpa using congrArg (starRingEnd ℂ) h
+
+lemma conjA_diff (s : ℂ) (hs : s ≠ 1) :
+    DifferentiableAt ℂ (fun z => starRingEnd ℂ (riemannZeta (starRingEnd ℂ z))) s := by
+  have h1 := (differentiableAt_riemannZeta (conjA_conj_ne_one hs)).conj_conj
+  rw [Complex.conj_conj] at h1
+  exact h1
+
+lemma conjA_analytic :
+    AnalyticOnNhd ℂ (fun z => starRingEnd ℂ (riemannZeta (starRingEnd ℂ z))) {1}ᶜ := by
+  have hd : DifferentiableOn ℂ (fun z => starRingEnd ℂ (riemannZeta (starRingEnd ℂ z))) {1}ᶜ := by
+    intro s hs
+    exact (conjA_diff s (Set.mem_compl_singleton_iff.mp hs)).differentiableWithinAt
+  exact hd.analyticOnNhd isOpen_compl_singleton
+
+lemma conjA_preconnected : IsPreconnected ({1} : Set ℂ)ᶜ := by
+  have hr : 1 < Module.rank ℝ ℂ := by
+    rw [Complex.rank_real_complex]
+    norm_num
+  exact (isConnected_compl_singleton_of_one_lt_rank hr (1 : ℂ)).isPreconnected
+
+lemma conjA_eventually_eq :
+    Filter.EventuallyEq (nhds (2 : ℂ))
+      (fun z => starRingEnd ℂ (riemannZeta (starRingEnd ℂ z))) riemannZeta := by
+  have hev : ∀ᶠ z in nhds (2 : ℂ), 1 < z.re :=
+    (Complex.continuous_re.tendsto (2 : ℂ)).eventually
+      (lt_mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num))
+  filter_upwards [hev] with z hz
+  have hzc := conjA_zeta_of_one_lt hz
+  show starRingEnd ℂ (riemannZeta (starRingEnd ℂ z)) = riemannZeta z
+  rw [hzc, Complex.conj_conj]
+
+lemma conjA_off_one (s : ℂ) (hs : s ≠ 1) :
+    riemannZeta (starRingEnd ℂ s) = starRingEnd ℂ (riemannZeta s) := by
+  have hg : AnalyticOnNhd ℂ riemannZeta {1}ᶜ :=
+    differentiableOn_riemannZeta.analyticOnNhd isOpen_compl_singleton
+  have hEq : Set.EqOn (fun z => starRingEnd ℂ (riemannZeta (starRingEnd ℂ z))) riemannZeta
+      ({1} : Set ℂ)ᶜ :=
+    AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq conjA_analytic hg conjA_preconnected
+      (show (2 : ℂ) ∈ ({1} : Set ℂ)ᶜ by norm_num) conjA_eventually_eq
+  have h2 : starRingEnd ℂ (riemannZeta (starRingEnd ℂ s)) = riemannZeta s :=
+    hEq (Set.mem_compl_singleton_iff.mpr hs)
+  have := congrArg (starRingEnd ℂ) h2
+  rwa [Complex.conj_conj] at this
+
+lemma conjA_zeta_one_real :
+    starRingEnd ℂ (riemannZeta 1) = riemannZeta 1 := by
+  have hlog : Complex.log (4 * (Real.pi : ℂ)) = ((Real.log (4 * Real.pi) : ℝ) : ℂ) := by
+    have h4 : (4 * (Real.pi : ℂ)) = ((4 * Real.pi : ℝ) : ℂ) := by push_cast; ring
+    rw [h4]
+    exact (Complex.ofReal_log (x := 4 * Real.pi) (by positivity)).symm
+  rw [riemannZeta_one, hlog]
+  rw [map_div₀, map_sub, Complex.conj_ofReal, Complex.conj_ofReal, map_ofNat]
+
+theorem riemannZeta_conj (s : ℂ) :
+    riemannZeta (starRingEnd ℂ s) = starRingEnd ℂ (riemannZeta s) := by
+  by_cases hs : s = 1
+  · subst hs
+    rw [map_one]
+    exact conjA_zeta_one_real.symm
+  · exact conjA_off_one s hs
+
+theorem Gammaℝ_conj (s : ℂ) :
+    Complex.Gammaℝ (starRingEnd ℂ s) = starRingEnd ℂ (Complex.Gammaℝ s) := by
+  have hpi : ((Real.pi : ℝ) : ℂ) ^ (starRingEnd ℂ (-s / 2))
+      = starRingEnd ℂ (((Real.pi : ℝ) : ℂ) ^ (-s / 2)) := by
+    rw [Complex.cpow_conj _ _ (by
+      rw [Complex.arg_ofReal_of_nonneg Real.pi_pos.le]
+      exact Real.pi_pos.ne), Complex.conj_ofReal]
+  rw [Complex.Gammaℝ_def, Complex.Gammaℝ_def, map_mul, ← hpi, ← Complex.Gamma_conj]
+  simp only [map_div₀, map_neg, map_ofNat]
+
+lemma cc_xi_eq_mul {s : ℂ} (hs : 1 < s.re) :
+    completedRiemannZeta s = riemannZeta s * Complex.Gammaℝ s := by
+  have h0 : s ≠ 0 := by
+    rintro rfl
+    norm_num at hs
+  have hΓ : Complex.Gammaℝ s ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos (by linarith)
+  rw [riemannZeta_def_of_ne_zero h0, div_mul_cancel₀ _ hΓ]
+
+lemma cc_xi_conj_of_one_lt {s : ℂ} (hs : 1 < s.re) :
+    completedRiemannZeta (starRingEnd ℂ s) = starRingEnd ℂ (completedRiemannZeta s) := by
+  have hc : 1 < (starRingEnd ℂ s).re := by simpa using hs
+  rw [cc_xi_eq_mul hc, cc_xi_eq_mul hs, riemannZeta_conj, Gammaℝ_conj, map_mul]
+
+lemma cc_xi0_eventually :
+    Filter.EventuallyEq (nhds (2 : ℂ))
+      (fun z => starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ z))) completedRiemannZeta₀ := by
+  have hev : ∀ᶠ z in nhds (2 : ℂ), 1 < z.re :=
+    (Complex.continuous_re.tendsto (2 : ℂ)).eventually
+      (lt_mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num))
+  filter_upwards [hev] with z hz
+  have hc := cc_xi_conj_of_one_lt hz
+  have e1 := completedRiemannZeta_eq (starRingEnd ℂ z)
+  rw [hc] at e1
+  have key : completedRiemannZeta₀ (starRingEnd ℂ z)
+      = starRingEnd ℂ (completedRiemannZeta z) + 1 / starRingEnd ℂ z
+        + 1 / (1 - starRingEnd ℂ z) := by
+    linear_combination -e1
+  have e2 := completedRiemannZeta_eq z
+  have hfin : starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ z))
+      = completedRiemannZeta z + 1 / z + 1 / (1 - z) := by
+    rw [key]
+    simp only [map_add, map_div₀, map_one, map_sub, Complex.conj_conj]
+  show starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ z)) = completedRiemannZeta₀ z
+  rw [hfin]
+  linear_combination e2
+
+lemma cc_xi0_conj_diff :
+    DifferentiableOn ℂ
+      (fun z => starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ z))) Set.univ := by
+  intro s _
+  have hd := differentiable_completedZeta₀ (starRingEnd ℂ s)
+  have h := hd.conj_conj
+  rw [Complex.conj_conj] at h
+  exact h.differentiableWithinAt
+
+theorem cc_xi0_conj (s : ℂ) :
+    completedRiemannZeta₀ (starRingEnd ℂ s) = starRingEnd ℂ (completedRiemannZeta₀ s) := by
+  have hB : AnalyticOnNhd ℂ completedRiemannZeta₀ Set.univ :=
+    (differentiable_completedZeta₀.differentiableOn).analyticOnNhd isOpen_univ
+  have hA : AnalyticOnNhd ℂ
+      (fun z => starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ z))) Set.univ :=
+    cc_xi0_conj_diff.analyticOnNhd isOpen_univ
+  have hEq : Set.EqOn (fun z => starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ z)))
+      completedRiemannZeta₀ Set.univ :=
+    AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq hA hB isPreconnected_univ
+      (Set.mem_univ 2) cc_xi0_eventually
+  have h2 : starRingEnd ℂ (completedRiemannZeta₀ (starRingEnd ℂ s))
+      = completedRiemannZeta₀ s := hEq (Set.mem_univ s)
+  have h3 := congrArg (starRingEnd ℂ) h2
+  rwa [Complex.conj_conj] at h3
+
+theorem completedRiemannZeta_conj (s : ℂ) :
+    completedRiemannZeta (starRingEnd ℂ s) = starRingEnd ℂ (completedRiemannZeta s) := by
+  simp only [completedRiemannZeta_eq, map_sub, map_div₀, map_one, cc_xi0_conj]
+
+
+theorem completedRiemannZeta_critical_line_real (t : ℝ) :
+    (completedRiemannZeta (1/2 + t * Complex.I)).im = 0 := by
+  have hs : starRingEnd ℂ (1/2 + (t : ℂ) * Complex.I) = 1 - (1/2 + (t : ℂ) * Complex.I) := by
+    apply Complex.ext <;> simp <;> norm_num
+  have h1 := completedRiemannZeta_conj (1/2 + (t : ℂ) * Complex.I)
+  rw [hs, completedRiemannZeta_one_sub] at h1
+  exact Complex.conj_eq_iff_im.mp h1.symm
+
+
+theorem completedRiemannZeta_real_axis (x : ℝ) :
+    (completedRiemannZeta (x : ℂ)).im = 0 := by
+  have h := completedRiemannZeta_conj (x : ℂ)
+  rw [Complex.conj_ofReal] at h
+  exact Complex.conj_eq_iff_im.mp h.symm
+
+
+theorem completedRiemannZeta_zero_four_fold {s : ℂ} (h : completedRiemannZeta s = 0) :
+    completedRiemannZeta (1 - starRingEnd ℂ s) = 0 := by
+  rw [completedRiemannZeta_one_sub, completedRiemannZeta_conj, h, map_zero]
+
+
+/-! ## Hardy bridge: the real function Xi on the critical line -/
+
+noncomputable def Xi (t : ℝ) : ℝ := (completedRiemannZeta (1/2 + t * Complex.I)).re
+
+theorem Xi_ofReal_eq (t : ℝ) :
+    completedRiemannZeta (1/2 + (t : ℂ) * Complex.I) = (Xi t : ℂ) := by
+  apply Complex.ext
+  · rw [Complex.ofReal_re]
+    rfl
+  · rw [Complex.ofReal_im]
+    exact completedRiemannZeta_critical_line_real t
+
+
+theorem line_re (t : ℝ) : (1/2 + (t : ℂ) * Complex.I).re = 1/2 := by
+  simp
+
+theorem line_ne_zero (t : ℝ) : (1/2 + (t : ℂ) * Complex.I) ≠ 0 := by
+  intro h
+  have := congrArg Complex.re h
+  rw [line_re] at this
+  norm_num at this
+
+theorem line_one_ne (t : ℝ) : (1 - (1/2 + (t : ℂ) * Complex.I)) ≠ 0 := by
+  intro h
+  have := congrArg Complex.re h
+  rw [Complex.sub_re, Complex.one_re, line_re] at this
+  norm_num at this
+
+theorem Xi_continuous : Continuous Xi := by
+  have hL : Continuous (fun t : ℝ => (1/2 + (t : ℂ) * Complex.I)) := by fun_prop
+  have hz : Continuous (fun t : ℝ => completedRiemannZeta (1/2 + (t : ℂ) * Complex.I)) := by
+    have h0 : Continuous (fun t : ℝ => completedRiemannZeta₀ (1/2 + (t : ℂ) * Complex.I)) :=
+      differentiable_completedZeta₀.continuous.comp hL
+    have h1 : Continuous (fun t : ℝ => 1 / (1/2 + (t : ℂ) * Complex.I)) :=
+      continuous_const.div hL (fun t => line_ne_zero t)
+    have h2 : Continuous (fun t : ℝ => 1 / (1 - (1/2 + (t : ℂ) * Complex.I))) :=
+      continuous_const.div (continuous_const.sub hL) (fun t => line_one_ne t)
+    have heq : (fun t : ℝ => completedRiemannZeta (1/2 + (t : ℂ) * Complex.I))
+        = fun t : ℝ => completedRiemannZeta₀ (1/2 + (t : ℂ) * Complex.I)
+            - 1 / (1/2 + (t : ℂ) * Complex.I) - 1 / (1 - (1/2 + (t : ℂ) * Complex.I)) := by
+      funext t
+      exact completedRiemannZeta_eq _
+    rw [heq]
+    exact (h0.sub h1).sub h2
+  exact Complex.continuous_re.comp hz
+
+
+theorem Xi_even (t : ℝ) : Xi (-t) = Xi t := by
+  unfold Xi
+  have h : (1/2 + ((-t : ℝ) : ℂ) * Complex.I) = 1 - (1/2 + (t : ℂ) * Complex.I) := by
+    push_cast
+    ring
+  rw [h, completedRiemannZeta_one_sub]
+
+
+theorem Xi_zero_of_sign_change (a b : ℝ) (hab : a ≤ b)
+    (h : (0 < Xi a ∧ Xi b < 0) ∨ (Xi a < 0 ∧ 0 < Xi b)) :
+    ∃ t ∈ Set.Icc a b, riemannZeta (1/2 + (t : ℂ) * Complex.I) = 0 := by
+  obtain ⟨t, ht, hXt⟩ : ∃ t ∈ Set.Icc a b, Xi t = 0 := by
+    rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · obtain ⟨t, ht, hv⟩ := (intermediate_value_Icc' hab Xi_continuous.continuousOn)
+        (show (0 : ℝ) ∈ Set.Icc (Xi b) (Xi a) from ⟨h2.le, h1.le⟩)
+      exact ⟨t, ht, hv⟩
+    · obtain ⟨t, ht, hv⟩ := (intermediate_value_Icc hab Xi_continuous.continuousOn)
+        (show (0 : ℝ) ∈ Set.Icc (Xi a) (Xi b) from ⟨h1.le, h2.le⟩)
+      exact ⟨t, ht, hv⟩
+  refine ⟨t, ht, ?_⟩
+  have hc : completedRiemannZeta (1/2 + (t : ℂ) * Complex.I) = 0 := by
+    rw [Xi_ofReal_eq t, hXt, Complex.ofReal_zero]
+  have hΓ : Complex.Gammaℝ (1/2 + (t : ℂ) * Complex.I) ≠ 0 :=
+    Complex.Gammaℝ_ne_zero_of_re_pos (by rw [line_re]; norm_num)
+  rw [riemannZeta_def_of_ne_zero (line_ne_zero t), hc, zero_div]
+
+
+theorem Xi_zero_iff (t : ℝ) : Xi t = 0 ↔ riemannZeta (1/2 + (t : ℂ) * Complex.I) = 0 := by
+  have hΓ : Complex.Gammaℝ (1/2 + (t : ℂ) * Complex.I) ≠ 0 :=
+    Complex.Gammaℝ_ne_zero_of_re_pos (by rw [line_re]; norm_num)
+  have hz : riemannZeta (1/2 + (t : ℂ) * Complex.I)
+      = completedRiemannZeta (1/2 + (t : ℂ) * Complex.I) / Complex.Gammaℝ (1/2 + (t : ℂ) * Complex.I) :=
+    riemannZeta_def_of_ne_zero (line_ne_zero t)
+  rw [hz, div_eq_zero_iff, Xi_ofReal_eq t]
+  simp only [Complex.ofReal_eq_zero, hΓ, or_false]
+
+theorem Xi_zero_symm (t : ℝ) : Xi t = 0 ↔ Xi (-t) = 0 := by
+  rw [Xi_even]
+
+theorem zeta_zero_symm (t : ℝ) :
+    riemannZeta (1/2 + (t : ℂ) * Complex.I) = 0 ↔ riemannZeta (1/2 + ((-t : ℝ) : ℂ) * Complex.I) = 0 := by
+  rw [← Xi_zero_iff, ← Xi_zero_iff, Xi_even]
+
+theorem Xi_zero_Ioo (a b : ℝ) (hab : a < b) (h : Xi a * Xi b < 0) :
+    ∃ t ∈ Set.Ioo a b, Xi t = 0 := by
+  have ha : Xi a ≠ 0 := fun e => by simp [e] at h
+  have hb : Xi b ≠ 0 := fun e => by simp [e] at h
+  obtain ⟨t, ht, hv⟩ : ∃ t ∈ Set.Icc a b, Xi t = 0 := by
+    rcases lt_or_gt_of_ne ha with h1 | h1
+    · have h2 : 0 < Xi b := by nlinarith
+      exact intermediate_value_Icc hab.le Xi_continuous.continuousOn ⟨h1.le, h2.le⟩
+    · have h2 : Xi b < 0 := by nlinarith
+      exact intermediate_value_Icc' hab.le Xi_continuous.continuousOn ⟨h2.le, h1.le⟩
+  refine ⟨t, ⟨?_, ?_⟩, hv⟩
+  · exact lt_of_le_of_ne ht.1 (fun e => ha (e ▸ hv))
+  · exact lt_of_le_of_ne ht.2 (fun e => hb (e ▸ hv))
+
+theorem Xi_sign_changes_zeros (N : ℕ) (p : ℕ → ℝ) (hp : StrictMono p)
+    (hs : ∀ i < N, Xi (p i) * Xi (p (i+1)) < 0) :
+    ∃ S : Finset ℝ, S.card = N ∧ ∀ t ∈ S, riemannZeta (1/2 + (t : ℂ) * Complex.I) = 0 := by
+  have key : ∀ i : ℕ, ∃ t : ℝ, i < N → (p i < t ∧ t < p (i+1) ∧ Xi t = 0) := by
+    intro i
+    by_cases hi : i < N
+    · obtain ⟨t, ht, hx⟩ := Xi_zero_Ioo _ _ (hp (Nat.lt_succ_self i)) (hs i hi)
+      exact ⟨t, fun _ => ⟨ht.1, ht.2, hx⟩⟩
+    · exact ⟨0, fun h => absurd h hi⟩
+  choose t ht using key
+  have hmono : StrictMonoOn t (Set.Iio N) := by
+    apply strictMonoOn_of_lt_add_one (Set.ordConnected_Iio)
+    intro i _ hi hj
+    have h1 := ht i (Set.mem_Iio.mp hi) 
+    have h2 := ht (i+1) (Set.mem_Iio.mp hj)
+    exact lt_trans h1.2.1 h2.1
+  refine ⟨(Finset.range N).image t, ?_, ?_⟩
+  · rw [Finset.card_image_of_injOn, Finset.card_range]
+    intro i hi j hj e
+    exact hmono.injOn (by simpa using hi) (by simpa using hj) e
+  · intro x hx
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+    exact (Xi_zero_iff _).mp (ht i (Finset.mem_range.mp hi)).2.2
+
+#print axioms Xi_zero_iff
+#print axioms Xi_zero_symm
+#print axioms zeta_zero_symm
+#print axioms Xi_zero_Ioo
+#print axioms Xi_sign_changes_zeros

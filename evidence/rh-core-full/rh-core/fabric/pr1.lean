@@ -1,0 +1,15 @@
+import Mathlib
+open Complex
+#print completedRiemannZeta₀
+#print completedHurwitzZetaEven₀
+#check @completedHurwitzZetaEven_eq
+#check @hurwitzEvenFEPair
+#print HurwitzZeta.hurwitzEvenFEPair
+#check @WeakFEPair.Λ₀
+#print WeakFEPair.Λ₀
+#print WeakFEPair.f_modif
+#check @WeakFEPair.hasMellin
+#check @evenKernel_functional_equation
+#check @hasSum_nat_completedHurwitzZetaEven
+#check @completedRiemannZeta_eq
+#check @riemannZeta_eq_tsum_one_div_nat_add_one_cpow

@@ -1,0 +1,4 @@
+import Mathlib
+
+theorem mg_rl_exp_weight_pos_ce2a239fe1 (lam u : ℝ) : 0 < Real.exp (lam * u^1) := by
+  exact Real.exp_pos (lam * u ^ 1)

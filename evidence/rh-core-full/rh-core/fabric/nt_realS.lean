@@ -1,0 +1,2805 @@
+import Mathlib
+namespace EM
+open Complex
+
+noncomputable def emD (a : ℝ) (s : ℂ) : ℂ :=
+  (((a:ℝ):ℂ) ^ (1 - s) - (((a + 1 : ℝ)) : ℂ) ^ (1 - s)) / (s - 1) - (((a + 1 : ℝ)) : ℂ) ^ (-s)
+
+theorem emD_integral (a : ℝ) (ha : 0 < a) (s : ℂ) (hs : s ≠ 1) :
+    emD a s = s * ∫ u in a..(a+1), (((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s - 1) := by
+  have h1s : (1 - s) ≠ 0 := sub_ne_zero.2 (Ne.symm hs)
+  set F : ℝ → ℂ := fun u => (((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s) - (u : ℂ) ^ (1 - s) / (1 - s)
+  have hF : ∀ x ∈ Set.uIcc a (a+1), HasDerivAt F (-s * ((((x - a : ℝ)) : ℂ) * (x : ℂ) ^ (-s - 1))) x := by
+    intro x hx
+    rw [Set.uIcc_of_le (by linarith)] at hx
+    have hxp : 0 < x := lt_of_lt_of_le ha hx.1
+    have hsl := Complex.ofReal_mem_slitPlane.2 hxp
+    have d1 := (Complex.hasStrictDerivAt_cpow_const (c := -s) hsl).hasDerivAt.comp_ofReal
+    have d2 := (Complex.hasStrictDerivAt_cpow_const (c := 1 - s) hsl).hasDerivAt.comp_ofReal
+    have d0 : HasDerivAt (fun u : ℝ => (((u - a : ℝ)) : ℂ)) 1 x := by
+      have := ((hasDerivAt_id x).sub_const a).ofReal_comp
+      simpa using this
+    have := (d0.mul d1).sub (d2.div_const (1 - s))
+    convert this using 1
+    have hx0 : (x : ℂ) ≠ 0 := by exact_mod_cast hxp.ne'
+    have e1 : (1 - s - 1) = -s := by ring
+    have e2 : (x : ℂ) ^ (-s) = (x : ℂ) ^ (-s - 1) * x := by
+      rw [show -s = (-s - 1) + 1 by ring, Complex.cpow_add _ _ hx0, Complex.cpow_one]; ring_nf
+    rw [e1, e2]
+    field_simp
+    push_cast
+    ring
+  have hcont : ContinuousOn (fun x : ℝ => -s * ((((x - a : ℝ)) : ℂ) * (x : ℂ) ^ (-s - 1))) (Set.uIcc a (a+1)) := by
+    intro x hx
+    rw [Set.uIcc_of_le (by linarith)] at hx
+    have hxp : 0 < x := lt_of_lt_of_le ha hx.1
+    apply ContinuousAt.continuousWithinAt
+    apply ContinuousAt.mul continuousAt_const
+    apply ContinuousAt.mul (by fun_prop)
+    exact (Complex.hasStrictDerivAt_cpow_const (c := -s - 1) (Complex.ofReal_mem_slitPlane.2 hxp)).hasDerivAt.continuousAt.comp Complex.continuous_ofReal.continuousAt
+  have hI := intervalIntegral.integral_eq_sub_of_hasDerivAt hF (hcont.intervalIntegrable)
+  rw [intervalIntegral.integral_const_mul] at hI
+  have key : s * ∫ u in a..(a+1), (((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s - 1) = F a - F (a+1) := by
+    linear_combination (-1 : ℂ) * hI
+  rw [key]
+  simp only [F, emD]
+  have : (s - 1) = -(1 - s) := by ring
+  rw [this]
+  field_simp
+  push_cast
+  ring_nf
+
+theorem emI_pt (a : ℝ) (ha : 0 < a) (s : ℂ) (u : ℝ) (hu : u ∈ Set.Icc a (a+1)) :
+    ‖(((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s - 1)‖ ≤ u ^ (-(s.re + 1)) := by
+  have hup : 0 < u := lt_of_lt_of_le ha hu.1
+  rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hup, Complex.norm_real,
+    Real.norm_of_nonneg (by linarith [hu.1])]
+  have : (-s - 1).re = -(s.re + 1) := by simp; ring
+  rw [this]
+  have hp : 0 ≤ u ^ (-(s.re + 1)) := by positivity
+  nlinarith [hu.2]
+
+theorem emD_bound_tele (a : ℝ) (ha : 0 < a) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    ‖emD a s‖ ≤ ‖s‖ * ((a ^ (-s.re) - (a + 1) ^ (-s.re)) / s.re) := by
+  rw [emD_integral a ha s hs, norm_mul]
+  gcongr
+  have hle := intervalIntegral.norm_integral_le_of_norm_le (μ := MeasureTheory.volume)
+    (f := fun u : ℝ => (((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s - 1))
+    (g := fun u : ℝ => u ^ (-(s.re + 1))) (a := a) (b := a + 1) (by linarith)
+    (Filter.Eventually.of_forall (fun u hu => emI_pt a ha s u ⟨hu.1.le, hu.2⟩)) ?_
+  · refine hle.trans (le_of_eq ?_)
+    rw [integral_rpow (Or.inr ⟨by linarith, by
+      rw [Set.uIcc_of_le (by linarith)]; intro h; linarith [h.1]⟩)]
+    have : -(s.re + 1) + 1 = -s.re := by ring
+    rw [this]
+    field_simp
+    ring
+  · apply ContinuousOn.intervalIntegrable
+    intro u hu
+    rw [Set.uIcc_of_le (by linarith)] at hu
+    have hup : 0 < u := lt_of_lt_of_le ha hu.1
+    exact (Real.continuousAt_rpow_const _ _ (Or.inl hup.ne')).continuousWithinAt
+
+theorem emD_bound_pt (a : ℝ) (ha : 0 < a) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    ‖emD a s‖ ≤ ‖s‖ * a ^ (-(s.re + 1)) := by
+  rw [emD_integral a ha s hs, norm_mul]
+  gcongr
+  have := intervalIntegral.norm_integral_le_of_norm_le_const (a := a) (b := a + 1)
+    (C := a ^ (-(s.re + 1)))
+    (f := fun u : ℝ => (((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s - 1)) (by
+      intro u hu
+      rw [Set.uIoc_of_le (by linarith)] at hu
+      refine (emI_pt a ha s u ⟨hu.1.le, hu.2⟩).trans ?_
+      exact Real.rpow_le_rpow_of_nonpos ha hu.1.le (by linarith))
+  refine this.trans (le_of_eq ?_)
+  rw [show a + 1 - a = 1 by ring]; simp
+
+open Filter Topology
+
+theorem tele_tsum {E : Type*} [NormedAddCommGroup E] (f : ℕ → E) (l : E)
+    (hs : Summable (fun n => f n - f (n+1))) (h : Tendsto f atTop (𝓝 l)) :
+    ∑' n, (f n - f (n+1)) = f 0 - l := by
+  have h1 := hs.hasSum.tendsto_sum_nat
+  have h2 : Tendsto (fun n => ∑ i ∈ Finset.range n, (f i - f (i+1))) atTop (𝓝 (f 0 - l)) := by
+    simp_rw [Finset.sum_range_sub']; exact tendsto_const_nhds.sub h
+  exact tendsto_nhds_unique h1 h2
+
+theorem rpow_tend_zero (N : ℕ) (hN : 1 ≤ N) (σ : ℝ) (hσ : 0 < σ) :
+    Tendsto (fun k : ℕ => ((N:ℝ) + k) ^ (-σ)) atTop (𝓝 0) := by
+  have h1 : Tendsto (fun k : ℕ => ((N:ℝ) + k)) atTop atTop :=
+    tendsto_atTop_add_const_left _ _ tendsto_natCast_atTop_atTop
+  exact (tendsto_rpow_neg_atTop hσ).comp h1
+
+theorem tele_real (N : ℕ) (hN : 1 ≤ N) (σ : ℝ) (hσ : 0 < σ) :
+    Summable (fun k : ℕ => ((N:ℝ) + k) ^ (-σ) - ((N:ℝ) + (k+1:ℕ)) ^ (-σ)) ∧
+    ∑' k : ℕ, (((N:ℝ) + k) ^ (-σ) - ((N:ℝ) + (k+1:ℕ)) ^ (-σ)) = (N:ℝ) ^ (-σ) := by
+  have hN' : (1:ℝ) ≤ N := by exact_mod_cast hN
+  have hnn : ∀ k : ℕ, 0 ≤ ((N:ℝ) + k) ^ (-σ) - ((N:ℝ) + (k+1:ℕ)) ^ (-σ) := by
+    intro k
+    have : ((N:ℝ) + (k+1:ℕ)) ^ (-σ) ≤ ((N:ℝ) + k) ^ (-σ) :=
+      Real.rpow_le_rpow_of_nonpos (by positivity) (by push_cast; linarith) (by linarith)
+    linarith
+  have hsum : Summable (fun k : ℕ => ((N:ℝ) + k) ^ (-σ) - ((N:ℝ) + (k+1:ℕ)) ^ (-σ)) := by
+    apply summable_of_sum_range_le hnn (c := (N:ℝ) ^ (-σ))
+    intro n
+    have := Finset.sum_range_sub' (fun k : ℕ => ((N:ℝ) + k) ^ (-σ)) n
+    rw [this]
+    simp only [Nat.cast_zero, add_zero, sub_le_self_iff]
+    positivity
+  refine ⟨hsum, ?_⟩
+  have := tele_tsum (fun k : ℕ => ((N:ℝ) + k) ^ (-σ)) 0 hsum (rpow_tend_zero N hN σ hσ)
+  simpa using this
+
+noncomputable def emTail (N : ℕ) (s : ℂ) : ℂ := ∑' k : ℕ, emD ((N:ℝ) + k) s
+
+theorem emD_shift_bound (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) (k : ℕ) :
+    ‖emD ((N:ℝ) + k) s‖ ≤ ‖s‖ / s.re * (((N:ℝ) + k) ^ (-s.re) - ((N:ℝ) + (k+1:ℕ)) ^ (-s.re)) := by
+  have hN' : (1:ℝ) ≤ N := by exact_mod_cast hN
+  have h := emD_bound_tele ((N:ℝ) + k) (by positivity) s hs0 hs
+  refine h.trans (le_of_eq ?_)
+  push_cast
+  rw [show (N:ℝ) + (k + 1) = (N:ℝ) + k + 1 by ring]
+  field_simp
+
+theorem emTail_summable (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    Summable (fun k : ℕ => emD ((N:ℝ) + k) s) :=
+  Summable.of_norm_bounded ((tele_real N hN s.re hs0).1.mul_left (‖s‖ / s.re))
+    (emD_shift_bound N hN s hs0 hs)
+
+/-- R2: the tail bound. -/
+theorem emTail_bound (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    ‖emTail N s‖ ≤ ‖s‖ * (N:ℝ) ^ (-s.re) / s.re := by
+  have ht := tele_real N hN s.re hs0
+  unfold emTail
+  refine (norm_tsum_le_tsum_norm (emTail_summable N hN s hs0 hs).norm).trans ?_
+  refine (Summable.tsum_le_tsum (emD_shift_bound N hN s hs0 hs) (emTail_summable N hN s hs0 hs).norm
+    (ht.1.mul_left _)).trans (le_of_eq ?_)
+  rw [tsum_mul_left, ht.2]; ring
+
+noncomputable def emMain (N : ℕ) (s : ℂ) : ℂ :=
+  ∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s + (N : ℂ) ^ (1 - s) / (s - 1) - emTail N s
+
+theorem em_of_one_lt (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (hs : 1 < s.re) :
+    riemannZeta s = emMain N s := by
+  have hs0 : 0 < s.re := by linarith
+  have hs1 : s ≠ 1 := by rintro rfl; simp at hs
+  have hN' : (1:ℝ) ≤ N := by exact_mod_cast hN
+  set f : ℕ → ℂ := fun n => 1 / ((n : ℂ) + 1) ^ s with hf
+  have hfs : Summable f := by
+    have := (Complex.summable_one_div_nat_cpow.2 hs)
+    exact (summable_nat_add_iff 1).2 this |>.congr (fun n => by simp [hf])
+  have hz : riemannZeta s = ∑' n, f n := zeta_eq_tsum_one_div_nat_add_one_cpow hs
+  have hsplit := hfs.sum_add_tsum_nat_add N
+  set B : ℕ → ℂ := fun k => ((((N:ℝ) + k + 1 : ℝ)) : ℂ) ^ (-s) with hB
+  have hBf : ∀ k : ℕ, B k = f (k + N) := by
+    intro k
+    simp only [hB, hf]
+    rw [Complex.cpow_neg]; push_cast; rw [one_div]; ring_nf
+  have hBs : Summable B := ((summable_nat_add_iff N).2 hfs).congr (fun k => (hBf k).symm)
+  set g : ℕ → ℂ := fun k => ((((N:ℝ) + k : ℝ)) : ℂ) ^ (1 - s) / (s - 1) with hg
+  have hD : ∀ k : ℕ, emD ((N:ℝ) + k) s = (g k - g (k+1)) - B k := by
+    intro k
+    simp only [emD, hg, hB]
+    push_cast
+    rw [sub_div]; ring_nf
+  have hDs := emTail_summable N hN s hs0 hs1
+  have hAs : Summable (fun k => g k - g (k+1)) :=
+    (hDs.add hBs).congr (fun k => by rw [hD k]; ring)
+  have hgt : Tendsto g atTop (𝓝 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    have e : ∀ k : ℕ, ‖g k‖ = ((N:ℝ) + k) ^ (-(s.re - 1)) / ‖s - 1‖ := by
+      intro k
+      simp only [hg]
+      rw [norm_div, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity)]
+      congr 2; simp
+    simp_rw [e]
+    have := (rpow_tend_zero N hN (s.re - 1) (by linarith)).div_const ‖s - 1‖
+    simpa using this
+  have hA := tele_tsum g 0 hAs hgt
+  have hT : emTail N s = (∑' k, (g k - g (k+1))) - ∑' k, B k := by
+    unfold emTail
+    rw [← hAs.tsum_sub hBs]
+    exact tsum_congr hD
+  have hBsum : ∑' k, B k = ∑' k, f (k + N) := tsum_congr hBf
+  unfold emMain
+  rw [hT, hA, hBsum, hz]
+  simp only [hg, sub_zero]
+  push_cast
+  simp only [add_zero]
+  linear_combination (-1 : ℂ) * hsplit
+theorem halfplane_ne_one_preconnected : IsPreconnected ({s : ℂ | 0 < s.re} \ {1}) := by
+  have hA : IsPreconnected {z : ℂ | 0 < z.re ∧ 0 < z.im} :=
+    (((convex_halfSpace_re_gt 0).inter (convex_halfSpace_im_gt 0)).isPreconnected)
+  have hB : IsPreconnected {z : ℂ | 0 < z.re ∧ z.im < 0} :=
+    (((convex_halfSpace_re_gt 0).inter (convex_halfSpace_im_lt 0)).isPreconnected)
+  have hC : IsPreconnected {z : ℂ | 0 < z.re ∧ z.re < 1} :=
+    (((convex_halfSpace_re_gt 0).inter (convex_halfSpace_re_lt 1)).isPreconnected)
+  have hD : IsPreconnected {z : ℂ | 1 < z.re} := (convex_halfSpace_re_gt 1).isPreconnected
+  have hCA := hC.union (1/2 + Complex.I) (by norm_num) (by norm_num) hA
+  have hCAB := hCA.union (1/2 - Complex.I) (Or.inl (by norm_num)) (by norm_num) hB
+  have hall := hCAB.union (2 + Complex.I) (by simp only [Set.mem_union, Set.mem_setOf_eq]; norm_num) (by norm_num) hD
+  convert hall using 1
+  ext z
+  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff, Set.mem_union]
+  constructor
+  · rintro ⟨h0, h1⟩
+    rcases lt_trichotomy z.re 1 with h | h | h
+    · exact Or.inl (Or.inl (Or.inl ⟨h0, h⟩))
+    · rcases lt_trichotomy z.im 0 with i | i | i
+      · exact Or.inl (Or.inr ⟨h0, i⟩)
+      · exact absurd (Complex.ext (by simpa using h) (by simpa using i)) h1
+      · exact Or.inl (Or.inl (Or.inr ⟨h0, i⟩))
+    · exact Or.inr h
+  · rintro (((⟨h0, h⟩ | ⟨h0, h⟩) | ⟨h0, h⟩) | h)
+    · exact ⟨h0, fun e => by rw [e] at h; simp at h⟩
+    · exact ⟨h0, fun e => by rw [e] at h; simp at h⟩
+    · exact ⟨h0, fun e => by rw [e] at h; simp at h⟩
+    · exact ⟨by linarith, fun e => by rw [e] at h; simp at h⟩
+
+theorem emTail_diff (N : ℕ) (hN : 1 ≤ N) : DifferentiableOn ℂ (emTail N) ({s : ℂ | 0 < s.re} \ {1}) := by
+  have hN' : (1:ℝ) ≤ N := by exact_mod_cast hN
+  intro z hz
+  have hz0 : 0 < z.re := hz.1
+  have hz1 : z ≠ 1 := hz.2
+  set δ := z.re / 2
+  set R := ‖z‖ + 1
+  set U : Set ℂ := {s | δ < s.re ∧ ‖s‖ < R} \ {1}
+  have hU : IsOpen U := ((isOpen_lt continuous_const Complex.continuous_re).inter
+    (isOpen_lt continuous_norm continuous_const)).sdiff isClosed_singleton
+  have hzU : z ∈ U := ⟨⟨by simp only [δ]; linarith, by simp only [R]; linarith⟩, hz1⟩
+  have hδ : 0 < δ := by simp only [δ]; linarith
+  have hsum : Summable (fun k : ℕ => R * ((k : ℝ) + 1) ^ (-(δ + 1))) := by
+    apply Summable.mul_left
+    have h := (Real.summable_nat_rpow (p := -(δ + 1))).2 (by linarith)
+    have := (summable_nat_add_iff 1).2 h
+    simpa using this
+  have hd : DifferentiableOn ℂ (emTail N) U := by
+    apply differentiableOn_tsum_of_summable_norm hsum
+    · intro k s hs
+      have hs1 : s ≠ 1 := hs.2
+      have hpos : (0:ℝ) < (N:ℝ) + k := by positivity
+      have hpos1 : (0:ℝ) < (N:ℝ) + k + 1 := by positivity
+      unfold emD
+      apply DifferentiableAt.differentiableWithinAt
+      apply DifferentiableAt.sub
+      · refine DifferentiableAt.div ?_ (differentiableAt_id.sub (differentiableAt_const _)) (sub_ne_zero.2 hs1)
+        · apply DifferentiableAt.sub
+          · exact ((differentiableAt_const _).sub differentiableAt_id).const_cpow
+              (Or.inl (by exact_mod_cast hpos.ne'))
+          · exact ((differentiableAt_const _).sub differentiableAt_id).const_cpow
+              (Or.inl (by exact_mod_cast hpos1.ne'))
+      · exact (differentiableAt_id.neg).const_cpow (Or.inl (by exact_mod_cast hpos1.ne'))
+    · exact hU
+    · intro k s hs
+      have hsre : δ < s.re := hs.1.1
+      have hR : ‖s‖ < R := hs.1.2
+      have hpos : (0:ℝ) < (N:ℝ) + k := by positivity
+      refine (emD_bound_pt ((N:ℝ) + k) hpos s (by linarith) hs.2).trans ?_
+      have e1 : ((N:ℝ) + k) ^ (-(s.re + 1)) ≤ ((N:ℝ) + k) ^ (-(δ + 1)) :=
+        Real.rpow_le_rpow_of_exponent_le (by linarith [(Nat.cast_nonneg k : (0:ℝ) ≤ k)]) (by linarith)
+      have e2 : ((N:ℝ) + k) ^ (-(δ + 1)) ≤ ((k:ℝ) + 1) ^ (-(δ + 1)) :=
+        Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by linarith)
+      have hp : 0 ≤ ((N:ℝ) + k) ^ (-(s.re + 1)) := by positivity
+      calc ‖s‖ * ((N:ℝ) + k) ^ (-(s.re + 1)) ≤ R * ((N:ℝ) + k) ^ (-(s.re + 1)) := by gcongr
+        _ ≤ R * ((k:ℝ) + 1) ^ (-(δ + 1)) := by
+          have : 0 ≤ R := le_trans (norm_nonneg _) hR.le
+          gcongr; exact e1.trans e2
+  exact ((hd z hzU).differentiableAt (hU.mem_nhds hzU)).differentiableWithinAt
+
+/-- R1: first-order Euler–Maclaurin on Re s > 0, s ≠ 1. -/
+theorem zeta_euler_maclaurin (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1) :
+    riemannZeta s = ∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s + (N : ℂ) ^ (1 - s) / (s - 1)
+      - ∑' k : ℕ, emD ((N:ℝ) + k) s := by
+  have hU : IsOpen ({s : ℂ | 0 < s.re} \ {1}) :=
+    (isOpen_lt continuous_const Complex.continuous_re).sdiff isClosed_singleton
+  have hg : AnalyticOnNhd ℂ (emMain N) ({s : ℂ | 0 < s.re} \ {1}) := by
+    apply DifferentiableOn.analyticOnNhd _ hU
+    intro z hz
+    have hz1 : z ≠ 1 := hz.2
+    have hN0 : (N:ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+    have dS : DifferentiableAt ℂ (fun s : ℂ => ∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s) z := by
+      apply DifferentiableAt.fun_sum
+      intro n _
+      apply DifferentiableAt.div (differentiableAt_const _)
+      · exact differentiableAt_id.const_cpow (Or.inl (by
+          have : (0:ℝ) < (n:ℝ) + 1 := by positivity
+          exact_mod_cast this.ne'))
+      · intro h
+        rw [Complex.cpow_eq_zero_iff] at h
+        have hn : ((n:ℂ) + 1) ≠ 0 := by
+          have : (0:ℝ) < (n:ℝ) + 1 := by positivity
+          exact_mod_cast this.ne'
+        exact hn h.1
+    have dP : DifferentiableAt ℂ (fun s : ℂ => (N : ℂ) ^ (1 - s) / (s - 1)) z :=
+      (((differentiableAt_const _).sub differentiableAt_id).const_cpow (Or.inl hN0)).div
+        (differentiableAt_id.sub (differentiableAt_const _)) (sub_ne_zero.2 hz1)
+    have dT : DifferentiableAt ℂ (emTail N) z :=
+      (emTail_diff N hN z hz).differentiableAt (hU.mem_nhds hz)
+    exact ((dS.add dP).sub dT).differentiableWithinAt
+  have hf : AnalyticOnNhd ℂ riemannZeta ({s : ℂ | 0 < s.re} \ {1}) := by
+    apply DifferentiableOn.analyticOnNhd _ hU
+    intro z hz
+    exact (differentiableAt_riemannZeta hz.2).differentiableWithinAt
+  have hev : Filter.EventuallyEq (nhds (2:ℂ)) riemannZeta (emMain N) := by
+    have : ∀ᶠ z in nhds (2 : ℂ), 1 < z.re :=
+      (Complex.continuous_re.tendsto (2 : ℂ)).eventually
+        (lt_mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num))
+    filter_upwards [this] with z hz
+    exact em_of_one_lt N hN z hz
+  exact hf.eqOn_of_preconnected_of_eventuallyEq hg halfplane_ne_one_preconnected
+    (show (2:ℂ) ∈ ({s : ℂ | 0 < s.re} \ {1}) from ⟨by simp, by norm_num⟩) hev ⟨h0, h1⟩
+
+/-- R4: the certified-check criterion. -/
+theorem zeta_ne_zero_of_main_gt (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1)
+    (h : ‖s‖ * (N:ℝ) ^ (-s.re) / s.re <
+      ‖∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s + (N : ℂ) ^ (1 - s) / (s - 1)‖) :
+    riemannZeta s ≠ 0 := by
+  intro hz
+  have e := zeta_euler_maclaurin N hN s h0 h1
+  rw [hz] at e
+  have hb := emTail_bound N hN s h0 h1
+  have : ∑ n ∈ Finset.range N, 1 / ((n : ℂ) + 1) ^ s + (N : ℂ) ^ (1 - s) / (s - 1) = emTail N s := by
+    unfold emTail; linear_combination -e
+  rw [this] at h
+  linarith
+
+theorem emD_bound_strict (a : ℝ) (ha : 0 < a) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    ‖emD a s‖ < ‖s‖ * ((a ^ (-s.re) - (a + 1) ^ (-s.re)) / s.re) := by
+  have hsn : 0 < ‖s‖ := norm_pos_iff.2 (by rintro rfl; simp at hs0)
+  rw [emD_integral a ha s hs, norm_mul]
+  apply mul_lt_mul_of_pos_left _ hsn
+  have hc1 : ContinuousOn (fun u : ℝ => (u - a) * u ^ (-(s.re + 1))) (Set.Icc a (a+1)) := by
+    intro u hu
+    have hup : 0 < u := lt_of_lt_of_le ha hu.1
+    exact ((continuousAt_id.sub continuousAt_const).mul
+      (Real.continuousAt_rpow_const _ _ (Or.inl hup.ne'))).continuousWithinAt
+  have hc2 : ContinuousOn (fun u : ℝ => u ^ (-(s.re + 1))) (Set.Icc a (a+1)) := by
+    intro u hu
+    have hup : 0 < u := lt_of_lt_of_le ha hu.1
+    exact (Real.continuousAt_rpow_const _ _ (Or.inl hup.ne')).continuousWithinAt
+  have hle := intervalIntegral.norm_integral_le_of_norm_le (μ := MeasureTheory.volume)
+    (f := fun u : ℝ => (((u - a : ℝ)) : ℂ) * (u : ℂ) ^ (-s - 1))
+    (g := fun u : ℝ => (u - a) * u ^ (-(s.re + 1))) (a := a) (b := a + 1) (by linarith)
+    (Filter.Eventually.of_forall (fun u hu => by
+      have hup : 0 < u := lt_of_lt_of_le ha hu.1.le
+      rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hup, Complex.norm_real,
+        Real.norm_of_nonneg (by linarith [hu.1])]
+      have : (-s - 1).re = -(s.re + 1) := by simp; ring
+      rw [this]))
+    (hc1.intervalIntegrable_of_Icc (by linarith))
+  have hlt := intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
+    (show a < a + 1 by linarith) hc1 hc2
+    (fun u hu => by
+      have hup : 0 < u := lt_of_lt_of_le ha hu.1.le
+      have hp : 0 ≤ u ^ (-(s.re + 1)) := by positivity
+      nlinarith [hu.2])
+    ⟨a, ⟨le_rfl, by linarith⟩, by simp; positivity⟩
+  refine lt_of_le_of_lt hle (lt_of_lt_of_le hlt (le_of_eq ?_))
+  rw [integral_rpow (Or.inr ⟨by linarith, by
+    rw [Set.uIcc_of_le (by linarith)]; intro h; linarith [h.1]⟩)]
+  have : -(s.re + 1) + 1 = -s.re := by ring
+  rw [this]
+  field_simp
+  ring
+
+theorem emTail_bound_strict (N : ℕ) (hN : 1 ≤ N) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    ‖emTail N s‖ < ‖s‖ * (N:ℝ) ^ (-s.re) / s.re := by
+  have ht := tele_real N hN s.re hs0
+  have hN' : (1:ℝ) ≤ N := by exact_mod_cast hN
+  unfold emTail
+  refine lt_of_le_of_lt (norm_tsum_le_tsum_norm (emTail_summable N hN s hs0 hs).norm) ?_
+  have h0 : ‖emD ((N:ℝ) + (0:ℕ)) s‖ <
+      ‖s‖ / s.re * (((N:ℝ) + (0:ℕ)) ^ (-s.re) - ((N:ℝ) + (0+1:ℕ)) ^ (-s.re)) := by
+    have := emD_bound_strict ((N:ℝ) + (0:ℕ)) (by simp; linarith) s hs0 hs
+    refine this.trans_le (le_of_eq ?_)
+    push_cast; ring_nf
+  refine lt_of_lt_of_le (Summable.tsum_lt_tsum (i := 0) (emD_shift_bound N hN s hs0 hs) h0
+    (emTail_summable N hN s hs0 hs).norm (ht.1.mul_left _)) (le_of_eq ?_)
+  rw [tsum_mul_left, ht.2]; ring
+
+/-- R3 (general form): ζ(s) ≠ 0 when 0 < Re s, s ≠ 1 and ‖s - 1‖ ≤ Re s. -/
+theorem zeta_ne_zero_of_norm_sub_one_le (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1)
+    (h : ‖s - 1‖ ≤ s.re) : riemannZeta s ≠ 0 := by
+  intro hz
+  have e := zeta_euler_maclaurin 1 le_rfl s h0 h1
+  rw [hz] at e
+  have hb := emTail_bound_strict 1 le_rfl s h0 h1
+  have hs1 : s - 1 ≠ 0 := sub_ne_zero.2 h1
+  have hT : emTail 1 s = s / (s - 1) := by
+    unfold emTail
+    simp only [Nat.cast_one] at e ⊢
+    simp at e
+    have eT : ∑' (k : ℕ), emD (1 + (k:ℝ)) s = 1 + (s - 1)⁻¹ := by linear_combination e
+    rw [eT, eq_div_iff hs1]
+    field_simp
+    ring
+  rw [hT, norm_div] at hb
+  simp at hb
+  have hn1 : 0 < ‖s - 1‖ := norm_pos_iff.2 hs1
+  have hsn : 0 < ‖s‖ := norm_pos_iff.2 (by rintro rfl; simp at h0)
+  rw [div_lt_div_iff₀ hn1 h0] at hb
+  nlinarith
+
+/-- R3 (THE CARVE): a parabola-shaped zero-free region inside Q. -/
+theorem zeta_ne_zero_parabola (s : ℂ) (h1 : 1 / 2 < s.re) (h2 : s.re < 1)
+    (h3 : s.im ^ 2 ≤ 2 * s.re - 1) : riemannZeta s ≠ 0 := by
+  have hs1 : s ≠ 1 := by rintro rfl; simp at h2
+  apply zeta_ne_zero_of_norm_sub_one_le s (by linarith) hs1
+  have hsq : ‖s - 1‖ ^ 2 = (s.re - 1) ^ 2 + s.im ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring
+  have hn := norm_nonneg (s - 1)
+  nlinarith
+
+end EM
+
+open Complex
+
+theorem zeta_growth_raw (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1) :
+    ‖riemannZeta s‖ ≤ 1 + 1 / ‖s - 1‖ + ‖s‖ / s.re := by
+  have h := EM.zeta_euler_maclaurin 1 le_rfl s h0 h1
+  have ht := EM.emTail_bound 1 le_rfl s h0 h1
+  have he : EM.emTail 1 s = ∑' k : ℕ, EM.emD (((1:ℕ):ℝ) + k) s := rfl
+  rw [h, ← he]
+  simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_one, Nat.cast_zero, zero_add,
+    one_cpow, div_one] at ht ⊢
+  simp only [Real.one_rpow, mul_one] at ht
+  have hs1 : s - 1 ≠ 0 := sub_ne_zero.mpr h1
+  calc ‖1 + 1 / (s - 1) - EM.emTail 1 s‖ ≤ ‖(1:ℂ)‖ + ‖1 / (s - 1)‖ + ‖EM.emTail 1 s‖ :=
+        (norm_sub_le _ _).trans (by gcongr; exact norm_add_le _ _)
+    _ ≤ 1 + 1 / ‖s - 1‖ + ‖s‖ / s.re := by
+        rw [norm_one, norm_div, norm_one]; linarith
+
+theorem zeta_two_line_lower (γ : ℝ) :
+    2 - Real.pi ^ 2 / 6 ≤ ‖riemannZeta (2 + (γ:ℂ) * I)‖ := by
+  set s : ℂ := 2 + (γ:ℂ) * I with hsdef
+  have hre : s.re = 2 := by simp [hsdef]
+  have hz := zeta_eq_tsum_one_div_nat_add_one_cpow (s := s) (by rw [hre]; norm_num)
+  have hnorm : ∀ n : ℕ, ‖1 / ((n:ℂ) + 1 + 1) ^ s‖ = 1 / ((n:ℝ) + 2) ^ (2:ℝ) := by
+    intro n
+    have : ((n:ℂ) + 1 + 1) = (((n:ℝ) + 2 : ℝ) : ℂ) := by push_cast; ring
+    rw [this, norm_div, norm_one, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity), hre]
+  have hS : HasSum (fun n : ℕ => 1 / ((n:ℝ) + 2) ^ (2:ℝ)) (Real.pi ^ 2 / 6 - 1) := by
+    have h2 := hasSum_zeta_two
+    rw [← hasSum_nat_add_iff' 2] at h2
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.cast_zero, Nat.cast_one] at h2
+    norm_num at h2
+    convert h2 using 1
+    funext n; rw [Real.rpow_two, one_div]
+  have hsum : Summable (fun n : ℕ => 1 / ((n:ℂ) + 1 + 1) ^ s) := by
+    refine Summable.of_norm ?_
+    simp_rw [hnorm]; exact hS.summable
+  have hsplit := hsum.tsum_eq_zero_add
+  have hsum0 : Summable (fun n : ℕ => 1 / ((n:ℂ) + 1) ^ s) := by
+    exact (summable_nat_add_iff 1).mp (by simpa using hsum)
+  rw [hz, hsum0.tsum_eq_zero_add]
+  simp only [Nat.cast_zero, zero_add, one_cpow, div_one, Nat.cast_add, Nat.cast_one]
+  have hb : ‖∑' n : ℕ, 1 / ((n:ℂ) + 1 + 1) ^ s‖ ≤ Real.pi ^ 2 / 6 - 1 := by
+    refine (norm_tsum_le_tsum_norm (by simp_rw [hnorm]; exact hS.summable)).trans (le_of_eq ?_)
+    simp_rw [hnorm]; exact hS.tsum_eq
+  have := norm_sub_norm_le (1:ℂ) (-(∑' n : ℕ, 1 / ((n:ℂ) + 1 + 1) ^ s))
+  rw [norm_one, norm_neg, sub_neg_eq_add] at this
+  linarith
+
+noncomputable def gz : ℂ → ℂ := Function.update (fun s => (s - 1) * riemannZeta s) 1 1
+
+lemma gz_of_ne {z : ℂ} (h : z ≠ 1) : gz z = (z - 1) * riemannZeta z := by
+  simp [gz, Function.update_of_ne h]
+
+lemma gz_one : gz 1 = 1 := by simp [gz]
+
+lemma gz_eventually {z : ℂ} (h : z ≠ 1) :
+    gz =ᶠ[nhds z] (fun s => (s - 1) * riemannZeta s) := by
+  filter_upwards [isOpen_compl_singleton.mem_nhds h] with w hw
+  exact gz_of_ne hw
+
+lemma gz_diffAt_ne {z : ℂ} (h : z ≠ 1) : DifferentiableAt ℂ gz z := by
+  refine ((differentiableAt_id.sub_const 1).mul (differentiableAt_riemannZeta h)).congr_of_eventuallyEq
+    (gz_eventually h)
+
+lemma gz_differentiable : Differentiable ℂ gz := by
+  intro z
+  by_cases h : z = 1
+  · subst h
+    have hc : ContinuousAt gz 1 := by
+      unfold gz
+      rw [continuousAt_update_same]
+      exact riemannZeta_residue_one
+    refine (Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt ?_ hc).differentiableAt
+    filter_upwards [self_mem_nhdsWithin] with w hw
+    exact gz_diffAt_ne hw
+  · exact gz_diffAt_ne h
+
+lemma gz_logderiv {z : ℂ} (h : z ≠ 1) (hz : riemannZeta z ≠ 0) :
+    -deriv gz z / gz z = -deriv riemannZeta z / riemannZeta z - 1 / (z - 1) := by
+  rw [(gz_eventually h).deriv_eq, gz_of_ne h]
+  have hd : deriv (fun s => (s - 1) * riemannZeta s) z = riemannZeta z + (z - 1) * deriv riemannZeta z := by
+    have h0 : HasDerivAt (fun s : ℂ => s - 1) 1 z := (hasDerivAt_id z).sub_const 1
+    have := h0.mul (differentiableAt_riemannZeta h).hasDerivAt
+    have h2 : HasDerivAt (fun s => (s - 1) * riemannZeta s)
+        (1 * riemannZeta z + (z - 1) * deriv riemannZeta z) z := this
+    rw [h2.deriv]; ring
+  rw [hd]
+  have h1 : z - 1 ≠ 0 := sub_ne_zero.mpr h
+  field_simp
+  ring
+
+lemma gz_zero {w : ℂ} (h : gz w = 0) : w ≠ 1 ∧ riemannZeta w = 0 := by
+  have hw : w ≠ 1 := by rintro rfl; simp [gz_one] at h
+  refine ⟨hw, ?_⟩
+  rw [gz_of_ne hw] at h
+  rcases mul_eq_zero.mp h with h' | h'
+  · exact absurd (sub_eq_zero.mp h') hw
+  · exact h'
+
+noncomputable def zH (s : ℂ) : ℂ :=
+  ((s - 1) * (completedRiemannZeta₀ s - 1 / s) + 1) / Complex.Gammaℝ s
+
+lemma gammaR_diffAt {s : ℂ} (hs : 0 < s.re) : DifferentiableAt ℂ Complex.Gammaℝ s := by
+  have h1 : DifferentiableAt ℂ (fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2)) s :=
+    DifferentiableAt.const_cpow (by fun_prop) (Or.inl (by exact_mod_cast Real.pi_ne_zero))
+  have h2 : DifferentiableAt ℂ (fun s : ℂ => Complex.Gamma (s / 2)) s := by
+    refine DifferentiableAt.comp (g := Complex.Gamma) (f := fun s : ℂ => s / 2) s ?_ (by fun_prop)
+    refine Complex.differentiableAt_Gamma _ (fun m hm => ?_)
+    have := congrArg Complex.re hm
+    simp at this
+    have hm0 : (0:ℝ) ≤ m := Nat.cast_nonneg m
+    linarith
+  have e : Complex.Gammaℝ = fun s : ℂ => (Real.pi : ℂ) ^ (-s / 2) * Complex.Gamma (s / 2) :=
+    funext Complex.Gammaℝ_def
+  rw [e]; exact h1.mul h2
+
+lemma zH_diffOn : DifferentiableOn ℂ zH {s : ℂ | 0 < s.re} := by
+  intro s hs
+  have hs' : 0 < s.re := hs
+  have hs0 : s ≠ 0 := fun h => by simp [h] at hs'
+  refine DifferentiableAt.differentiableWithinAt ?_
+  unfold zH
+  refine DifferentiableAt.div ?_ (gammaR_diffAt hs') (Complex.Gammaℝ_ne_zero_of_re_pos hs')
+  have := differentiable_completedZeta₀ s
+  fun_prop (disch := exact hs0)
+
+lemma zeta_eq_zH {s : ℂ} (hs : 0 < s.re) (h1 : s ≠ 1) : riemannZeta s = zH s / (s - 1) := by
+  have hs0 : s ≠ 0 := fun h => by simp [h] at hs
+  have hg := Complex.Gammaℝ_ne_zero_of_re_pos hs
+  have hs1 : s - 1 ≠ 0 := sub_ne_zero.2 h1
+  have hs1' : 1 - s ≠ 0 := by intro h; apply hs1; linear_combination -h
+  rw [riemannZeta_def_of_ne_zero hs0, completedRiemannZeta_eq, zH]
+  field_simp
+  ring
+
+lemma zH_one : zH 1 = 1 := by simp [zH, Complex.Gammaℝ_one]
+
+lemma zH_ne_zero_real {σ : ℝ} (h1 : 1 ≤ σ) : zH (σ:ℂ) ≠ 0 := by
+  rcases h1.eq_or_lt with h | h
+  · subst h; simp [zH_one]
+  · intro hz
+    have hre : 0 < ((σ:ℂ)).re := by simp; linarith
+    have hne : (σ:ℂ) ≠ 1 := by
+      intro e; have := congrArg Complex.re e; simp at this; linarith
+    have := zeta_eq_zH hre hne
+    rw [hz, zero_div] at this
+    exact riemannZeta_ne_zero_of_one_le_re (s := (σ:ℂ)) (by simp; linarith) this
+
+lemma zH_deriv_cont : ContinuousOn (deriv zH) {s : ℂ | 0 < s.re} := by
+  have hop : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re
+  exact ((zH_diffOn.analyticOnNhd hop).deriv).continuousOn
+
+lemma neg_logderiv_eq {σ : ℝ} (h1 : 1 < σ) :
+    -deriv riemannZeta (σ:ℂ) / riemannZeta (σ:ℂ)
+      = 1 / ((σ:ℂ) - 1) - deriv zH (σ:ℂ) / zH (σ:ℂ) := by
+  have hre : 0 < ((σ:ℂ)).re := by simp; linarith
+  have hne : (σ:ℂ) - 1 ≠ 0 := by
+    intro e; have := congrArg Complex.re e; simp at this; linarith
+  have hzH : zH (σ:ℂ) ≠ 0 := zH_ne_zero_real h1.le
+  have hU : {s : ℂ | 0 < s.re ∧ s ≠ 1} ∈ nhds (σ:ℂ) := by
+    have o1 : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re
+    have o2 : IsOpen ({1}ᶜ : Set ℂ) := isOpen_compl_singleton
+    exact (o1.inter o2).mem_nhds ⟨hre, by intro e; have := congrArg Complex.re e; simp at this; linarith⟩
+  have hev : riemannZeta =ᶠ[nhds (σ:ℂ)] fun s => zH s / (s - 1) := by
+    filter_upwards [hU] with s hs using zeta_eq_zH hs.1 hs.2
+  have hd : DifferentiableAt ℂ zH (σ:ℂ) := zH_diffOn.differentiableAt (isOpen_lt continuous_const Complex.continuous_re |>.mem_nhds hre)
+  have hder : HasDerivAt (fun s => zH s / (s - 1))
+      ((deriv zH (σ:ℂ) * ((σ:ℂ) - 1) - zH (σ:ℂ) * 1) / ((σ:ℂ) - 1) ^ 2) (σ:ℂ) :=
+    hd.hasDerivAt.div ((hasDerivAt_id _).sub_const 1) hne
+  rw [hev.deriv_eq, hder.deriv, hev.eq_of_nhds]
+  field_simp
+  ring
+
+theorem zetaHyp1_proof : ∃ C1 : ℝ, ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+    (-deriv riemannZeta (σ:ℂ) / riemannZeta (σ:ℂ)).re ≤ 1 / (σ - 1) + C1 := by
+  have hK : IsCompact (Complex.ofReal '' Set.Icc (1:ℝ) 2) := isCompact_Icc.image Complex.continuous_ofReal
+  have hsub : Complex.ofReal '' Set.Icc (1:ℝ) 2 ⊆ {s : ℂ | 0 < s.re} := by
+    rintro _ ⟨x, hx, rfl⟩; simp; linarith [hx.1]
+  have hc : ContinuousOn (fun s => deriv zH s / zH s) (Complex.ofReal '' Set.Icc (1:ℝ) 2) := by
+    refine ContinuousOn.div (zH_deriv_cont.mono hsub) ((zH_diffOn.continuousOn).mono hsub) ?_
+    rintro _ ⟨x, hx, rfl⟩; exact zH_ne_zero_real hx.1
+  obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hc
+  refine ⟨M, fun σ h1 h2 => ?_⟩
+  rw [neg_logderiv_eq h1]
+  have hb := hM (σ:ℂ) ⟨σ, ⟨h1.le, h2⟩, rfl⟩
+  have hre : (deriv zH (σ:ℂ) / zH (σ:ℂ)).re ≥ -M := by
+    have := Complex.abs_re_le_norm (deriv zH (σ:ℂ) / zH (σ:ℂ))
+    have := neg_abs_le (deriv zH (σ:ℂ) / zH (σ:ℂ)).re
+    linarith
+  have hr : (1 / ((σ:ℂ) - 1)).re = 1 / (σ - 1) := by
+    have : (1 / ((σ:ℂ) - 1)) = ((1 / (σ - 1) : ℝ) : ℂ) := by push_cast; rfl
+    rw [this, Complex.ofReal_re]
+  rw [Complex.sub_re, hr]; linarith
+
+
+open Real
+
+theorem L1_trig' (θ : ℝ) : 0 ≤ 3 + 4 * Real.cos θ + Real.cos (2 * θ) := by
+  rw [Real.cos_two_mul]
+  nlinarith [sq_nonneg (1 + Real.cos θ)]
+
+lemma lam_term_re (σ t : ℝ) (n : ℕ) :
+    (LSeries.term (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) ((σ:ℂ) + t * Complex.I) n).re
+      = ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (t * Real.log n) := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  · have hn' : (n:ℝ) ≠ 0 := by positivity
+    have hnc : (n:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
+    rw [LSeries.term_of_ne_zero hn.ne', Complex.cpow_def_of_ne_zero hnc, div_eq_mul_inv,
+      ← Complex.exp_neg, ← Complex.ofReal_natCast, ← Complex.ofReal_log (by positivity)]
+    rw [Complex.re_ofReal_mul, Complex.exp_re, Real.rpow_def_of_pos (by positivity)]
+    simp only [Complex.neg_re, Complex.neg_im, Complex.mul_re, Complex.mul_im, Complex.add_re,
+      Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+    rw [Real.cos_neg]
+    ring_nf
+
+
+lemma neg_logderiv_re (σ t : ℝ) (hσ : 1 < σ) :
+    Summable (fun n : ℕ => ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (t * Real.log n)) ∧
+    (-deriv riemannZeta ((σ:ℂ) + t * Complex.I) / riemannZeta ((σ:ℂ) + t * Complex.I)).re
+      = ∑' n : ℕ, ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (t * Real.log n) := by
+  have hre : 1 < ((σ:ℂ) + t * Complex.I).re := by simpa using hσ
+  have hs := ArithmeticFunction.LSeriesSummable_vonMangoldt hre
+  have hsum : Summable (fun n : ℕ => (LSeries.term (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) ((σ:ℂ) + t * Complex.I) n).re) :=
+    hs.mapL Complex.reCLM
+  simp_rw [lam_term_re] at hsum
+  refine ⟨hsum, ?_⟩
+  rw [← ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hre, LSeries,
+    Complex.re_tsum hs]
+  exact tsum_congr (fun n => lam_term_re σ t n)
+
+theorem logderiv_341 {σ : ℝ} (hσ : 1 < σ) (t : ℝ) :
+    0 ≤ 3 * (-deriv riemannZeta (σ:ℂ) / riemannZeta (σ:ℂ)).re
+      + 4 * (-deriv riemannZeta ((σ:ℂ) + t * Complex.I) / riemannZeta ((σ:ℂ) + t * Complex.I)).re
+      + (-deriv riemannZeta ((σ:ℂ) + (2*t:ℝ) * Complex.I) / riemannZeta ((σ:ℂ) + (2*t:ℝ) * Complex.I)).re := by
+  have h0 := neg_logderiv_re σ 0 hσ
+  have h1 := neg_logderiv_re σ t hσ
+  have h2 := neg_logderiv_re σ (2*t) hσ
+  simp only [Complex.ofReal_zero, zero_mul, add_zero, zero_mul, Real.cos_zero, mul_one] at h0
+  rw [h0.2, h1.2, h2.2, ← tsum_mul_left, ← tsum_mul_left,
+    ← (h0.1.mul_left 3).tsum_add (h1.1.mul_left 4),
+    ← ((h0.1.mul_left 3).add (h1.1.mul_left 4)).tsum_add h2.1]
+  refine tsum_nonneg (fun n => ?_)
+  have hc := L1_trig' (t * Real.log n)
+  have hp : 0 ≤ ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) :=
+    mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+  have : 3 * (ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ))
+      + 4 * (ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (t * Real.log n))
+      + ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (2 * t * Real.log n)
+      = (ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ)) * (3 + 4 * Real.cos (t * Real.log n) + Real.cos (2 * (t * Real.log n))) := by
+    rw [show 2 * t * Real.log n = 2 * (t * Real.log n) by ring]; ring
+  show 0 ≤ 3 * (ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ))
+      + 4 * (ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (t * Real.log n))
+      + ArithmeticFunction.vonMangoldt n * (n:ℝ) ^ (-σ) * Real.cos (2 * t * Real.log n)
+  rw [this]; exact mul_nonneg hp hc
+
+
+def ZetaHyp1 : Prop := ∃ C1 : ℝ, ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+  (-deriv riemannZeta (σ:ℂ) / riemannZeta (σ:ℂ)).re ≤ 1 / (σ - 1) + C1
+
+def ZetaHyp3 : Prop := ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ β : ℝ, 1 < σ → σ ≤ 2 → β < σ →
+  riemannZeta ((β:ℂ) + (γ:ℂ) * Complex.I) = 0 →
+  (-deriv riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I) / riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+    ≤ C * Real.log |γ| - 1 / (σ - β)
+
+def ZetaHyp3b : Prop := ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+  (-deriv riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I) / riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+    ≤ C * Real.log |γ|
+
+theorem zeta_zero_free_of_hyp (H1 : ZetaHyp1) (H3 : ZetaHyp3) (H3b : ZetaHyp3b) :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      riemannZeta ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 := by
+  obtain ⟨C1, h1⟩ := H1
+  obtain ⟨C3, h3⟩ := H3
+  obtain ⟨C4, h4⟩ := H3b
+  set K : ℝ := 6 * |C1| + 4 * |C3| + 2 * |C4| + 1 with hK
+  have hK1 : 1 ≤ K := by
+    have := abs_nonneg C1; have := abs_nonneg C3; have := abs_nonneg C4; linarith
+  have hKpos : 0 < K := by linarith
+  refine ⟨1 / (14 * K), by positivity, ?_⟩
+  intro β t ht hβ hz
+  have hlog2 : (1:ℝ)/2 < Real.log 2 := by
+    have := Real.log_two_gt_d9; linarith
+  have hL2 : Real.log 2 ≤ Real.log |t| := Real.log_le_log (by norm_num) ht
+  set L := Real.log |t| with hL
+  have hLpos : 0 < L := by linarith
+  by_cases hb1 : 1 ≤ β
+  · exact riemannZeta_ne_zero_of_one_le_re (s := (β:ℂ) + (t:ℂ) * Complex.I) (by simpa using hb1) hz
+  push Not at hb1
+  set a : ℝ := 1 / (2 * K * L) with ha
+  have hapos : 0 < a := by positivity
+  have hKL : 0 < K * L := by positivity
+  have hσ1 : 1 < 1 + a := by linarith
+  have hale : a ≤ 1 := by
+    rw [ha, div_le_one (by positivity)]; nlinarith
+  set σ : ℝ := 1 + a with hσ
+  have hσ2 : σ ≤ 2 := by linarith
+  have hβσ : β < σ := by linarith
+  have e3 := logderiv_341 (σ := σ) (by linarith) t
+  have hA := h1 σ (by linarith) hσ2
+  have hB := h3 t ht σ β (by linarith) hσ2 hβσ hz
+  have ht2 : 2 ≤ |2 * t| := by rw [abs_mul]; norm_num; linarith
+  have hD := h4 (2*t) ht2 σ (by linarith) hσ2
+  have hlog2t : Real.log |2 * t| ≤ 2 * L := by
+    rw [abs_mul, Real.log_mul (by norm_num) (by positivity)]
+    have : |(2:ℝ)| = 2 := by norm_num
+    rw [this]; linarith
+  have hsub : σ - 1 = a := by rw [hσ]; ring
+  have hinv : 1 / (σ - 1) = 2 * K * L := by rw [hsub, ha]; field_simp
+  rw [hinv] at hA
+  have hd : 0 < σ - β := by linarith
+  have hC1 : C1 ≤ 2 * |C1| * L := by
+    have := le_abs_self C1; have := abs_nonneg C1; nlinarith
+  have hC3 : C3 * L ≤ |C3| * L := mul_le_mul_of_nonneg_right (le_abs_self C3) hLpos.le
+  have hC4 : C4 * Real.log |2 * t| ≤ |C4| * (2 * L) := by
+    calc C4 * Real.log |2 * t| ≤ |C4| * Real.log |2 * t| :=
+          mul_le_mul_of_nonneg_right (le_abs_self C4) (by linarith [Real.log_nonneg (show (1:ℝ) ≤ |2*t| by linarith)])
+      _ ≤ |C4| * (2 * L) := mul_le_mul_of_nonneg_left hlog2t (abs_nonneg _)
+  have hKe : K * L = 6 * |C1| * L + 4 * |C3| * L + 2 * |C4| * L + L := by rw [hK]; ring
+  have hq : 4 * (1 / (σ - β)) ≤ 7 * K * L := by nlinarith
+  have hqd : 4 ≤ 7 * K * L * (σ - β) := by
+    have h1' : (1 / (σ - β)) * (σ - β) = 1 := by field_simp
+    nlinarith [mul_le_mul_of_nonneg_right hq hd.le]
+  have hx : 1 / (14 * K) / L = 1 / (14 * K * L) := by field_simp
+  rw [hx] at hβ
+  have hlt : σ - β < 4 / (7 * K * L) := by
+    have : 4 / (7 * K * L) = 1 / (2 * K * L) + 1 / (14 * K * L) := by field_simp; norm_num
+    rw [this]; linarith
+  rw [lt_div_iff₀ (by positivity)] at hlt
+  nlinarith
+
+
+theorem zeta_zero_free_region_of_hyp3 (H3 : ZetaHyp3) (H3b : ZetaHyp3b) :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      riemannZeta ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 :=
+  zeta_zero_free_of_hyp zetaHyp1_proof H3 H3b
+
+namespace QL
+
+open ZetaAsymptotics
+
+/-- ζ(σ) is the real series Σ 1/(n+1)^σ for real σ > 1. -/
+theorem zeta_ofReal_eq_tsum {σ : ℝ} (hσ : 1 < σ) :
+    riemannZeta (σ : ℂ) = ((∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ σ : ℝ) : ℂ) := by
+  rw [zeta_eq_tsum_one_div_nat_cpow (by simpa using hσ)]
+  have hs : Summable (fun n : ℕ => 1 / (n : ℝ) ^ σ) :=
+    Real.summable_one_div_nat_rpow.mpr hσ
+  have h1 : (∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ σ) = ∑' n : ℕ, 1 / (n : ℝ) ^ σ := by
+    rw [hs.tsum_eq_zero_add]
+    simp [Real.zero_rpow (by linarith : σ ≠ 0)]
+  rw [h1, Complex.ofReal_tsum]
+  congr 1
+  funext n
+  rw [Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_cpow (Nat.cast_nonneg n)]
+  simp
+
+theorem zeta_real_im_zero {σ : ℝ} (hσ : 1 < σ) : (riemannZeta (σ : ℂ)).im = 0 := by
+  rw [zeta_ofReal_eq_tsum hσ, Complex.ofReal_im]
+
+lemma term_le_tele {n : ℕ} (hn : 0 < n) {σ : ℝ} (hσ : 0 < σ) :
+    term n σ ≤ ((n : ℝ) ^ (-σ) - ((n : ℝ) + 1) ^ (-σ)) / σ := by
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have h0 : (0 : ℝ) ∉ Set.uIcc (n : ℝ) (n + 1) := by
+    rw [Set.uIcc_of_le (by linarith)]
+    intro h; linarith [h.1]
+  have hI : ∫ x in (n : ℝ)..(n + 1), x ^ (-σ - 1)
+      = ((n : ℝ) ^ (-σ) - ((n : ℝ) + 1) ^ (-σ)) / σ := by
+    rw [integral_rpow (Or.inr ⟨by intro h; linarith, h0⟩)]
+    have : -σ - 1 + 1 = -σ := by ring
+    rw [this]
+    field_simp
+    ring
+  rw [← hI]
+  unfold term
+  apply intervalIntegral.integral_mono_on (by linarith) (term_welldef hn hσ)
+  · apply ContinuousOn.intervalIntegrable
+    apply ContinuousOn.rpow_const continuousOn_id
+    intro x hx; left
+    rw [Set.uIcc_of_le (by linarith)] at hx
+    simp only [id]; linarith [hx.1]
+  · intro x hx
+    have hx0 : 0 < x := by linarith [hx.1]
+    have hpos : 0 < x ^ (σ + 1) := Real.rpow_pos_of_pos hx0 _
+    rw [show -σ - 1 = -(σ + 1) by ring, Real.rpow_neg hx0.le, div_le_iff₀ hpos,
+      inv_mul_cancel₀ hpos.ne']
+    linarith [hx.2]
+
+lemma termTSum_le {σ : ℝ} (hσ : 1 < σ) : termTSum σ ≤ 1 / σ := by
+  have hσ0 : 0 < σ := by linarith
+  unfold termTSum
+  apply Real.tsum_le_of_sum_range_le (fun n => term_nonneg _ _)
+  intro N
+  calc ∑ i ∈ Finset.range N, term (i + 1) σ
+      ≤ ∑ i ∈ Finset.range N,
+          (((i + 1 : ℕ) : ℝ) ^ (-σ) - (((i + 1 : ℕ) : ℝ) + 1) ^ (-σ)) / σ :=
+        Finset.sum_le_sum (fun i _ => term_le_tele (Nat.succ_pos i) hσ0)
+    _ = (((0 + 1 : ℕ) : ℝ) ^ (-σ) - (((N + 1 : ℕ) : ℝ)) ^ (-σ)) / σ := by
+        rw [← Finset.sum_div]
+        congr 1
+        have := Finset.sum_range_sub' (fun i : ℕ => (((i + 1 : ℕ) : ℝ)) ^ (-σ)) N
+        rw [← this]
+        apply Finset.sum_congr rfl
+        intro i _
+        push_cast; ring_nf
+    _ ≤ 1 / σ := by
+        apply div_le_div_of_nonneg_right _ hσ0.le
+        have : 0 ≤ (((N + 1 : ℕ) : ℝ)) ^ (-σ) := Real.rpow_nonneg (Nat.cast_nonneg _) _
+        simp only [zero_add, Nat.cast_one, Real.one_rpow]
+        linarith
+
+theorem zeta_real_bounds {σ : ℝ} (hσ : 1 < σ) :
+    1 / (σ - 1) ≤ (riemannZeta (σ : ℂ)).re ∧ (riemannZeta (σ : ℂ)).re ≤ σ / (σ - 1) := by
+  have hσ0 : 0 < σ := by linarith
+  have hσ1 : 0 < σ - 1 := by linarith
+  rw [zeta_ofReal_eq_tsum hσ, Complex.ofReal_re]
+  have hA := zeta_limit_aux1 hσ
+  have hT0 : 0 ≤ termTSum σ := tsum_nonneg (fun n => term_nonneg _ _)
+  have hT1 := termTSum_le hσ
+  have hT1' : σ * termTSum σ ≤ 1 := by
+    have := mul_le_mul_of_nonneg_left hT1 hσ0.le
+    rwa [mul_one_div_cancel hσ0.ne'] at this
+  have hsplit : σ / (σ - 1) = 1 / (σ - 1) + 1 := by field_simp; ring
+  constructor
+  · nlinarith
+  · rw [hsplit]; nlinarith
+
+
+theorem zeta_345_ge_one {x : ℝ} (hx : 0 < x) (y : ℝ) :
+    1 ≤ ‖riemannZeta (1 + (x:ℂ))‖ ^ 3 * ‖riemannZeta (1 + (x:ℂ) + Complex.I * y)‖ ^ 4 *
+        ‖riemannZeta (1 + (x:ℂ) + 2 * Complex.I * y)‖ := by
+  have h := DirichletCharacter.norm_LFunction_product_ge_one (1 : DirichletCharacter ℂ 1) hx y
+  have e1 : DirichletCharacter.LFunctionTrivChar 1 = riemannZeta := by
+    funext s
+    simp [DirichletCharacter.LFunctionTrivChar, DirichletCharacter.LFunction_modOne_eq]
+  have e2 : ((1 : DirichletCharacter ℂ 1) ^ 2) = 1 := by simp
+  rw [e2, e1, DirichletCharacter.LFunction_modOne_eq] at h
+  simpa [norm_mul, norm_pow, mul_assoc] using h
+
+theorem zeta_345_sigma {σ : ℝ} (hσ : 1 < σ) (t : ℝ) :
+    1 ≤ ‖riemannZeta (σ:ℂ)‖ ^ 3 * ‖riemannZeta ((σ:ℂ) + Complex.I * t)‖ ^ 4 *
+        ‖riemannZeta ((σ:ℂ) + 2 * Complex.I * t)‖ := by
+  have h := zeta_345_ge_one (x := σ - 1) (by linarith) t
+  have e : (1 : ℂ) + ((σ - 1 : ℝ) : ℂ) = (σ:ℂ) := by push_cast; ring
+  rwa [e] at h
+
+
+theorem zeta_quant_lower {σ : ℝ} (hσ : 1 < σ) (t : ℝ) :
+    ((σ - 1) / σ) ^ 3 ≤ ‖riemannZeta ((σ:ℂ) + Complex.I * t)‖ ^ 4 *
+      ‖riemannZeta ((σ:ℂ) + 2 * Complex.I * t)‖ := by
+  have hσ0 : 0 < σ := by linarith
+  have hσ1 : 0 < σ - 1 := by linarith
+  obtain ⟨hl, hu⟩ := zeta_real_bounds hσ
+  have him := zeta_real_im_zero hσ
+  have hpos : 0 < (riemannZeta (σ:ℂ)).re := lt_of_lt_of_le (by positivity) hl
+  have hn : ‖riemannZeta (σ:ℂ)‖ = (riemannZeta (σ:ℂ)).re := by
+    have : riemannZeta (σ:ℂ) = ((riemannZeta (σ:ℂ)).re : ℂ) := Complex.ext (by simp) (by simp [him])
+    rw [this, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos]
+    simp
+  have h := zeta_345_sigma hσ t
+  rw [hn] at h
+  set M := σ / (σ - 1) with hM
+  set X := ‖riemannZeta ((σ:ℂ) + Complex.I * t)‖ ^ 4 * ‖riemannZeta ((σ:ℂ) + 2 * Complex.I * t)‖ with hX
+  have hX0 : 0 ≤ X := by positivity
+  have h3 : (riemannZeta (σ:ℂ)).re ^ 3 ≤ M ^ 3 := pow_le_pow_left₀ hpos.le hu 3
+  have h1 : 1 ≤ M ^ 3 * X := by
+    calc (1:ℝ) ≤ (riemannZeta (σ:ℂ)).re ^ 3 * ‖riemannZeta ((σ:ℂ) + Complex.I * t)‖ ^ 4 *
+        ‖riemannZeta ((σ:ℂ) + 2 * Complex.I * t)‖ := h
+      _ = (riemannZeta (σ:ℂ)).re ^ 3 * X := by rw [hX]; ring
+      _ ≤ M ^ 3 * X := mul_le_mul_of_nonneg_right h3 hX0
+  have hk : ((σ - 1) / σ) ^ 3 * M ^ 3 = 1 := by
+    rw [hM]; field_simp
+  have hp : 0 ≤ ((σ - 1) / σ) ^ 3 := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left h1 hp]
+
+end QL
+open Complex
+
+/-- Zero-free Landau lemma (center 0): a nonvanishing analytic f on a disk with
+  ‖f‖ ≤ e^M ‖f 0‖ has ‖f'/f‖ ≤ 8 (M+1) R/(R-r)^2 on the smaller disk. -/
+theorem landau_zero_free_0 {f : ℂ → ℂ} {R r M : ℝ} (hr : 0 ≤ r) (hrR : r < R)
+    (hf : DifferentiableOn ℂ f (Metric.ball 0 R)) (hne : ∀ w ∈ Metric.ball (0:ℂ) R, f w ≠ 0)
+    (hM : 0 ≤ M) (hb : ∀ w ∈ Metric.ball (0:ℂ) R, ‖f w‖ ≤ Real.exp M * ‖f 0‖)
+    {z : ℂ} (hz : ‖z‖ ≤ r) :
+    ‖deriv f z / f z‖ ≤ 8 * (M + 1) * R / (R - r) ^ 2 := by
+  set D := Metric.ball (0:ℂ) R with hD
+  have hR : 0 < R := by linarith
+  have h0D : (0:ℂ) ∈ D := Metric.mem_ball_self hR
+  have hDo : IsOpen D := Metric.isOpen_ball
+  have hd : DifferentiableOn ℂ (fun w => deriv f w / f w) D :=
+    (hf.deriv hDo).div hf hne
+  obtain ⟨g, hg⟩ := hd.isExactOn_ball
+  set L : ℂ → ℂ := fun w => g w - g 0 with hL
+  have hLd : ∀ w ∈ D, HasDerivAt L (deriv f w / f w) w := fun w hw => (hg w hw).sub_const _
+  have hLdiff : DifferentiableOn ℂ L D := fun w hw => (hLd w hw).differentiableAt.differentiableWithinAt
+  have hL0 : L 0 = 0 := by simp [hL]
+  -- f = f 0 * exp L
+  have hQ : ∀ w ∈ D, f w * Complex.exp (-L w) = f 0 * Complex.exp (-L 0) := by
+    intro w hw
+    have hfd : ∀ u ∈ D, HasDerivAt f (deriv f u) u := fun u hu =>
+      (hf.differentiableAt (hDo.mem_nhds hu)).hasDerivAt
+    have hQd : ∀ u ∈ D, HasDerivAt (fun u => f u * Complex.exp (-L u)) 0 u := by
+      intro u hu
+      have h1 := (hfd u hu).mul ((hLd u hu).neg.cexp)
+      convert h1 using 1
+      field_simp [hne u hu]
+      ring
+    refine hDo.is_const_of_deriv_eq_zero (convex_ball 0 R).isPreconnected
+      (fun u hu => (hQd u hu).differentiableAt.differentiableWithinAt) (fun u hu => ?_) hw h0D
+    exact (hQd u hu).deriv
+  have hfe : ∀ w ∈ D, f w = f 0 * Complex.exp (L w) := by
+    intro w hw
+    have := hQ w hw
+    rw [hL0, neg_zero, Complex.exp_zero, mul_one] at this
+    rw [← this, mul_assoc, ← Complex.exp_add]; simp
+  have hf0 : 0 < ‖f 0‖ := norm_pos_iff.mpr (hne 0 h0D)
+  have hre : ∀ w ∈ D, (L w).re ≤ M + 1 := by
+    intro w hw
+    have h1 := hb w hw
+    rw [hfe w hw, norm_mul, Complex.norm_exp, mul_comm] at h1
+    have h2 : Real.exp (L w).re ≤ Real.exp M := le_of_mul_le_mul_right h1 hf0
+    rw [Real.exp_le_exp] at h2; linarith
+  have hBC : ∀ u ∈ D, ‖L u‖ ≤ 2 * (M + 1) * ‖u‖ / (R - ‖u‖) := by
+    intro u hu
+    have := borelCaratheodory (by linarith : 0 < M + 1) hLdiff hre hR hu
+    rw [hL0, norm_zero, zero_mul, zero_div, add_zero] at this
+    exact this
+  set ρ := (R - r) / 2 with hρ
+  have hρ0 : 0 < ρ := by rw [hρ]; linarith
+  have hzD : z ∈ D := by rw [hD, Metric.mem_ball, dist_zero_right]; linarith
+  have hsub : Metric.closedBall z ρ ⊆ D := by
+    intro u hu
+    rw [Metric.mem_closedBall, dist_eq_norm] at hu
+    rw [hD, Metric.mem_ball, dist_zero_right]
+    have := norm_le_insert' u z
+    have : ‖u‖ ≤ ‖z‖ + ‖u - z‖ := by
+      have := norm_add_le z (u - z); simpa using this
+    rw [hρ] at hu; linarith
+  have hdc : DiffContOnCl ℂ L (Metric.ball z ρ) := by
+    apply DifferentiableOn.diffContOnCl
+    rw [closure_ball z hρ0.ne']
+    exact hLdiff.mono hsub
+  have hsph : ∀ u ∈ Metric.sphere z ρ, ‖L u‖ ≤ 4 * (M + 1) * R / (R - r) := by
+    intro u hu
+    have huD := hsub (Metric.sphere_subset_closedBall hu)
+    rw [Metric.mem_sphere, dist_eq_norm] at hu
+    have hun : ‖u‖ ≤ (R + r) / 2 := by
+      have : ‖u‖ ≤ ‖z‖ + ‖u - z‖ := by
+        have := norm_add_le z (u - z); simpa using this
+      rw [hρ] at hu; linarith
+    refine (hBC u huD).trans ?_
+    have hden : (R - r) / 2 ≤ R - ‖u‖ := by linarith
+    have hpos : 0 < (R - r) / 2 := by linarith
+    rw [div_le_div_iff₀ (by linarith) (by linarith)]
+    have hu0 : 0 ≤ ‖u‖ := norm_nonneg _
+    have hM1 : 0 ≤ M + 1 := by linarith
+    have hu1 : ‖u‖ ≤ R := by linarith
+    have : 2 * (M + 1) * ‖u‖ * (R - r) ≤ 2 * (M + 1) * R * (R - r) := by
+      have : 0 ≤ R - r := by linarith
+      gcongr
+    have : 2 * (M + 1) * R * (R - r) ≤ 4 * (M + 1) * R * (R - ‖u‖) := by
+      have : 0 ≤ (M + 1) * R := by positivity
+      nlinarith
+    linarith
+  have hC := Complex.norm_deriv_le_of_forall_mem_sphere_norm_le hρ0 hdc hsph
+  rw [(hLd z hzD).deriv] at hC
+  refine hC.trans (le_of_eq ?_)
+  rw [hρ]; field_simp; ring
+
+
+noncomputable def zprod (zs : List ℂ) (w : ℂ) : ℂ := (zs.map (fun ρ => w - ρ)).prod
+
+lemma zprod_cons (a : ℂ) (zs : List ℂ) (w : ℂ) : zprod (a :: zs) w = (w - a) * zprod zs w := by
+  simp [zprod]
+
+lemma zprod_ne (zs : List ℂ) (z : ℂ) (hne : ∀ ρ ∈ zs, z ≠ ρ) : zprod zs z ≠ 0 := by
+  induction zs with
+  | nil => simp [zprod]
+  | cons a zs ih =>
+    rw [zprod_cons]
+    exact mul_ne_zero (sub_ne_zero.mpr (hne a (by simp))) (ih (fun ρ hρ => hne ρ (by simp [hρ])))
+
+lemma zprod_norm_le (zs : List ℂ) (s0 w : ℂ) (c : ℝ) (h1 : ∀ ρ ∈ zs, ‖s0 - ρ‖ ≤ c)
+    (h2 : ∀ ρ ∈ zs, c ≤ ‖w - ρ‖) : ‖zprod zs s0‖ ≤ ‖zprod zs w‖ := by
+  induction zs with
+  | nil => simp [zprod]
+  | cons a zs ih =>
+    rw [zprod_cons, zprod_cons, norm_mul, norm_mul]
+    exact mul_le_mul ((h1 a (by simp)).trans (h2 a (by simp)))
+      (ih (fun ρ hρ => h1 ρ (by simp [hρ])) (fun ρ hρ => h2 ρ (by simp [hρ])))
+      (norm_nonneg _) (norm_nonneg _)
+
+lemma zprod_hasDeriv (zs : List ℂ) (h : ℂ → ℂ) (z : ℂ) (hd : HasDerivAt h (deriv h z) z)
+    (hne : ∀ ρ ∈ zs, z ≠ ρ) (hz : h z ≠ 0) :
+    HasDerivAt (fun w => zprod zs w * h w)
+      (zprod zs z * h z * ((zs.map (fun ρ => 1 / (z - ρ))).sum + deriv h z / h z)) z := by
+  induction zs with
+  | nil =>
+    convert hd using 1
+    · funext w; simp [zprod]
+    · simp [zprod]; field_simp
+  | cons a zs ih =>
+    have ha : z - a ≠ 0 := sub_ne_zero.mpr (hne a (by simp))
+    have ih' := ih (fun ρ hρ => hne ρ (by simp [hρ]))
+    have h1 := ((hasDerivAt_id z).sub_const a).mul ih'
+    convert h1 using 1
+    · funext w; simp [zprod_cons]; ring
+    · simp only [zprod_cons, List.map_cons, List.sum_cons, id]
+      field_simp
+      ring
+
+/-- Landau lemma for a factored function f = (∏ (w - ρ)) h, h zero-free on the inner disk. -/
+theorem landau_factored {f h : ℂ → ℂ} {s0 : ℂ} {r1 r2 R M : ℝ} (hr1 : 0 ≤ r1) (h12 : r1 < r2)
+    (h2R : 2 * r2 ≤ R) (zs : List ℂ) (hzs : ∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2)
+    (hh : DifferentiableOn ℂ h (Metric.closedBall s0 R))
+    (hhne : ∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0)
+    (hfac : ∀ w ∈ Metric.closedBall s0 R, f w = zprod zs w * h w)
+    (hf0 : f s0 ≠ 0) (hM : 0 ≤ M)
+    (hb : ∀ w ∈ Metric.closedBall s0 R, ‖f w‖ ≤ Real.exp M * ‖f s0‖)
+    {z : ℂ} (hz : ‖z - s0‖ ≤ r1) (hzne : ∀ ρ ∈ zs, z ≠ ρ) :
+    ‖deriv f z / f z - (zs.map (fun ρ => 1 / (z - ρ))).sum‖ ≤ 8 * (M + 1) * r2 / (r2 - r1) ^ 2 := by
+  have hr2 : 0 < r2 := by linarith
+  have hR : 0 < R := by linarith
+  have hs0R : s0 ∈ Metric.closedBall s0 R := Metric.mem_closedBall_self hR.le
+  have hs0r2 : s0 ∈ Metric.closedBall s0 r2 := Metric.mem_closedBall_self hr2.le
+  have hP0 : zprod zs s0 ≠ 0 := by
+    intro h0; apply hf0; rw [hfac s0 hs0R, h0, zero_mul]
+  have hhs0 : h s0 ≠ 0 := hhne s0 hs0r2
+  have hhd : ∀ w ∈ Metric.ball s0 R, DifferentiableAt ℂ h w := fun w hw =>
+    hh.differentiableAt (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hw) Metric.ball_subset_closedBall)
+  -- maximum modulus for h
+  have hmax : ∀ w ∈ Metric.closedBall s0 R, ‖h w‖ ≤ Real.exp M * ‖h s0‖ := by
+    intro w hw
+    have hdc : DiffContOnCl ℂ h (Metric.ball s0 R) := by
+      apply DifferentiableOn.diffContOnCl; rw [closure_ball s0 hR.ne']; exact hh
+    refine Complex.norm_le_of_forall_mem_frontier_norm_le Metric.isBounded_ball hdc ?_
+      (by rw [closure_ball s0 hR.ne']; exact hw)
+    intro u hu
+    rw [frontier_ball s0 hR.ne'] at hu
+    have huR : u ∈ Metric.closedBall s0 R := Metric.sphere_subset_closedBall hu
+    rw [Metric.mem_sphere, dist_eq_norm] at hu
+    have hPle : ‖zprod zs s0‖ ≤ ‖zprod zs u‖ := by
+      refine zprod_norm_le zs s0 u r2 (fun ρ hρ => by rw [norm_sub_rev]; exact hzs ρ hρ) (fun ρ hρ => ?_)
+      have := norm_sub_norm_le (u - s0) (ρ - s0)
+      have e : u - s0 - (ρ - s0) = u - ρ := by ring
+      rw [e] at this; have := hzs ρ hρ; linarith
+    have hfu := hb u huR
+    rw [hfac u huR, hfac s0 hs0R, norm_mul, norm_mul] at hfu
+    have hpos : 0 < ‖zprod zs s0‖ := norm_pos_iff.mpr hP0
+    have : ‖zprod zs s0‖ * ‖h u‖ ≤ ‖zprod zs s0‖ * (Real.exp M * ‖h s0‖) := by
+      calc ‖zprod zs s0‖ * ‖h u‖ ≤ ‖zprod zs u‖ * ‖h u‖ := by gcongr
+        _ ≤ Real.exp M * (‖zprod zs s0‖ * ‖h s0‖) := hfu
+        _ = ‖zprod zs s0‖ * (Real.exp M * ‖h s0‖) := by ring
+    exact le_of_mul_le_mul_left this hpos
+  -- zero-free lemma for φ u = h (s0 + u)
+  set φ : ℂ → ℂ := fun u => h (s0 + u) with hφ
+  have hball : ∀ u ∈ Metric.ball (0:ℂ) r2, s0 + u ∈ Metric.closedBall s0 r2 ∧ s0 + u ∈ Metric.ball s0 R := by
+    intro u hu
+    rw [Metric.mem_ball, dist_zero_right] at hu
+    refine ⟨?_, ?_⟩
+    · rw [Metric.mem_closedBall, dist_eq_norm]; simp; linarith
+    · rw [Metric.mem_ball, dist_eq_norm]; simp; linarith
+  have hφd : DifferentiableOn ℂ φ (Metric.ball 0 r2) := by
+    intro u hu
+    exact ((hhd _ (hball u hu).2).comp u ((differentiableAt_const s0).add differentiableAt_id)).differentiableWithinAt
+  have hφne : ∀ u ∈ Metric.ball (0:ℂ) r2, φ u ≠ 0 := fun u hu => hhne _ (hball u hu).1
+  have hφb : ∀ u ∈ Metric.ball (0:ℂ) r2, ‖φ u‖ ≤ Real.exp M * ‖φ 0‖ := by
+    intro u hu
+    have := hmax _ (Metric.closedBall_subset_closedBall (by linarith) (hball u hu).1)
+    simpa [hφ] using this
+  have hzz : ‖z - s0‖ ≤ r1 := hz
+  have key := landau_zero_free_0 hr1 h12 hφd hφne hM hφb hzz
+  have hdφ : deriv φ (z - s0) = deriv h z := by
+    rw [hφ, deriv_comp_const_add]; congr 1; ring
+  have hφz : φ (z - s0) = h z := by simp [hφ]
+  rw [hdφ, hφz] at key
+  -- log-derivative of f
+  have hzR : z ∈ Metric.ball s0 R := by rw [Metric.mem_ball, dist_eq_norm]; linarith
+  have hzr2 : z ∈ Metric.closedBall s0 r2 := by rw [Metric.mem_closedBall, dist_eq_norm]; linarith
+  have hhz : h z ≠ 0 := hhne z hzr2
+  have hPz : zprod zs z ≠ 0 := zprod_ne zs z hzne
+  have hev : f =ᶠ[nhds z] (fun w => zprod zs w * h w) := by
+    filter_upwards [Metric.isOpen_ball.mem_nhds hzR] with w hw
+    exact hfac w (Metric.ball_subset_closedBall hw)
+  have hD := zprod_hasDeriv zs h z (hhd z hzR).hasDerivAt hzne hhz
+  rw [hev.deriv_eq, hD.deriv, hfac z (Metric.ball_subset_closedBall hzR)]
+  have : zprod zs z * h z * ((zs.map (fun ρ => 1 / (z - ρ))).sum + deriv h z / h z) / (zprod zs z * h z)
+      - (zs.map (fun ρ => 1 / (z - ρ))).sum = deriv h z / h z := by
+    field_simp; ring
+  rw [this]; exact key
+
+
+lemma zprod_norm_le_pow (zs : List ℂ) (s0 : ℂ) (c : ℝ) (hc : 0 ≤ c) (h1 : ∀ ρ ∈ zs, ‖s0 - ρ‖ ≤ c) :
+    ‖zprod zs s0‖ ≤ c ^ zs.length := by
+  induction zs with
+  | nil => simp [zprod]
+  | cons a zs ih =>
+    rw [zprod_cons, norm_mul, List.length_cons, pow_succ, mul_comm (c ^ _)]
+    exact mul_le_mul (h1 a (by simp)) (ih (fun ρ hρ => h1 ρ (by simp [hρ]))) (norm_nonneg _) hc
+
+lemma zprod_norm_ge_pow (zs : List ℂ) (w : ℂ) (c : ℝ) (hc : 0 ≤ c) (h1 : ∀ ρ ∈ zs, c ≤ ‖w - ρ‖) :
+    c ^ zs.length ≤ ‖zprod zs w‖ := by
+  induction zs with
+  | nil => simp [zprod]
+  | cons a zs ih =>
+    rw [zprod_cons, norm_mul, List.length_cons, pow_succ, mul_comm (c ^ _)]
+    exact mul_le_mul (h1 a (by simp)) (ih (fun ρ hρ => h1 ρ (by simp [hρ]))) (pow_nonneg hc _)
+      (norm_nonneg _)
+
+/-- Finite Weierstrass division on a disk for an entire function: all zeros in the inner disk
+  are divided out, with the number of steps bounded by the growth (a Jensen-type count). -/
+theorem factor_exists {f : ℂ → ℂ} {s0 : ℂ} {r2 R M : ℝ} (hr2 : 0 < r2) (h2R : 2 * r2 < R)
+    (hf : Differentiable ℂ f) (hf0 : f s0 ≠ 0)
+    (hb : ∀ w ∈ Metric.closedBall s0 R, ‖f w‖ ≤ Real.exp M * ‖f s0‖) :
+    ∃ zs : List ℂ, ∃ h : ℂ → ℂ, (∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2) ∧ Differentiable ℂ h ∧
+      (∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0) ∧ ∀ w, f w = zprod zs w * h w := by
+  have hR : 0 < R := by linarith
+  have step : ∀ n : ℕ, (∃ zs : List ℂ, ∃ h : ℂ → ℂ, zs.length = n ∧ (∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2) ∧
+      Differentiable ℂ h ∧ ∀ w, f w = zprod zs w * h w) ∨
+      (∃ zs : List ℂ, ∃ h : ℂ → ℂ, (∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2) ∧ Differentiable ℂ h ∧
+      (∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0) ∧ ∀ w, f w = zprod zs w * h w) := by
+    intro n
+    induction n with
+    | zero => left; exact ⟨[], f, rfl, by simp, hf, by simp [zprod]⟩
+    | succ n ih =>
+      rcases ih with ⟨zs, h, hl, hz, hd, hfac⟩ | hg
+      · by_cases hne : ∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0
+        · right; exact ⟨zs, h, hz, hd, hne, hfac⟩
+        · push_neg at hne
+          obtain ⟨ρ, hρ, hρ0⟩ := hne
+          left
+          refine ⟨ρ :: zs, dslope h ρ, by simp [hl], ?_, ?_, ?_⟩
+          · intro x hx
+            rcases List.mem_cons.mp hx with rfl | hx
+            · rw [Metric.mem_closedBall, dist_eq_norm] at hρ; exact hρ
+            · exact hz x hx
+          · have := (Complex.differentiableOn_dslope (s := Set.univ) (c := ρ) (f := h)
+              Filter.univ_mem).mpr hd.differentiableOn
+            exact differentiableOn_univ.mp this
+          · intro w
+            rw [hfac w, zprod_cons]
+            have := sub_smul_dslope h ρ w
+            rw [hρ0, sub_zero, smul_eq_mul] at this
+            rw [← this]; ring
+      · right; exact hg
+  set q : ℝ := (R - r2) / r2 with hq
+  have hq1 : 1 < q := by rw [hq, lt_div_iff₀ hr2]; linarith
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (Real.exp M) hq1
+  rcases step n with ⟨zs, h, hl, hz, hd, hfac⟩ | hg
+  · exfalso
+    have hs0R : s0 ∈ Metric.closedBall s0 R := Metric.mem_closedBall_self hR.le
+    have hP0 : zprod zs s0 ≠ 0 := by intro h0; apply hf0; rw [hfac s0, h0, zero_mul]
+    have hf0p : 0 < ‖f s0‖ := norm_pos_iff.mpr hf0
+    have hA : ‖zprod zs s0‖ ≤ r2 ^ n := by
+      rw [← hl]; exact zprod_norm_le_pow zs s0 r2 hr2.le (fun ρ hρ => by rw [norm_sub_rev]; exact hz ρ hρ)
+    have hRr : 0 < R - r2 := by linarith
+    have hmax : ‖h s0‖ ≤ Real.exp M * ‖f s0‖ / (R - r2) ^ n := by
+      have hdc : DiffContOnCl ℂ h (Metric.ball s0 R) := hd.diffContOnCl
+      refine Complex.norm_le_of_forall_mem_frontier_norm_le Metric.isBounded_ball hdc ?_
+        (by rw [closure_ball s0 hR.ne']; exact hs0R)
+      intro u hu
+      rw [frontier_ball s0 hR.ne'] at hu
+      have huR : u ∈ Metric.closedBall s0 R := Metric.sphere_subset_closedBall hu
+      rw [Metric.mem_sphere, dist_eq_norm] at hu
+      have hPu : (R - r2) ^ n ≤ ‖zprod zs u‖ := by
+        rw [← hl]
+        refine zprod_norm_ge_pow zs u (R - r2) hRr.le (fun ρ hρ => ?_)
+        have := norm_sub_norm_le (u - s0) (ρ - s0)
+        have e : u - s0 - (ρ - s0) = u - ρ := by ring
+        rw [e] at this; have := hz ρ hρ; linarith
+      have hfu := hb u huR
+      rw [hfac u, norm_mul] at hfu
+      rw [le_div_iff₀ (pow_pos hRr n)]
+      calc ‖h u‖ * (R - r2) ^ n ≤ ‖h u‖ * ‖zprod zs u‖ := by gcongr
+        _ = ‖zprod zs u‖ * ‖h u‖ := by ring
+        _ ≤ _ := hfu
+    have hfs : ‖f s0‖ ≤ r2 ^ n * (Real.exp M * ‖f s0‖ / (R - r2) ^ n) := by
+      calc ‖f s0‖ = ‖zprod zs s0‖ * ‖h s0‖ := by rw [hfac s0, norm_mul]
+        _ ≤ _ := mul_le_mul hA hmax (norm_nonneg _) (pow_nonneg hr2.le _)
+    have hRq : R - r2 = q * r2 := by rw [hq]; field_simp
+    rw [hRq, mul_pow] at hfs
+    have hr2n : 0 < r2 ^ n := pow_pos hr2 n
+    have hqn : 0 < q ^ n := pow_pos (by linarith) n
+    have : r2 ^ n * (Real.exp M * ‖f s0‖ / (q ^ n * r2 ^ n)) = Real.exp M * ‖f s0‖ / q ^ n := by
+      field_simp
+    rw [this, le_div_iff₀ hqn] at hfs
+    nlinarith
+  · exact hg
+
+
+lemma zprod_zero_mem (zs : List ℂ) (w : ℂ) (h : zprod zs w = 0) : w ∈ zs := by
+  by_contra hc
+  exact zprod_ne zs w (fun ρ hρ hwρ => hc (hwρ ▸ hρ)) h
+
+lemma zprod_mem_zero (zs : List ℂ) (w : ℂ) (h : w ∈ zs) : zprod zs w = 0 := by
+  by_contra hc
+  induction zs with
+  | nil => simp at h
+  | cons a zs ih =>
+    rw [zprod_cons] at hc
+    rcases List.mem_cons.mp h with rfl | h'
+    · simp at hc
+    · exact ih h' (fun h0 => hc (by rw [h0, mul_zero]))
+
+lemma inv_term_re_nonneg {z ρ : ℂ} (h : ρ.re < z.re) : 0 ≤ (1 / (z - ρ)).re := by
+  rw [one_div, Complex.inv_re]
+  exact div_nonneg (by simp; linarith) (Complex.normSq_nonneg _)
+
+lemma re_sum_ge (zs : List ℂ) (z : ℂ) (hpos : ∀ ρ ∈ zs, ρ.re < z.re) :
+    0 ≤ ((zs.map (fun ρ => 1 / (z - ρ))).sum).re ∧
+    ∀ ρ0 ∈ zs, (1 / (z - ρ0)).re ≤ ((zs.map (fun ρ => 1 / (z - ρ))).sum).re := by
+  induction zs with
+  | nil => simp
+  | cons a zs ih =>
+    obtain ⟨ih1, ih2⟩ := ih (fun ρ hρ => hpos ρ (by simp [hρ]))
+    have ha := inv_term_re_nonneg (hpos a (by simp))
+    simp only [List.map_cons, List.sum_cons, Complex.add_re]
+    refine ⟨by linarith, fun ρ0 hρ0 => ?_⟩
+    rcases List.mem_cons.mp hρ0 with rfl | h'
+    · linarith
+    · have := ih2 ρ0 h'; linarith
+
+/-- UNCONDITIONAL Landau lemma for entire functions (Titchmarsh 3.9 Lemma α, Re form). -/
+theorem landau_entire {f : ℂ → ℂ} {s0 z : ℂ} {r1 r2 R M : ℝ} (hr1 : 0 ≤ r1) (h12 : r1 < r2)
+    (h2R : 2 * r2 < R) (hf : Differentiable ℂ f) (hf0 : f s0 ≠ 0) (hM : 0 ≤ M)
+    (hb : ∀ w ∈ Metric.closedBall s0 R, ‖f w‖ ≤ Real.exp M * ‖f s0‖)
+    (hz : ‖z - s0‖ ≤ r1) (hzeros : ∀ w ∈ Metric.closedBall s0 r2, f w = 0 → w.re < z.re) :
+    (-deriv f z / f z).re ≤ 8 * (M + 1) * r2 / (r2 - r1) ^ 2 ∧
+    ∀ ρ ∈ Metric.closedBall s0 r2, f ρ = 0 →
+      (-deriv f z / f z).re ≤ 8 * (M + 1) * r2 / (r2 - r1) ^ 2 - (1 / (z - ρ)).re := by
+  have hr2 : 0 < r2 := by linarith
+  obtain ⟨zs, h, hzs, hd, hne, hfac⟩ := factor_exists hr2 h2R hf hf0 hb
+  have hzsz : ∀ ρ ∈ zs, ρ.re < z.re := by
+    intro ρ hρ
+    refine hzeros ρ (by rw [Metric.mem_closedBall, dist_eq_norm]; exact hzs ρ hρ) ?_
+    rw [hfac ρ, zprod_mem_zero zs ρ hρ, zero_mul]
+  have hzne : ∀ ρ ∈ zs, z ≠ ρ := fun ρ hρ hzρ => by have := hzsz ρ hρ; rw [hzρ] at this; linarith
+  have key := landau_factored hr1 h12 h2R.le zs hzs hd.differentiableOn hne (fun w _ => hfac w) hf0 hM hb hz hzne
+  set S := (zs.map (fun ρ => 1 / (z - ρ))).sum with hS
+  set E := deriv f z / f z - S with hE
+  have hre : (-deriv f z / f z).re = -S.re - E.re := by
+    have : -deriv f z / f z = -S - E := by rw [hE, neg_div]; ring
+    rw [this]; simp
+  have hEre : -E.re ≤ 8 * (M + 1) * r2 / (r2 - r1) ^ 2 := by
+    have := Complex.abs_re_le_norm E
+    have := neg_abs_le E.re
+    linarith
+  obtain ⟨hS0, hS1⟩ := re_sum_ge zs z hzsz
+  refine ⟨by rw [hre]; linarith, fun ρ hρ hρ0 => ?_⟩
+  have hmem : ρ ∈ zs := by
+    apply zprod_zero_mem
+    rw [hfac ρ] at hρ0
+    rcases mul_eq_zero.mp hρ0 with h1 | h1
+    · exact h1
+    · exact absurd h1 (hne ρ hρ)
+  have := hS1 ρ hmem
+  rw [hre]; linarith
+
+
+lemma zeta_three_halves_lower (γ : ℝ) (hγ : 2 ≤ |γ|) :
+    1 / (81 * |γ|) ≤ ‖riemannZeta ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ := by
+  have hq := QL.zeta_quant_lower (σ := 3/2) (by norm_num) γ
+  have e1 : (((3/2:ℝ)):ℂ) + Complex.I * γ = (3/2:ℂ) + (γ:ℂ) * Complex.I := by push_cast; ring
+  have e2 : (((3/2:ℝ)):ℂ) + 2 * Complex.I * γ = (((3/2:ℝ)):ℂ) + (((2*γ:ℝ)):ℂ) * Complex.I := by
+    push_cast; ring
+  rw [e1, e2] at hq
+  have hγ0 : 0 < |γ| := by linarith
+  -- upper bound for ζ(3/2 + 2iγ)
+  set s2 : ℂ := (((3/2:ℝ)):ℂ) + (((2*γ:ℝ)):ℂ) * Complex.I with hs2
+  have hs2re : s2.re = 3/2 := by simp [hs2]
+  have hs2im : s2.im = 2 * γ := by simp [hs2]
+  have hs21 : s2 ≠ 1 := by intro h; have := congrArg Complex.re h; rw [hs2re] at this; norm_num at this
+  have hg := zeta_growth_raw s2 (by rw [hs2re]; norm_num) hs21
+  have hn1 : 2 * |γ| ≤ ‖s2 - 1‖ := by
+    have := Complex.abs_im_le_norm (s2 - 1)
+    rw [Complex.sub_im, hs2im, Complex.one_im, sub_zero, abs_mul] at this; norm_num at this; linarith
+  have hn2 : ‖s2‖ ≤ 3/2 + 2 * |γ| := by
+    rw [hs2]; refine (norm_add_le _ _).trans ?_
+    rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
+      Real.norm_eq_abs, abs_mul]; norm_num
+  have hz2 : ‖riemannZeta s2‖ ≤ 3 * |γ| := by
+    have a : 1 / ‖s2 - 1‖ ≤ 1/4 := by rw [div_le_iff₀ (by linarith)]; linarith
+    rw [hs2re] at hg
+    have b : ‖s2‖ / (3/2) ≤ (3/2 + 2 * |γ|) / (3/2) := by gcongr
+    linarith
+  set x := ‖riemannZeta ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ with hx
+  have hx0 : 0 ≤ x := norm_nonneg _
+  have h4 : 1 / 27 ≤ x ^ 4 * (3 * |γ|) := by
+    have : ((3/2 - 1) / (3/2) : ℝ) ^ 3 = 1/27 := by norm_num
+    rw [this] at hq
+    exact hq.trans (mul_le_mul_of_nonneg_left hz2 (by positivity))
+  by_contra hc
+  push_neg at hc
+  have ha : 1 / (81 * |γ|) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
+  have hx1 : x ≤ 1 := by linarith
+  have hx4 : x ^ 4 ≤ x := by
+    have : x ^ 4 = x * x ^ 3 := by ring
+    rw [this]; exact mul_le_of_le_one_right hx0 (pow_le_one₀ hx0 hx1)
+  have : x ^ 4 * (3 * |γ|) < 1 / 27 := by
+    calc x ^ 4 * (3 * |γ|) ≤ x * (3 * |γ|) := by gcongr
+      _ < 1 / (81 * |γ|) * (3 * |γ|) := by gcongr
+      _ = 1 / 27 := by field_simp; ring
+  linarith
+
+lemma gz_disk_bound2 (γ : ℝ) (hγ : 2 ≤ |γ|) :
+    ∀ w ∈ Metric.closedBall ((3/2:ℂ) + (γ:ℂ) * Complex.I) (6/5),
+      ‖gz w‖ ≤ Real.exp (Real.log (3200 * |γ| ^ 2)) * ‖gz ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ := by
+  intro w hw
+  rw [Metric.mem_closedBall, dist_eq_norm] at hw
+  set s0 : ℂ := (3/2:ℂ) + (γ:ℂ) * Complex.I with hs0
+  have hγ0 : 0 < |γ| := by linarith
+  rw [Real.exp_log (by positivity)]
+  have hre := Complex.abs_re_le_norm (w - s0)
+  have him := Complex.abs_im_le_norm (w - s0)
+  have hre' : (w - s0).re = w.re - 3/2 := by simp [hs0]
+  have him' : (w - s0).im = w.im - γ := by simp [hs0]
+  rw [hre'] at hre; rw [him'] at him
+  have hwre1 : 3/10 ≤ w.re := by have := (abs_le.mp (hre.trans hw)).1; linarith
+  have hwim : 4/5 ≤ |w.im| := by
+    have h1 : |γ| ≤ |w.im| + |w.im - γ| := by
+      have := abs_sub_abs_le_abs_sub γ w.im
+      rw [abs_sub_comm γ w.im] at this; linarith
+    linarith
+  have hw1 : w ≠ 1 := by
+    intro h; rw [h] at hwim; simp at hwim; linarith
+  have hnw : ‖w‖ ≤ |γ| + 3 := by
+    have h1 : ‖w‖ ≤ ‖s0‖ + ‖w - s0‖ := by
+      have := norm_add_le s0 (w - s0); simpa using this
+    have h2 : ‖s0‖ ≤ 3/2 + |γ| := by
+      rw [hs0]; refine (norm_add_le _ _).trans ?_
+      rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; norm_num
+    linarith
+  have hwm1 : 4/5 ≤ ‖w - 1‖ := by
+    have := Complex.abs_im_le_norm (w - 1); simp at this; linarith
+  have hwm1' : ‖w - 1‖ ≤ 3 * |γ| := by
+    have := norm_sub_le w 1; rw [norm_one] at this; linarith
+  have hz := zeta_growth_raw w (by linarith) hw1
+  have hz2 : ‖riemannZeta w‖ ≤ 13 * |γ| := by
+    have a : 1 / ‖w - 1‖ ≤ 5/4 := by
+      rw [div_le_iff₀ (by linarith)]; linarith
+    have b : ‖w‖ / w.re ≤ 10/3 * (|γ| + 3) := by
+      rw [div_le_iff₀ (by linarith)]
+      have : 0 ≤ ‖w‖ := norm_nonneg _
+      nlinarith
+    linarith
+  have hg : ‖gz w‖ ≤ 3 * |γ| * (13 * |γ|) := by
+    rw [gz_of_ne hw1, norm_mul]
+    exact mul_le_mul hwm1' hz2 (norm_nonneg _) (by linarith)
+  have hs01 : s0 ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp [hs0] at this; norm_num at this
+  have hn1 : |γ| ≤ ‖s0 - 1‖ := by
+    have := Complex.abs_im_le_norm (s0 - 1); simpa [hs0] using this
+  have hgs0 : |γ| * (1 / (81 * |γ|)) ≤ ‖gz s0‖ := by
+    rw [gz_of_ne hs01, norm_mul]
+    exact mul_le_mul hn1 (zeta_three_halves_lower γ hγ) (by positivity) (norm_nonneg _)
+  have hgs0' : 1 / 81 ≤ ‖gz s0‖ := by
+    have : |γ| * (1 / (81 * |γ|)) = 1 / 81 := by field_simp
+    linarith
+  calc ‖gz w‖ ≤ 3 * |γ| * (13 * |γ|) := hg
+    _ ≤ 3200 * |γ| ^ 2 * (1 / 81) := by nlinarith
+    _ ≤ 3200 * |γ| ^ 2 * ‖gz s0‖ := by gcongr
+
+
+lemma log_bounds2 (γ : ℝ) (hγ : 2 ≤ |γ|) :
+    1/2 ≤ Real.log |γ| ∧ 0 ≤ Real.log (3200 * |γ| ^ 2) ∧
+      Real.log (3200 * |γ| ^ 2) + 1 ≤ 22 * Real.log |γ| := by
+  have hl2 : 1/2 ≤ Real.log |γ| := by
+    have := Real.log_le_log (by norm_num) hγ
+    have := Real.log_two_gt_d9; linarith
+  have hγ0 : 0 < |γ| := by linarith
+  refine ⟨hl2, Real.log_nonneg (by nlinarith), ?_⟩
+  have h3200 : Real.log 3200 < 9 := by
+    rw [Real.log_lt_iff_lt_exp (by norm_num)]
+    have he := Real.exp_one_gt_d9
+    have : Real.exp 9 = Real.exp 1 ^ 9 := by rw [← Real.exp_nat_mul]; norm_num
+    rw [this]; nlinarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2.7) (by linarith : (2.7:ℝ) ≤ Real.exp 1) 9]
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]
+  push_cast; linarith
+
+lemma zeta_landau_core : ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+    (-deriv riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I) / riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+      ≤ C * Real.log |γ| ∧
+    ∀ β : ℝ, |3/2 - β| ≤ 11/20 → β < σ → riemannZeta ((β:ℂ) + (γ:ℂ) * Complex.I) = 0 →
+      (-deriv riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I) / riemannZeta ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| - 1 / (σ - β) := by
+  refine ⟨1760 * 22 + 1, by norm_num, ?_⟩
+  intro γ hγ σ hσ1 hσ2
+  set s0 : ℂ := (3/2:ℂ) + (γ:ℂ) * Complex.I with hs0
+  set z : ℂ := (σ:ℂ) + (γ:ℂ) * Complex.I with hz
+  obtain ⟨hl2, hM0, hlM⟩ := log_bounds2 γ hγ
+  have hγ0 : 0 < |γ| := by linarith
+  have hs01 : s0 ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp [hs0] at this; norm_num at this
+  have hgs0 : gz s0 ≠ 0 := by
+    rw [gz_of_ne hs01]
+    refine mul_ne_zero (sub_ne_zero.mpr hs01) (riemannZeta_ne_zero_of_one_le_re ?_)
+    simp [hs0]; norm_num
+  have hzs : z - s0 = ((σ - 3/2 : ℝ) : ℂ) := by rw [hz, hs0]; push_cast; ring
+  have hzd : ‖z - s0‖ ≤ 1/2 := by
+    rw [hzs, Complex.norm_real, Real.norm_eq_abs, abs_le]; constructor <;> linarith
+  have hzre : z.re = σ := by simp [hz]
+  have hzeros : ∀ w ∈ Metric.closedBall s0 (11/20), gz w = 0 → w.re < z.re := by
+    intro w _ hw0
+    obtain ⟨_, hzw⟩ := gz_zero hw0
+    rw [hzre]
+    by_contra hc
+    exact riemannZeta_ne_zero_of_one_le_re (by linarith) hzw
+  obtain ⟨hA, hB⟩ := landau_entire (r1 := 1/2) (r2 := 11/20) (R := 6/5) (by norm_num) (by norm_num)
+    (by norm_num) gz_differentiable hgs0 hM0 (gz_disk_bound2 γ hγ) hzd hzeros
+  have hconst : (8 * (Real.log (3200 * |γ| ^ 2) + 1) * (11/20) / (11/20 - 1/2) ^ 2 : ℝ)
+      = 1760 * (Real.log (3200 * |γ| ^ 2) + 1) := by norm_num; ring
+  rw [hconst] at hA hB
+  have hz1 : z ≠ 1 := by
+    intro h; have := congrArg Complex.im h; simp [hz] at this; rw [this] at hγ; simp at hγ; linarith
+  have hzz : riemannZeta z ≠ 0 := riemannZeta_ne_zero_of_one_le_re (by rw [hzre]; linarith)
+  have hrel := gz_logderiv hz1 hzz
+  have hlog : (-deriv riemannZeta z / riemannZeta z).re = (-deriv gz z / gz z).re + (1 / (z - 1)).re := by
+    rw [hrel]; simp
+  have hr1 : (1 / (z - 1)).re ≤ 1/2 := by
+    have h1 : |γ| ≤ ‖z - 1‖ := by
+      have := Complex.abs_im_le_norm (z - 1); simpa [hz] using this
+    have h2 : (1 / (z - 1)).re ≤ ‖1 / (z - 1)‖ := Complex.re_le_norm _
+    rw [norm_div, norm_one] at h2
+    have h3 : 1 / ‖z - 1‖ ≤ 1/2 := by
+      rw [div_le_iff₀ (by linarith)]; linarith
+    linarith
+  have hKM : 1760 * (Real.log (3200 * |γ| ^ 2) + 1) ≤ 1760 * 22 * Real.log |γ| := by nlinarith
+  refine ⟨?_, ?_⟩
+  · rw [hlog]; nlinarith
+  · intro β hβ hβσ hβz
+    set ρ : ℂ := (β:ℂ) + (γ:ℂ) * Complex.I with hρ
+    have hρs : ρ - s0 = ((β - 3/2 : ℝ) : ℂ) := by rw [hρ, hs0]; push_cast; ring
+    have hρm : ρ ∈ Metric.closedBall s0 (11/20) := by
+      rw [Metric.mem_closedBall, dist_eq_norm, hρs, Complex.norm_real, Real.norm_eq_abs, abs_sub_comm]
+      exact hβ
+    have hρ0 : gz ρ = 0 := by
+      have hρ1 : ρ ≠ 1 := by
+        intro h; have := congrArg Complex.im h; simp [hρ] at this; rw [this] at hγ; simp at hγ; linarith
+      rw [gz_of_ne hρ1, hβz, mul_zero]
+    have hb := hB ρ hρm hρ0
+    have hzr : z - ρ = ((σ - β : ℝ) : ℂ) := by rw [hz, hρ]; push_cast; ring
+    have hre1 : (1 / (z - ρ)).re = 1 / (σ - β) := by
+      rw [hzr, ← Complex.ofReal_one, ← Complex.ofReal_div, Complex.ofReal_re]
+    rw [hre1] at hb
+    rw [hlog]; nlinarith
+
+theorem zetaHyp3b_proof : ZetaHyp3b := by
+  obtain ⟨C, _, hC⟩ := zeta_landau_core
+  exact ⟨C, fun γ hγ σ h1 h2 => (hC γ hγ σ h1 h2).1⟩
+
+theorem zetaHyp3_proof : ZetaHyp3 := by
+  obtain ⟨C, hC0, hC⟩ := zeta_landau_core
+  refine ⟨C + 40, fun γ hγ σ β h1 h2 hβσ hβz => ?_⟩
+  obtain ⟨hl2, _, _⟩ := log_bounds2 γ hγ
+  obtain ⟨hA, hB⟩ := hC γ hγ σ h1 h2
+  by_cases hβ : |3/2 - β| ≤ 11/20
+  · have := hB β hβ hβσ hβz
+    have : 0 ≤ 40 * Real.log |γ| := by linarith
+    nlinarith
+  · have hβ' : β < 19/20 := by
+      by_contra hc; push_neg at hc
+      exact hβ (abs_le.mpr ⟨by linarith, by linarith⟩)
+    have hpos : 0 < σ - β := by linarith
+    have hinv : 1 / (σ - β) ≤ 20 := by
+      rw [div_le_iff₀ hpos]; linarith
+    nlinarith
+
+/-- The classical de la Vallée-Poussin zero-free region, UNCONDITIONAL. -/
+theorem zeta_zero_free_region :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      riemannZeta ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 :=
+  zeta_zero_free_region_of_hyp3 zetaHyp3_proof zetaHyp3b_proof
+
+
+namespace EM
+open Complex
+open Filter Topology
+
+theorem rpow_tend_zero_x (x : ℝ) (hx : 0 < x) (σ : ℝ) (hσ : 0 < σ) :
+    Tendsto (fun k : ℕ => (x + k) ^ (-σ)) atTop (𝓝 0) := by
+  have h1 : Tendsto (fun k : ℕ => (x + k)) atTop atTop :=
+    tendsto_atTop_add_const_left _ _ tendsto_natCast_atTop_atTop
+  exact (tendsto_rpow_neg_atTop hσ).comp h1
+
+theorem tele_real_x (x : ℝ) (hx : 0 < x) (σ : ℝ) (hσ : 0 < σ) :
+    Summable (fun k : ℕ => (x + k) ^ (-σ) - (x + (k+1:ℕ)) ^ (-σ)) ∧
+    ∑' k : ℕ, ((x + k) ^ (-σ) - (x + (k+1:ℕ)) ^ (-σ)) = x ^ (-σ) := by
+  have hnn : ∀ k : ℕ, 0 ≤ (x + k) ^ (-σ) - (x + (k+1:ℕ)) ^ (-σ) := by
+    intro k
+    have : (x + (k+1:ℕ)) ^ (-σ) ≤ (x + k) ^ (-σ) :=
+      Real.rpow_le_rpow_of_nonpos (by positivity) (by push_cast; linarith) (by linarith)
+    linarith
+  have hsum : Summable (fun k : ℕ => (x + k) ^ (-σ) - (x + (k+1:ℕ)) ^ (-σ)) := by
+    apply summable_of_sum_range_le hnn (c := x ^ (-σ))
+    intro n
+    have := Finset.sum_range_sub' (fun k : ℕ => (x + k) ^ (-σ)) n
+    rw [this]
+    simp only [Nat.cast_zero, add_zero, sub_le_self_iff]
+    positivity
+  refine ⟨hsum, ?_⟩
+  have := tele_tsum (fun k : ℕ => (x + k) ^ (-σ)) 0 hsum (rpow_tend_zero_x x hx σ hσ)
+  simpa using this
+
+noncomputable def hTail (x : ℝ) (s : ℂ) : ℂ := ∑' k : ℕ, emD (x + k) s
+
+theorem emD_shift_bound_x (x : ℝ) (hx : 0 < x) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) (k : ℕ) :
+    ‖emD (x + k) s‖ ≤ ‖s‖ / s.re * ((x + k) ^ (-s.re) - (x + (k+1:ℕ)) ^ (-s.re)) := by
+  have h := emD_bound_tele (x + k) (by positivity) s hs0 hs
+  refine h.trans (le_of_eq ?_)
+  push_cast
+  rw [show x + (k + 1) = x + k + 1 by ring]
+  field_simp
+
+theorem hTail_summable (x : ℝ) (hx : 0 < x) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    Summable (fun k : ℕ => emD (x + k) s) :=
+  Summable.of_norm_bounded ((tele_real_x x hx s.re hs0).1.mul_left (‖s‖ / s.re))
+    (emD_shift_bound_x x hx s hs0 hs)
+
+theorem hTail_bound (x : ℝ) (hx : 0 < x) (s : ℂ) (hs0 : 0 < s.re) (hs : s ≠ 1) :
+    ‖hTail x s‖ ≤ ‖s‖ * x ^ (-s.re) / s.re := by
+  have ht := tele_real_x x hx s.re hs0
+  unfold hTail
+  refine (norm_tsum_le_tsum_norm (hTail_summable x hx s hs0 hs).norm).trans ?_
+  refine (Summable.tsum_le_tsum (emD_shift_bound_x x hx s hs0 hs) (hTail_summable x hx s hs0 hs).norm
+    (ht.1.mul_left _)).trans (le_of_eq ?_)
+  rw [tsum_mul_left, ht.2]; ring
+
+noncomputable def hMain (x : ℝ) (s : ℂ) : ℂ :=
+  ((x:ℝ):ℂ) ^ (-s) + ((x:ℝ):ℂ) ^ (1 - s) / (s - 1) - hTail x s
+
+theorem hurwitz_of_one_lt (x : ℝ) (hx0 : 0 < x) (hx1 : x ≤ 1) (s : ℂ) (hs : 1 < s.re) :
+    HurwitzZeta.hurwitzZeta (x : UnitAddCircle) s = hMain x s := by
+  have hs0 : 0 < s.re := by linarith
+  have hs1 : s ≠ 1 := by rintro rfl; simp at hs
+  have hH := HurwitzZeta.hasSum_hurwitzZeta_of_one_lt_re ⟨hx0.le, hx1⟩ hs
+  set f : ℕ → ℂ := fun n => 1 / ((n:ℂ) + (x:ℂ)) ^ s with hf
+  have hfs : Summable f := hH.summable
+  have hz : HurwitzZeta.hurwitzZeta (x : UnitAddCircle) s = f 0 + ∑' k, f (k + 1) := by
+    rw [← hH.tsum_eq]; exact hfs.tsum_eq_zero_add
+  set B : ℕ → ℂ := fun k => (((x + k + 1 : ℝ)) : ℂ) ^ (-s) with hB
+  have hBf : ∀ k : ℕ, B k = f (k + 1) := by
+    intro k
+    simp only [hB, hf]
+    rw [Complex.cpow_neg]; push_cast; rw [one_div]; ring_nf
+  have hBs : Summable B := ((summable_nat_add_iff 1).2 hfs).congr (fun k => (hBf k).symm)
+  set g : ℕ → ℂ := fun k => (((x + k : ℝ)) : ℂ) ^ (1 - s) / (s - 1) with hg
+  have hD : ∀ k : ℕ, emD (x + k) s = (g k - g (k+1)) - B k := by
+    intro k
+    simp only [emD, hg, hB]
+    push_cast
+    rw [sub_div]; ring_nf
+  have hDs := hTail_summable x hx0 s hs0 hs1
+  have hAs : Summable (fun k => g k - g (k+1)) :=
+    (hDs.add hBs).congr (fun k => by rw [hD k]; ring)
+  have hgt : Tendsto g atTop (𝓝 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    have e : ∀ k : ℕ, ‖g k‖ = (x + k) ^ (-(s.re - 1)) / ‖s - 1‖ := by
+      intro k
+      simp only [hg]
+      rw [norm_div, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity)]
+      congr 2; simp
+    simp_rw [e]
+    have := (rpow_tend_zero_x x hx0 (s.re - 1) (by linarith)).div_const ‖s - 1‖
+    simpa using this
+  have hA := tele_tsum g 0 hAs hgt
+  have hT : hTail x s = (∑' k, (g k - g (k+1))) - ∑' k, B k := by
+    unfold hTail
+    rw [← hAs.tsum_sub hBs]
+    exact tsum_congr hD
+  have hBsum : ∑' k, B k = ∑' k, f (k + 1) := tsum_congr hBf
+  unfold hMain
+  rw [hT, hA, hBsum, hz]
+  have hf0 : f 0 = ((x:ℝ):ℂ) ^ (-s) := by
+    simp only [hf]; rw [Complex.cpow_neg]; simp
+  rw [hf0]
+  simp only [hg, sub_zero]
+  push_cast
+  simp only [add_zero]
+  ring
+
+theorem emD_diffAt (x : ℝ) (hx : 0 < x) (s : ℂ) (hs1 : s ≠ 1) : DifferentiableAt ℂ (emD x) s := by
+  have hpos1 : (0:ℝ) < x + 1 := by linarith
+  unfold emD
+  apply DifferentiableAt.sub
+  · refine DifferentiableAt.div ?_ (differentiableAt_id.sub (differentiableAt_const _)) (sub_ne_zero.2 hs1)
+    · apply DifferentiableAt.sub
+      · exact ((differentiableAt_const _).sub differentiableAt_id).const_cpow
+          (Or.inl (by exact_mod_cast hx.ne'))
+      · exact ((differentiableAt_const _).sub differentiableAt_id).const_cpow
+          (Or.inl (by exact_mod_cast hpos1.ne'))
+  · exact (differentiableAt_id.neg).const_cpow (Or.inl (by exact_mod_cast hpos1.ne'))
+
+theorem hTail_diff_ge1 (y : ℝ) (hy : 1 ≤ y) :
+    DifferentiableOn ℂ (hTail y) ({s : ℂ | 0 < s.re} \ {1}) := by
+  intro z hz
+  have hz0 : 0 < z.re := hz.1
+  have hz1 : z ≠ 1 := hz.2
+  set δ := z.re / 2
+  set R := ‖z‖ + 1
+  set U : Set ℂ := {s | δ < s.re ∧ ‖s‖ < R} \ {1}
+  have hU : IsOpen U := ((isOpen_lt continuous_const Complex.continuous_re).inter
+    (isOpen_lt continuous_norm continuous_const)).sdiff isClosed_singleton
+  have hzU : z ∈ U := ⟨⟨by simp only [δ]; linarith, by simp only [R]; linarith⟩, hz1⟩
+  have hδ : 0 < δ := by simp only [δ]; linarith
+  have hsum : Summable (fun k : ℕ => R * ((k : ℝ) + 1) ^ (-(δ + 1))) := by
+    apply Summable.mul_left
+    have h := (Real.summable_nat_rpow (p := -(δ + 1))).2 (by linarith)
+    have := (summable_nat_add_iff 1).2 h
+    simpa using this
+  have hd : DifferentiableOn ℂ (hTail y) U := by
+    apply differentiableOn_tsum_of_summable_norm hsum
+    · intro k s hs
+      exact (emD_diffAt (y + k) (by positivity) s hs.2).differentiableWithinAt
+    · exact hU
+    · intro k s hs
+      have hsre : δ < s.re := hs.1.1
+      have hR : ‖s‖ < R := hs.1.2
+      have hpos : (0:ℝ) < y + k := by positivity
+      refine (emD_bound_pt (y + k) hpos s (by linarith) hs.2).trans ?_
+      have hk0 : (0:ℝ) ≤ k := Nat.cast_nonneg k
+      have e1 : (y + k) ^ (-(s.re + 1)) ≤ (y + k) ^ (-(δ + 1)) :=
+        Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)
+      have e2 : (y + k) ^ (-(δ + 1)) ≤ ((k:ℝ) + 1) ^ (-(δ + 1)) :=
+        Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by linarith)
+      have hp : 0 ≤ (y + k) ^ (-(s.re + 1)) := by positivity
+      calc ‖s‖ * (y + k) ^ (-(s.re + 1)) ≤ R * (y + k) ^ (-(s.re + 1)) := by gcongr
+        _ ≤ R * ((k:ℝ) + 1) ^ (-(δ + 1)) := by
+          have : 0 ≤ R := le_trans (norm_nonneg _) hR.le
+          gcongr; exact e1.trans e2
+  exact ((hd z hzU).differentiableAt (hU.mem_nhds hzU)).differentiableWithinAt
+
+theorem hTail_diff (x : ℝ) (hx0 : 0 < x) (hx1 : x ≤ 1) :
+    DifferentiableOn ℂ (hTail x) ({s : ℂ | 0 < s.re} \ {1}) := by
+  have hU : IsOpen ({s : ℂ | 0 < s.re} \ {1}) :=
+    (isOpen_lt continuous_const Complex.continuous_re).sdiff isClosed_singleton
+  have hsplit : Set.EqOn (fun s => emD x s + hTail (x + 1) s) (hTail x) ({s : ℂ | 0 < s.re} \ {1}) := by
+    intro s hs
+    show emD x s + hTail (x + 1) s = hTail x s
+    unfold hTail
+    rw [(hTail_summable x hx0 s hs.1 hs.2).tsum_eq_zero_add]
+    congr 1
+    · simp
+    · exact tsum_congr (fun k => by push_cast; ring_nf)
+  refine DifferentiableOn.congr ?_ hsplit.symm
+  intro z hz
+  exact ((emD_diffAt x hx0 z hz.2).add ((hTail_diff_ge1 (x + 1) (by linarith) z hz).differentiableAt
+    (hU.mem_nhds hz))).differentiableWithinAt
+
+/-- Euler–Maclaurin continuation of the Hurwitz zeta function on Re s > 0, s ≠ 1. -/
+theorem hurwitz_em (x : ℝ) (hx0 : 0 < x) (hx1 : x ≤ 1) (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1) :
+    HurwitzZeta.hurwitzZeta (x : UnitAddCircle) s = hMain x s := by
+  have hU : IsOpen ({s : ℂ | 0 < s.re} \ {1}) :=
+    (isOpen_lt continuous_const Complex.continuous_re).sdiff isClosed_singleton
+  have hx0' : ((x:ℝ):ℂ) ≠ 0 := by exact_mod_cast hx0.ne'
+  have hg : AnalyticOnNhd ℂ (hMain x) ({s : ℂ | 0 < s.re} \ {1}) := by
+    apply DifferentiableOn.analyticOnNhd _ hU
+    intro z hz
+    have hz1 : z ≠ 1 := hz.2
+    have dA : DifferentiableAt ℂ (fun s : ℂ => ((x:ℝ):ℂ) ^ (-s)) z :=
+      differentiableAt_id.neg.const_cpow (Or.inl hx0')
+    have dP : DifferentiableAt ℂ (fun s : ℂ => ((x:ℝ):ℂ) ^ (1 - s) / (s - 1)) z :=
+      (((differentiableAt_const _).sub differentiableAt_id).const_cpow (Or.inl hx0')).div
+        (differentiableAt_id.sub (differentiableAt_const _)) (sub_ne_zero.2 hz1)
+    have dT : DifferentiableAt ℂ (hTail x) z :=
+      (hTail_diff x hx0 hx1 z hz).differentiableAt (hU.mem_nhds hz)
+    exact ((dA.add dP).sub dT).differentiableWithinAt
+  have hf : AnalyticOnNhd ℂ (HurwitzZeta.hurwitzZeta (x : UnitAddCircle)) ({s : ℂ | 0 < s.re} \ {1}) := by
+    apply DifferentiableOn.analyticOnNhd _ hU
+    intro z hz
+    exact (HurwitzZeta.differentiableAt_hurwitzZeta _ hz.2).differentiableWithinAt
+  have hev : Filter.EventuallyEq (nhds (2:ℂ)) (HurwitzZeta.hurwitzZeta (x : UnitAddCircle)) (hMain x) := by
+    have : ∀ᶠ z in nhds (2 : ℂ), 1 < z.re :=
+      (Complex.continuous_re.tendsto (2 : ℂ)).eventually
+        (lt_mem_nhds (show (1 : ℝ) < (2 : ℂ).re by norm_num))
+    filter_upwards [this] with z hz
+    exact hurwitz_of_one_lt x hx0 hx1 z hz
+  exact hf.eqOn_of_preconnected_of_eventuallyEq hg halfplane_ne_one_preconnected
+    (show (2:ℂ) ∈ ({s : ℂ | 0 < s.re} \ {1}) from ⟨by simp, by norm_num⟩) hev ⟨h0, h1⟩
+
+theorem hurwitz_growth (x : ℝ) (hx0 : 0 < x) (hx1 : x ≤ 1) (s : ℂ) (h0 : 0 < s.re) (h1 : s ≠ 1) :
+    ‖HurwitzZeta.hurwitzZeta (x : UnitAddCircle) s‖ ≤
+      x ^ (-s.re) * (1 + 1 / ‖s - 1‖ + ‖s‖ / s.re) := by
+  rw [hurwitz_em x hx0 hx1 s h0 h1, hMain]
+  have hT := hTail_bound x hx0 s h0 h1
+  have hA : ‖((x:ℝ):ℂ) ^ (-s)‖ = x ^ (-s.re) := by
+    rw [Complex.norm_cpow_eq_rpow_re_of_pos hx0]; simp
+  have hB : ‖((x:ℝ):ℂ) ^ (1 - s)‖ = x * x ^ (-s.re) := by
+    rw [Complex.norm_cpow_eq_rpow_re_of_pos hx0]
+    rw [show (1 - s).re = 1 + -s.re by simp; ring, Real.rpow_add hx0, Real.rpow_one]
+  have hxp : 0 < x ^ (-s.re) := Real.rpow_pos_of_pos hx0 _
+  have hs1 : 0 < ‖s - 1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr h1)
+  have hC : ‖((x:ℝ):ℂ) ^ (1 - s) / (s - 1)‖ ≤ x ^ (-s.re) * (1 / ‖s - 1‖) := by
+    rw [norm_div, hB, mul_one_div]
+    exact div_le_div_of_nonneg_right (by nlinarith) hs1.le
+  calc ‖((x:ℝ):ℂ) ^ (-s) + ((x:ℝ):ℂ) ^ (1 - s) / (s - 1) - hTail x s‖
+      ≤ ‖((x:ℝ):ℂ) ^ (-s)‖ + ‖((x:ℝ):ℂ) ^ (1 - s) / (s - 1)‖ + ‖hTail x s‖ :=
+        (norm_sub_le _ _).trans (by gcongr; exact norm_add_le _ _)
+    _ ≤ x ^ (-s.re) + x ^ (-s.re) * (1 / ‖s - 1‖) + ‖s‖ * x ^ (-s.re) / s.re := by
+        rw [hA]; linarith
+    _ = x ^ (-s.re) * (1 + 1 / ‖s - 1‖ + ‖s‖ / s.re) := by ring
+
+end EM
+
+open Complex in
+/-- Growth of every Dirichlet L-function on Re s > 0, s ≠ 1. -/
+theorem L_growth_raw {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) (h0 : 0 < s.re)
+    (h1 : s ≠ 1) :
+    ‖DirichletCharacter.LFunction χ s‖ ≤ N * (1 + 1 / ‖s - 1‖ + ‖s‖ / s.re) := by
+  have hN : (1:ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hN0 : (0:ℝ) < N := by linarith
+  set G : ℝ := 1 + 1 / ‖s - 1‖ + ‖s‖ / s.re with hG
+  have hG0 : 0 ≤ G := by rw [hG]; positivity
+  have hj : ∀ j : ZMod N, ‖HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s‖ ≤ (N:ℝ) ^ s.re * G := by
+    intro j
+    by_cases hj0 : j = 0
+    · subst hj0
+      rw [map_zero, show (0 : UnitAddCircle) = ((1:ℝ) : UnitAddCircle) from
+        (AddCircle.coe_period (p := (1:ℝ))).symm]
+      refine (EM.hurwitz_growth 1 one_pos le_rfl s h0 h1).trans ?_
+      rw [Real.one_rpow, one_mul]
+      exact le_mul_of_one_le_left hG0 (Real.one_le_rpow hN h0.le)
+    · rw [ZMod.toAddCircle_apply]
+      have hv : 0 < j.val := by
+        rcases Nat.eq_zero_or_pos j.val with h | h
+        · exact absurd ((ZMod.val_eq_zero j).mp h) hj0
+        · exact h
+      have hvN : j.val < N := ZMod.val_lt j
+      have hx0 : (0:ℝ) < (j.val:ℝ) / N := by positivity
+      have hx1 : (j.val:ℝ) / N ≤ 1 := by
+        rw [div_le_one hN0]; exact_mod_cast hvN.le
+      refine (EM.hurwitz_growth _ hx0 hx1 s h0 h1).trans ?_
+      apply mul_le_mul_of_nonneg_right _ hG0
+      rw [Real.rpow_neg hx0.le, ← Real.inv_rpow hx0.le]
+      apply Real.rpow_le_rpow (by positivity) _ h0.le
+      rw [inv_div, div_le_iff₀ (by exact_mod_cast hv)]
+      have : (1:ℝ) ≤ j.val := by exact_mod_cast hv
+      nlinarith
+  show ‖ZMod.LFunction (⇑χ) s‖ ≤ _
+  unfold ZMod.LFunction
+  rw [norm_mul]
+  have hNs : ‖(N:ℂ) ^ (-s)‖ = (N:ℝ) ^ (-s.re) := by
+    rw [show (N:ℂ) = ((N:ℝ):ℂ) by simp, Complex.norm_cpow_eq_rpow_re_of_pos hN0]; simp
+  rw [hNs]
+  have hsum : ‖∑ j : ZMod N, χ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s‖ ≤
+      N * ((N:ℝ) ^ s.re * G) := by
+    refine (norm_sum_le _ _).trans ?_
+    have : ∀ j ∈ (Finset.univ : Finset (ZMod N)),
+        ‖χ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s‖ ≤ (N:ℝ) ^ s.re * G := by
+      intro j _
+      rw [norm_mul]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (DirichletCharacter.norm_le_one χ j)).trans (hj j)
+    refine (Finset.sum_le_sum this).trans (le_of_eq ?_)
+    rw [Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul]
+  have hp : (N:ℝ) ^ (-s.re) * (N:ℝ) ^ s.re = 1 := by
+    rw [← Real.rpow_add hN0]; simp
+  calc (N:ℝ) ^ (-s.re) * ‖∑ j : ZMod N, χ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s‖
+      ≤ (N:ℝ) ^ (-s.re) * (N * ((N:ℝ) ^ s.re * G)) :=
+        mul_le_mul_of_nonneg_left hsum (by positivity)
+    _ = N * G := by rw [show (N:ℝ) ^ (-s.re) * (N * ((N:ℝ) ^ s.re * G)) =
+          N * G * ((N:ℝ) ^ (-s.re) * (N:ℝ) ^ s.re) by ring, hp, mul_one]
+
+
+section NT
+open Complex
+
+noncomputable def bprod (zs : List ℂ) (s0 : ℂ) (R : ℝ) (w : ℂ) : ℂ :=
+  (zs.map (fun ρ => ((R:ℂ)^2 - starRingEnd ℂ (ρ - s0) * (w - s0)))).prod
+
+lemma bprod_cons (a : ℂ) (zs : List ℂ) (s0 : ℂ) (R : ℝ) (w : ℂ) :
+    bprod (a :: zs) s0 R w = ((R:ℂ)^2 - starRingEnd ℂ (a - s0) * (w - s0)) * bprod zs s0 R w := by
+  simp [bprod]
+
+lemma bprod_diff (zs : List ℂ) (s0 : ℂ) (R : ℝ) : Differentiable ℂ (bprod zs s0 R) := by
+  induction zs with
+  | nil =>
+    have : bprod [] s0 R = fun _ => (1:ℂ) := by funext w; simp [bprod]
+    rw [this]; exact differentiable_const _
+  | cons a zs ih =>
+    have : bprod (a :: zs) s0 R =
+        fun w => ((R:ℂ)^2 - starRingEnd ℂ (a - s0) * (w - s0)) * bprod zs s0 R w := by
+      funext w; exact bprod_cons a zs s0 R w
+    rw [this]
+    exact ((differentiable_const _).sub ((differentiable_const _).mul
+      (differentiable_id.sub (differentiable_const _)))).mul ih
+
+lemma bfac_norm (a s0 u : ℂ) (R : ℝ) (hu : ‖u - s0‖ = R) :
+    ‖(R:ℂ)^2 - starRingEnd ℂ (a - s0) * (u - s0)‖ = R * ‖u - a‖ := by
+  have hR2 : (R:ℂ)^2 = (u - s0) * starRingEnd ℂ (u - s0) := by
+    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hu]; push_cast; ring
+  have e : (R:ℂ)^2 - starRingEnd ℂ (a - s0) * (u - s0) = (u - s0) * starRingEnd ℂ (u - a) := by
+    rw [hR2, map_sub, map_sub, map_sub]; ring
+  rw [e, norm_mul, Complex.norm_conj, hu]
+
+lemma bprod_sphere (zs : List ℂ) (s0 u : ℂ) (R : ℝ) (hu : ‖u - s0‖ = R) :
+    ‖bprod zs s0 R u‖ = R ^ zs.length * ‖zprod zs u‖ := by
+  induction zs with
+  | nil => simp [bprod, zprod]
+  | cons a zs ih =>
+    rw [bprod_cons, zprod_cons, norm_mul, norm_mul, ih, bfac_norm a s0 u R hu, List.length_cons,
+      pow_succ]
+    ring
+
+lemma bprod_center (zs : List ℂ) (s0 : ℂ) (R : ℝ) (hR : 0 ≤ R) :
+    ‖bprod zs s0 R s0‖ = R ^ (2 * zs.length) := by
+  induction zs with
+  | nil => simp [bprod]
+  | cons a zs ih =>
+    rw [bprod_cons, norm_mul, ih, sub_self, mul_zero, sub_zero, norm_pow, Complex.norm_real,
+      Real.norm_eq_abs, abs_of_nonneg hR, List.length_cons]
+    ring
+
+/-- Jensen's count (Blaschke form): only r < R is needed. -/
+theorem jensen_len {f h : ℂ → ℂ} {s0 : ℂ} {r R M : ℝ} (hr : 0 < r) (hrR : r < R)
+    (hf0 : f s0 ≠ 0) (hb : ∀ w ∈ Metric.closedBall s0 R, ‖f w‖ ≤ Real.exp M * ‖f s0‖)
+    (zs : List ℂ) (hz : ∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r) (hd : Differentiable ℂ h)
+    (hfac : ∀ w, f w = zprod zs w * h w) : (R / r) ^ zs.length ≤ Real.exp M := by
+  have hR : 0 < R := by linarith
+  have hs0R : s0 ∈ Metric.closedBall s0 R := Metric.mem_closedBall_self hR.le
+  have hmax : ‖bprod zs s0 R s0 * h s0‖ ≤ R ^ zs.length * (Real.exp M * ‖f s0‖) := by
+    have hdc : DiffContOnCl ℂ (fun w => bprod zs s0 R w * h w) (Metric.ball s0 R) :=
+      ((bprod_diff zs s0 R).mul hd).diffContOnCl
+    refine Complex.norm_le_of_forall_mem_frontier_norm_le (f := fun w => bprod zs s0 R w * h w)
+      Metric.isBounded_ball hdc ?_ (by rw [closure_ball s0 hR.ne']; exact hs0R)
+    intro u hu
+    rw [frontier_ball s0 hR.ne'] at hu
+    have huR : u ∈ Metric.closedBall s0 R := Metric.sphere_subset_closedBall hu
+    rw [Metric.mem_sphere, dist_eq_norm] at hu
+    have hfu := hb u huR
+    show ‖bprod zs s0 R u * h u‖ ≤ _
+    rw [norm_mul, bprod_sphere zs s0 u R hu, mul_assoc, ← norm_mul, ← hfac u]
+    exact mul_le_mul_of_nonneg_left hfu (pow_nonneg hR.le _)
+  have hgs0 : ‖bprod zs s0 R s0 * h s0‖ = R ^ (2 * zs.length) * ‖h s0‖ := by
+    rw [norm_mul, bprod_center zs s0 R hR.le]
+  have hfs0 : ‖f s0‖ ≤ r ^ zs.length * ‖h s0‖ := by
+    rw [hfac s0, norm_mul]
+    exact mul_le_mul_of_nonneg_right (zprod_norm_le_pow zs s0 r hr.le
+      (fun ρ hρ => by rw [norm_sub_rev]; exact hz ρ hρ)) (norm_nonneg _)
+  have hh0 : 0 < ‖h s0‖ := by
+    apply norm_pos_iff.mpr; intro h0; apply hf0; rw [hfac s0, h0, mul_zero]
+  have hRn : 0 < R ^ zs.length := pow_pos hR _
+  have hrn : 0 < r ^ zs.length := pow_pos hr _
+  have key : R ^ (2 * zs.length) * ‖h s0‖ ≤
+      R ^ zs.length * (Real.exp M * (r ^ zs.length * ‖h s0‖)) := by
+    rw [← hgs0]; refine hmax.trans ?_
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hfs0 (Real.exp_pos M).le) hRn.le
+  have e2 : R ^ (2 * zs.length) = R ^ zs.length * R ^ zs.length := by rw [two_mul, pow_add]
+  rw [e2] at key
+  have k2 : R ^ zs.length ≤ Real.exp M * r ^ zs.length := by
+    have : (R ^ zs.length * ‖h s0‖) * R ^ zs.length ≤
+        (R ^ zs.length * ‖h s0‖) * (Real.exp M * r ^ zs.length) := by nlinarith
+    exact le_of_mul_le_mul_left this (by positivity)
+  rw [div_pow, div_le_iff₀ hrn]; exact k2
+
+/-- Weierstrass division on a disk with Jensen's length bound; only r2 < R needed. -/
+theorem factor_jensen {f : ℂ → ℂ} {s0 : ℂ} {r2 R M : ℝ} (hr2 : 0 < r2) (h2R : r2 < R)
+    (hf : Differentiable ℂ f) (hf0 : f s0 ≠ 0)
+    (hb : ∀ w ∈ Metric.closedBall s0 R, ‖f w‖ ≤ Real.exp M * ‖f s0‖) :
+    ∃ zs : List ℂ, ∃ h : ℂ → ℂ, (∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2) ∧ Differentiable ℂ h ∧
+      (∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0) ∧ (∀ w, f w = zprod zs w * h w) ∧
+      (R / r2) ^ zs.length ≤ Real.exp M := by
+  have step : ∀ n : ℕ, (∃ zs : List ℂ, ∃ h : ℂ → ℂ, zs.length = n ∧ (∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2) ∧
+      Differentiable ℂ h ∧ ∀ w, f w = zprod zs w * h w) ∨
+      (∃ zs : List ℂ, ∃ h : ℂ → ℂ, (∀ ρ ∈ zs, ‖ρ - s0‖ ≤ r2) ∧ Differentiable ℂ h ∧
+      (∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0) ∧ ∀ w, f w = zprod zs w * h w) := by
+    intro n
+    induction n with
+    | zero => left; exact ⟨[], f, rfl, by simp, hf, by simp [zprod]⟩
+    | succ n ih =>
+      rcases ih with ⟨zs, h, hl, hz, hd, hfac⟩ | hg
+      · by_cases hne : ∀ w ∈ Metric.closedBall s0 r2, h w ≠ 0
+        · right; exact ⟨zs, h, hz, hd, hne, hfac⟩
+        · push_neg at hne
+          obtain ⟨ρ, hρ, hρ0⟩ := hne
+          left
+          refine ⟨ρ :: zs, dslope h ρ, by simp [hl], ?_, ?_, ?_⟩
+          · intro x hx
+            rcases List.mem_cons.mp hx with rfl | hx
+            · rw [Metric.mem_closedBall, dist_eq_norm] at hρ; exact hρ
+            · exact hz x hx
+          · have := (Complex.differentiableOn_dslope (s := Set.univ) (c := ρ) (f := h)
+              Filter.univ_mem).mpr hd.differentiableOn
+            exact differentiableOn_univ.mp this
+          · intro w
+            rw [hfac w, zprod_cons]
+            have := sub_smul_dslope h ρ w
+            rw [hρ0, sub_zero, smul_eq_mul] at this
+            rw [← this]; ring
+      · right; exact hg
+  have hq1 : 1 < R / r2 := by rw [lt_div_iff₀ hr2]; linarith
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (Real.exp M) hq1
+  rcases step n with ⟨zs, h, hl, hz, hd, hfac⟩ | ⟨zs, h, hz, hd, hne, hfac⟩
+  · exfalso
+    have := jensen_len hr2 h2R hf0 hb zs hz hd hfac
+    rw [hl] at this; linarith
+  · exact ⟨zs, h, hz, hd, hne, hfac, jensen_len hr2 h2R hf0 hb zs hz hd hfac⟩
+
+
+end NT
+
+open Complex in
+lemma nt_term_split (f : ℕ → ℂ) (σ τ : ℝ) (n : ℕ) (hn : n ≠ 0) :
+    LSeries.term f ((σ:ℂ) + (τ:ℂ) * Complex.I) n =
+      f n * (((n:ℝ) ^ (-σ) : ℝ) : ℂ) * (n:ℂ) ^ (-((τ:ℂ) * Complex.I)) := by
+  have hnc : (n:ℂ) ≠ 0 := by exact_mod_cast hn
+  rw [LSeries.term_of_ne_zero hn, Complex.ofReal_cpow (Nat.cast_nonneg _), Complex.cpow_add _ _ hnc]
+  push_cast
+  rw [Complex.cpow_neg, Complex.cpow_neg]
+  field_simp
+
+lemma nt_341_pt (w : ℂ) (hw : ‖w‖ ≤ 1) : 0 ≤ 3 + 4 * w.re + (w ^ 2).re := by
+  have h := Complex.sq_norm w
+  rw [Complex.normSq_apply] at h
+  have h1 : ‖w‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg w]
+  have hre : (w ^ 2).re = w.re * w.re - w.im * w.im := by rw [pow_two, Complex.mul_re]
+  rw [hre]
+  nlinarith [sq_nonneg (1 + w.re)]
+
+lemma nt_LFunction_logderiv {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}
+    (hs : 1 < s.re) :
+    -deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s =
+      LSeries ((fun n : ℕ => χ (n : ZMod N)) * fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) s := by
+  have hev : DirichletCharacter.LFunction χ =ᶠ[nhds s] LSeries (fun n : ℕ => χ (n : ZMod N)) := by
+    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs] with z hz
+    exact DirichletCharacter.LFunction_eq_LSeries χ hz
+  rw [hev.deriv_eq, hev.eq_of_nhds, DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs]
+
+/-- The 3-4-1 inequality for a Dirichlet character (ζ in the 3-slot). -/
+theorem L_logderiv_341 {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {σ : ℝ} (hσ : 1 < σ)
+    (t : ℝ) :
+    0 ≤ 3 * (-deriv riemannZeta (σ:ℂ) / riemannZeta (σ:ℂ)).re
+      + 4 * (-deriv (DirichletCharacter.LFunction χ) ((σ:ℂ) + (t:ℂ) * Complex.I) /
+          DirichletCharacter.LFunction χ ((σ:ℂ) + (t:ℂ) * Complex.I)).re
+      + (-deriv (DirichletCharacter.LFunction (χ ^ 2)) ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I) /
+          DirichletCharacter.LFunction (χ ^ 2) ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I)).re := by
+  set Λ : ℕ → ℂ := fun n => (ArithmeticFunction.vonMangoldt n : ℂ) with hΛ
+  have h0s : 1 < ((σ:ℂ)).re := by simpa using hσ
+  have h1s : 1 < ((σ:ℂ) + (t:ℂ) * Complex.I).re := by simpa using hσ
+  have h2s : 1 < ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I).re := by simpa using hσ
+  rw [← ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div h0s,
+    nt_LFunction_logderiv χ h1s, nt_LFunction_logderiv (χ ^ 2) h2s]
+  have S0 := ArithmeticFunction.LSeriesSummable_vonMangoldt h0s
+  have S1 := DirichletCharacter.LSeriesSummable_twist_vonMangoldt χ h1s
+  have S2 := DirichletCharacter.LSeriesSummable_twist_vonMangoldt (χ ^ 2) h2s
+  unfold LSeries
+  rw [Complex.re_tsum S0, Complex.re_tsum S1, Complex.re_tsum S2, ← tsum_mul_left, ← tsum_mul_left]
+  have R0 : Summable (fun n => 3 * (LSeries.term Λ (σ:ℂ) n).re) :=
+    (S0.mapL Complex.reCLM).mul_left 3
+  have R1 : Summable (fun n => 4 * (LSeries.term ((fun n : ℕ => χ (n : ZMod N)) * Λ)
+      ((σ:ℂ) + (t:ℂ) * Complex.I) n).re) := (S1.mapL Complex.reCLM).mul_left 4
+  have R2 : Summable (fun n => (LSeries.term ((fun n : ℕ => (χ ^ 2) (n : ZMod N)) * Λ)
+      ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I) n).re) := S2.mapL Complex.reCLM
+  rw [← R0.tsum_add R1, ← (R0.add R1).tsum_add R2]
+  refine tsum_nonneg (fun n => ?_)
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  have hn' := hn.ne'
+  set v : ℂ := (n:ℂ) ^ (-((t:ℂ) * Complex.I)) with hv
+  set u : ℝ := (n:ℝ) ^ (-σ) with hu
+  have hnc : (n:ℂ) ≠ 0 := by exact_mod_cast hn'
+  have hv2 : (n:ℂ) ^ (-(((2 * t : ℝ):ℂ) * Complex.I)) = v ^ 2 := by
+    rw [hv, pow_two, ← Complex.cpow_add _ _ hnc]; push_cast; ring_nf
+  have hvn : ‖v‖ = 1 := by
+    rw [hv, show (n:ℂ) = ((n:ℝ):ℂ) by simp, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity)]
+    simp
+  have t0 : LSeries.term Λ (σ:ℂ) n = Λ n * (u:ℂ) := by
+    have := nt_term_split Λ σ 0 n hn'
+    simpa using this
+  have t1 := nt_term_split ((fun n : ℕ => χ (n : ZMod N)) * Λ) σ t n hn'
+  have t2 := nt_term_split ((fun n : ℕ => (χ ^ 2) (n : ZMod N)) * Λ) σ (2 * t) n hn'
+  rw [hv2] at t2
+  rw [← hv] at t1
+  show 0 ≤ 3 * (LSeries.term Λ (σ:ℂ) n).re
+    + 4 * (LSeries.term ((fun n : ℕ => χ (n : ZMod N)) * Λ) ((σ:ℂ) + (t:ℂ) * Complex.I) n).re
+    + (LSeries.term ((fun n : ℕ => (χ ^ 2) (n : ZMod N)) * Λ) ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I) n).re
+  rw [t0, t1, t2]
+  simp only [Pi.mul_apply, MulChar.pow_apply' χ two_ne_zero]
+  set w : ℂ := χ n * v with hw
+  have hwn : ‖w‖ ≤ 1 := by
+    rw [hw, norm_mul, hvn, mul_one]; exact DirichletCharacter.norm_le_one χ _
+  have hL : (0:ℝ) ≤ ArithmeticFunction.vonMangoldt n * u :=
+    mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (by positivity)
+  have e1 : χ n * Λ n * (u:ℂ) * v = ((ArithmeticFunction.vonMangoldt n * u : ℝ) : ℂ) * w := by
+    rw [hw, hΛ]; push_cast; ring
+  have e2 : χ n ^ 2 * Λ n * (u:ℂ) * v ^ 2 =
+      ((ArithmeticFunction.vonMangoldt n * u : ℝ) : ℂ) * w ^ 2 := by
+    rw [hw, hΛ]; push_cast; ring
+  have e0' : Λ n * (u:ℂ) = ((ArithmeticFunction.vonMangoldt n * u : ℝ) : ℂ) := by
+    rw [hΛ]; push_cast; ring
+  rw [e1, e2, e0', Complex.re_ofReal_mul, Complex.re_ofReal_mul, Complex.ofReal_re]
+  have := mul_nonneg hL (nt_341_pt w hwn)
+  nlinarith
+
+section NTG
+open Complex
+
+/-- Generic Landau core: any entire f with zeta-type growth on Re > 0, a polynomial lower
+  bound at 3/2 + iγ, and no zeros on Re ≥ 1. -/
+theorem landau_core_generic {f : ℂ → ℂ} (hf : Differentiable ℂ f) {K K' : ℝ} (hK : 1 ≤ K)
+    (hK' : 1 ≤ K')
+    (hgr : ∀ w : ℂ, 0 < w.re → w ≠ 1 → ‖f w‖ ≤ K * (1 + 1 / ‖w - 1‖ + ‖w‖ / w.re))
+    (hlow : ∀ γ : ℝ, 2 ≤ |γ| → 1 / (K' * |γ|) ≤ ‖f ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖)
+    (hnz : ∀ w : ℂ, 1 ≤ w.re → f w ≠ 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+      (-deriv f ((σ:ℂ) + (γ:ℂ) * Complex.I) / f ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| ∧
+      ∀ β : ℝ, |3/2 - β| ≤ 11/20 → β < σ → f ((β:ℂ) + (γ:ℂ) * Complex.I) = 0 →
+        (-deriv f ((σ:ℂ) + (γ:ℂ) * Complex.I) / f ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+          ≤ C * Real.log |γ| - 1 / (σ - β) := by
+  set A : ℝ := 10 * K * K' with hA
+  have hA1 : 1 ≤ A := by rw [hA]; nlinarith
+  have hlA : 0 ≤ Real.log A := Real.log_nonneg hA1
+  refine ⟨1760 * (2 * Real.log A + 4), by positivity, ?_⟩
+  intro γ hγ σ hσ1 hσ2
+  set s0 : ℂ := (3/2:ℂ) + (γ:ℂ) * Complex.I with hs0
+  set z : ℂ := (σ:ℂ) + (γ:ℂ) * Complex.I with hz
+  have hγ0 : 0 < |γ| := by linarith
+  have hγne : |γ| ≠ 0 := hγ0.ne'
+  have hK'0 : K' ≠ 0 := by linarith
+  have hl2 : 1/2 ≤ Real.log |γ| := by
+    have := Real.log_le_log (by norm_num) hγ
+    have := Real.log_two_gt_d9; linarith
+  set M : ℝ := Real.log (A * |γ| ^ 2) with hM
+  have hM0 : 0 ≤ M := Real.log_nonneg (by nlinarith)
+  have hMle : M + 1 ≤ (2 * Real.log A + 4) * Real.log |γ| := by
+    rw [hM, Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast
+    nlinarith [mul_nonneg hlA (by linarith : (0:ℝ) ≤ Real.log |γ| - 1/2)]
+  have hfs0 : f s0 ≠ 0 := hnz s0 (by simp [hs0]; norm_num)
+  have hlow0 := hlow γ hγ
+  have hb : ∀ w ∈ Metric.closedBall s0 (6/5), ‖f w‖ ≤ Real.exp M * ‖f s0‖ := by
+    intro w hw
+    rw [Metric.mem_closedBall, dist_eq_norm] at hw
+    rw [hM, Real.exp_log (by positivity)]
+    have hre := Complex.abs_re_le_norm (w - s0)
+    have him := Complex.abs_im_le_norm (w - s0)
+    have hre' : (w - s0).re = w.re - 3/2 := by simp [hs0]
+    have him' : (w - s0).im = w.im - γ := by simp [hs0]
+    rw [hre'] at hre; rw [him'] at him
+    have hwre1 : 3/10 ≤ w.re := by have := (abs_le.mp (hre.trans hw)).1; linarith
+    have hwim : 4/5 ≤ |w.im| := by
+      have h1 : |γ| ≤ |w.im| + |w.im - γ| := by
+        have := abs_sub_abs_le_abs_sub γ w.im
+        rw [abs_sub_comm γ w.im] at this; linarith
+      linarith
+    have hw1 : w ≠ 1 := by intro h; rw [h] at hwim; simp at hwim; linarith
+    have hnw : ‖w‖ ≤ |γ| + 3 := by
+      have h1 : ‖w‖ ≤ ‖s0‖ + ‖w - s0‖ := by
+        have := norm_add_le s0 (w - s0); simpa using this
+      have h2 : ‖s0‖ ≤ 3/2 + |γ| := by
+        rw [hs0]; refine (norm_add_le _ _).trans ?_
+        rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; norm_num
+      linarith
+    have hwm1 : 4/5 ≤ ‖w - 1‖ := by
+      have := Complex.abs_im_le_norm (w - 1); simp at this; linarith
+    have hfw := hgr w (by linarith) hw1
+    have a : 1 / ‖w - 1‖ ≤ 5/4 := by rw [div_le_iff₀ (by linarith)]; linarith
+    have b : ‖w‖ / w.re ≤ 10/3 * (|γ| + 3) := by
+      rw [div_le_iff₀ (by linarith)]
+      have : 0 ≤ ‖w‖ := norm_nonneg _
+      nlinarith
+    have hfw2 : ‖f w‖ ≤ K * (10 * |γ|) := by
+      refine hfw.trans (mul_le_mul_of_nonneg_left ?_ (by linarith)); linarith
+    have e : K * (10 * |γ|) = A * |γ| ^ 2 * (1 / (K' * |γ|)) := by
+      rw [hA]; field_simp
+    calc ‖f w‖ ≤ K * (10 * |γ|) := hfw2
+      _ = A * |γ| ^ 2 * (1 / (K' * |γ|)) := e
+      _ ≤ A * |γ| ^ 2 * ‖f s0‖ := mul_le_mul_of_nonneg_left hlow0 (by positivity)
+  have hzs : z - s0 = ((σ - 3/2 : ℝ) : ℂ) := by rw [hz, hs0]; push_cast; ring
+  have hzd : ‖z - s0‖ ≤ 1/2 := by
+    rw [hzs, Complex.norm_real, Real.norm_eq_abs, abs_le]; constructor <;> linarith
+  have hzre : z.re = σ := by simp [hz]
+  have hzeros : ∀ w ∈ Metric.closedBall s0 (11/20), f w = 0 → w.re < z.re := by
+    intro w _ hw0
+    rw [hzre]
+    by_contra hc
+    exact hnz w (by linarith [not_lt.mp hc]) hw0
+  obtain ⟨hA', hB'⟩ := landau_entire (r1 := 1/2) (r2 := 11/20) (R := 6/5) (by norm_num)
+    (by norm_num) (by norm_num) hf hfs0 hM0 hb hzd hzeros
+  have hconst : (8 * (M + 1) * (11/20) / (11/20 - 1/2) ^ 2 : ℝ) = 1760 * (M + 1) := by
+    norm_num; ring
+  rw [hconst] at hA' hB'
+  have hKM : 1760 * (M + 1) ≤ 1760 * (2 * Real.log A + 4) * Real.log |γ| := by nlinarith
+  refine ⟨by linarith, ?_⟩
+  intro β hβ hβσ hβz
+  set ρ : ℂ := (β:ℂ) + (γ:ℂ) * Complex.I with hρ
+  have hρs : ρ - s0 = ((β - 3/2 : ℝ) : ℂ) := by rw [hρ, hs0]; push_cast; ring
+  have hρm : ρ ∈ Metric.closedBall s0 (11/20) := by
+    rw [Metric.mem_closedBall, dist_eq_norm, hρs, Complex.norm_real, Real.norm_eq_abs,
+      abs_sub_comm]
+    exact hβ
+  have hb' := hB' ρ hρm hβz
+  have hzr : z - ρ = ((σ - β : ℝ) : ℂ) := by rw [hz, hρ]; push_cast; ring
+  have hre1 : (1 / (z - ρ)).re = 1 / (σ - β) := by
+    rw [hzr, ← Complex.ofReal_one, ← Complex.ofReal_div, Complex.ofReal_re]
+  rw [hre1] at hb'
+  linarith
+
+/-- Generic de la Vallée-Poussin assembly: ζ in the 3-slot, any B in the 4-slot, any Cf in the 1-slot. -/
+theorem dvp_generic {B Cf : ℂ → ℂ}
+    (h341 : ∀ σ : ℝ, 1 < σ → ∀ t : ℝ,
+      0 ≤ 3 * (-deriv riemannZeta (σ:ℂ) / riemannZeta (σ:ℂ)).re
+        + 4 * (-deriv B ((σ:ℂ) + (t:ℂ) * Complex.I) / B ((σ:ℂ) + (t:ℂ) * Complex.I)).re
+        + (-deriv Cf ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I) /
+            Cf ((σ:ℂ) + ((2 * t : ℝ):ℂ) * Complex.I)).re)
+    (H3 : ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ β : ℝ, 1 < σ → σ ≤ 2 → β < σ →
+      B ((β:ℂ) + (γ:ℂ) * Complex.I) = 0 →
+      (-deriv B ((σ:ℂ) + (γ:ℂ) * Complex.I) / B ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| - 1 / (σ - β))
+    (H3b : ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+      (-deriv Cf ((σ:ℂ) + (γ:ℂ) * Complex.I) / Cf ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ|)
+    (hnz : ∀ w : ℂ, 1 ≤ w.re → B w ≠ 0) :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      B ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 := by
+  obtain ⟨C1, h1⟩ := zetaHyp1_proof
+  obtain ⟨C3, h3⟩ := H3
+  obtain ⟨C4, h4⟩ := H3b
+  set K : ℝ := 6 * |C1| + 4 * |C3| + 2 * |C4| + 1 with hK
+  have hK1 : 1 ≤ K := by
+    have := abs_nonneg C1; have := abs_nonneg C3; have := abs_nonneg C4; linarith
+  have hKpos : 0 < K := by linarith
+  refine ⟨1 / (14 * K), by positivity, ?_⟩
+  intro β t ht hβ hz
+  have hlog2 : (1:ℝ)/2 < Real.log 2 := by
+    have := Real.log_two_gt_d9; linarith
+  have hL2 : Real.log 2 ≤ Real.log |t| := Real.log_le_log (by norm_num) ht
+  set L := Real.log |t| with hL
+  have hLpos : 0 < L := by linarith
+  by_cases hb1 : 1 ≤ β
+  · exact hnz ((β:ℂ) + (t:ℂ) * Complex.I) (by simpa using hb1) hz
+  have hb1' : β < 1 := lt_of_not_ge hb1
+  set a : ℝ := 1 / (2 * K * L) with ha
+  have hapos : 0 < a := by positivity
+  have hKL : 0 < K * L := by positivity
+  have hσ1 : 1 < 1 + a := by linarith
+  have hale : a ≤ 1 := by
+    rw [ha, div_le_one (by positivity)]; nlinarith
+  set σ : ℝ := 1 + a with hσ
+  have hσ2 : σ ≤ 2 := by linarith
+  have hβσ : β < σ := by linarith
+  have e3 := h341 σ (by linarith) t
+  have hA := h1 σ (by linarith) hσ2
+  have hB := h3 t ht σ β (by linarith) hσ2 hβσ hz
+  have ht2 : 2 ≤ |2 * t| := by rw [abs_mul]; norm_num; linarith
+  have hD := h4 (2*t) ht2 σ (by linarith) hσ2
+  have hlog2t : Real.log |2 * t| ≤ 2 * L := by
+    rw [abs_mul, Real.log_mul (by norm_num) (by positivity)]
+    have : |(2:ℝ)| = 2 := by norm_num
+    rw [this]; linarith
+  have hsub : σ - 1 = a := by rw [hσ]; ring
+  have hinv : 1 / (σ - 1) = 2 * K * L := by rw [hsub, ha]; field_simp
+  rw [hinv] at hA
+  have hd : 0 < σ - β := by linarith
+  have hC1 : C1 ≤ 2 * |C1| * L := by
+    have := le_abs_self C1; have := abs_nonneg C1; nlinarith
+  have hC3 : C3 * L ≤ |C3| * L := mul_le_mul_of_nonneg_right (le_abs_self C3) hLpos.le
+  have hC4 : C4 * Real.log |2 * t| ≤ |C4| * (2 * L) := by
+    calc C4 * Real.log |2 * t| ≤ |C4| * Real.log |2 * t| :=
+          mul_le_mul_of_nonneg_right (le_abs_self C4)
+            (by linarith [Real.log_nonneg (show (1:ℝ) ≤ |2*t| by linarith)])
+      _ ≤ |C4| * (2 * L) := mul_le_mul_of_nonneg_left hlog2t (abs_nonneg _)
+  have hKe : K * L = 6 * |C1| * L + 4 * |C3| * L + 2 * |C4| * L + L := by rw [hK]; ring
+  have hq : 4 * (1 / (σ - β)) ≤ 7 * K * L := by nlinarith
+  have hqd : 4 ≤ 7 * K * L * (σ - β) := by
+    have h1' : (1 / (σ - β)) * (σ - β) = 1 := by field_simp
+    nlinarith [mul_le_mul_of_nonneg_right hq hd.le]
+  have hx : 1 / (14 * K) / L = 1 / (14 * K * L) := by field_simp
+  rw [hx] at hβ
+  have hlt : σ - β < 4 / (7 * K * L) := by
+    have : 4 / (7 * K * L) = 1 / (2 * K * L) + 1 / (14 * K * L) := by field_simp; norm_num
+    rw [this]; linarith
+  rw [lt_div_iff₀ (by positivity)] at hlt
+  nlinarith
+
+theorem hyp3_of_core {f : ℂ → ℂ}
+    (hC : ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+      (-deriv f ((σ:ℂ) + (γ:ℂ) * Complex.I) / f ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| ∧
+      ∀ β : ℝ, |3/2 - β| ≤ 11/20 → β < σ → f ((β:ℂ) + (γ:ℂ) * Complex.I) = 0 →
+        (-deriv f ((σ:ℂ) + (γ:ℂ) * Complex.I) / f ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+          ≤ C * Real.log |γ| - 1 / (σ - β)) :
+    ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ β : ℝ, 1 < σ → σ ≤ 2 → β < σ →
+      f ((β:ℂ) + (γ:ℂ) * Complex.I) = 0 →
+      (-deriv f ((σ:ℂ) + (γ:ℂ) * Complex.I) / f ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| - 1 / (σ - β) := by
+  obtain ⟨C, hC0, hC⟩ := hC
+  refine ⟨C + 40, fun γ hγ σ β h1 h2 hβσ hβz => ?_⟩
+  have hl2 : 1/2 ≤ Real.log |γ| := by
+    have := Real.log_le_log (by norm_num) hγ
+    have := Real.log_two_gt_d9; linarith
+  obtain ⟨hA, hB⟩ := hC γ hγ σ h1 h2
+  by_cases hβ : |3/2 - β| ≤ 11/20
+  · have := hB β hβ hβσ hβz
+    have : 0 ≤ 40 * Real.log |γ| := by linarith
+    nlinarith
+  · have hβ' : β < 19/20 := by
+      by_contra hc
+      exact hβ (abs_le.mpr ⟨by linarith [not_lt.mp hc], by linarith⟩)
+    have hpos : 0 < σ - β := by linarith
+    have hinv : 1 / (σ - β) ≤ 20 := by
+      rw [div_le_iff₀ hpos]; linarith
+    nlinarith
+
+lemma L_lower {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (γ : ℝ) (hγ : 2 ≤ |γ|) :
+    1 / ((192 * (N:ℝ) ^ 4) * |γ|) ≤
+      ‖DirichletCharacter.LFunction χ ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ := by
+  have hN : (1:ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hγ0 : 0 < |γ| := by linarith
+  have hp := DirichletCharacter.norm_LFunction_product_ge_one χ (x := 1/2) (by norm_num) γ
+  have e1 : (1:ℂ) + ((1/2:ℝ):ℂ) = (3/2:ℂ) := by push_cast; norm_num
+  have e2 : (3/2:ℂ) + Complex.I * (γ:ℂ) = (3/2:ℂ) + (γ:ℂ) * Complex.I := by ring
+  have e3 : (3/2:ℂ) + 2 * Complex.I * (γ:ℂ) =
+      (3/2:ℂ) + (((2 * γ : ℝ)) : ℂ) * Complex.I := by push_cast; ring
+  rw [e1, e2, e3, norm_mul, norm_mul, norm_pow, norm_pow] at hp
+  set u1 := ‖DirichletCharacter.LFunctionTrivChar N (3/2:ℂ)‖ with hu1
+  set ℓ := ‖DirichletCharacter.LFunction χ ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ with hℓ
+  set u2 := ‖DirichletCharacter.LFunction (χ ^ 2) ((3/2:ℂ) + (((2 * γ : ℝ)) : ℂ) * Complex.I)‖
+    with hu2
+  have hu1b : u1 ≤ 4 * N := by
+    have := L_growth_raw (1 : DirichletCharacter ℂ N) (3/2:ℂ) (by norm_num) (by norm_num)
+    have n1 : ‖(3/2:ℂ) - 1‖ = 1/2 := by
+      rw [show (3/2:ℂ) - 1 = ((1/2:ℝ):ℂ) by push_cast; norm_num, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_pos (by norm_num)]
+    have n2 : ‖(3/2:ℂ)‖ = 3/2 := by
+      rw [show (3/2:ℂ) = ((3/2:ℝ):ℂ) by push_cast; norm_num, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_pos (by norm_num)]
+    have n3 : (3/2:ℂ).re = 3/2 := by norm_num
+    rw [n1, n2, n3] at this
+    rw [hu1]; linarith
+  have hu2b : u2 ≤ 3 * N * |γ| := by
+    set w : ℂ := (3/2:ℂ) + (((2 * γ : ℝ)) : ℂ) * Complex.I with hw
+    have hwre : w.re = 3/2 := by simp [hw]
+    have hw1 : w ≠ 1 := by
+      intro h; have := congrArg Complex.re h; rw [hwre] at this; norm_num at this
+    have := L_growth_raw (χ ^ 2) w (by rw [hwre]; norm_num) hw1
+    have hwm1 : 2 * |γ| ≤ ‖w - 1‖ := by
+      have h1 := Complex.abs_im_le_norm (w - 1)
+      have him : (w - 1).im = 2 * γ := by rw [hw]; simp
+      rw [him, abs_mul, abs_two] at h1; exact h1
+    have hnw : ‖w‖ ≤ 3/2 + 2 * |γ| := by
+      rw [hw]; refine (norm_add_le _ _).trans ?_
+      rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_mul]
+      norm_num
+    have a : 1 / ‖w - 1‖ ≤ 1/4 := by rw [div_le_iff₀ (by linarith)]; linarith
+    have b : ‖w‖ / w.re ≤ 1 + 4/3 * |γ| := by
+      rw [hwre, div_le_iff₀ (by norm_num)]; linarith
+    have hNn : (0:ℝ) ≤ N := by linarith
+    rw [hu2]
+    calc ‖DirichletCharacter.LFunction (χ ^ 2) w‖ ≤ N * (1 + 1 / ‖w - 1‖ + ‖w‖ / w.re) := this
+      _ ≤ N * (1 + 1/4 + (1 + 4/3 * |γ|)) := by
+          apply mul_le_mul_of_nonneg_left _ hNn; linarith
+      _ ≤ 3 * N * |γ| := by nlinarith
+  have hu1n : 0 ≤ u1 := norm_nonneg _
+  have hu2n : 0 ≤ u2 := norm_nonneg _
+  have hℓn : 0 ≤ ℓ := norm_nonneg _
+  have hX : 1 ≤ (192 * (N:ℝ) ^ 4) * |γ| := by
+    have : (1:ℝ) ≤ (N:ℝ) ^ 4 := one_le_pow₀ hN
+    nlinarith
+  have h4 : 1 ≤ ((192 * (N:ℝ) ^ 4) * |γ|) * ℓ ^ 4 := by
+    have hp' : 1 ≤ u1 ^ 3 * ℓ ^ 4 * u2 := hp
+    have a1 : u1 ^ 3 ≤ (4 * N) ^ 3 := pow_le_pow_left₀ hu1n hu1b 3
+    have a2 : u1 ^ 3 * ℓ ^ 4 * u2 ≤ (4 * N) ^ 3 * ℓ ^ 4 * (3 * N * |γ|) := by
+      apply mul_le_mul (mul_le_mul_of_nonneg_right a1 (by positivity)) hu2b hu2n (by positivity)
+    nlinarith
+  by_cases hl1 : 1 ≤ ℓ
+  · calc 1 / ((192 * (N:ℝ) ^ 4) * |γ|) ≤ 1 := by rw [div_le_one (by linarith)]; exact hX
+      _ ≤ ℓ := hl1
+  · have hl1' : ℓ < 1 := lt_of_not_ge hl1
+    have hl4 : ℓ ^ 4 ≤ ℓ := by
+      have : ℓ ^ 4 = ℓ * ℓ ^ 3 := by ring
+      rw [this]
+      exact mul_le_of_le_one_right hℓn (pow_le_one₀ hℓn hl1'.le)
+    rw [div_le_iff₀ (by linarith)]
+    nlinarith
+
+/-- de la Vallée-Poussin zero-free region for L(s,χ), χ² ≠ 1, at |t| ≥ 2. -/
+theorem nt_gen_1 {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ ^ 2 ≠ 1) :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      DirichletCharacter.LFunction χ ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 := by
+  have hχ1 : χ ≠ 1 := by rintro rfl; exact hχ (one_pow 2)
+  have hN : (1:ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hK' : (1:ℝ) ≤ 192 * (N:ℝ) ^ 4 := by
+    have : (1:ℝ) ≤ (N:ℝ) ^ 4 := one_le_pow₀ hN
+    linarith
+  have coreB := landau_core_generic (f := DirichletCharacter.LFunction χ)
+    (DirichletCharacter.differentiable_LFunction hχ1) hN hK'
+    (fun w h0 h1 => L_growth_raw χ w h0 h1) (fun γ hγ => L_lower χ γ hγ)
+    (fun w hw => DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (Or.inl hχ1) hw)
+  have coreC := landau_core_generic (f := DirichletCharacter.LFunction (χ ^ 2))
+    (DirichletCharacter.differentiable_LFunction hχ) hN hK'
+    (fun w h0 h1 => L_growth_raw (χ ^ 2) w h0 h1) (fun γ hγ => L_lower (χ ^ 2) γ hγ)
+    (fun w hw => DirichletCharacter.LFunction_ne_zero_of_one_le_re (χ ^ 2) (Or.inl hχ) hw)
+  obtain ⟨C, _, hC⟩ := coreC
+  exact dvp_generic (fun σ hσ t => L_logderiv_341 χ hσ t) (hyp3_of_core coreB)
+    ⟨C, fun γ hγ σ h1 h2 => (hC γ hγ σ h1 h2).1⟩
+    (fun w hw => DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (Or.inl hχ1) hw)
+
+end NTG
+
+
+section NTC
+open Complex
+
+lemma disk_bound_generic {f : ℂ → ℂ} {K K' : ℝ} (hK : 1 ≤ K) (hK' : 1 ≤ K')
+    (hgr : ∀ w : ℂ, 0 < w.re → w ≠ 1 → ‖f w‖ ≤ K * (1 + 1 / ‖w - 1‖ + ‖w‖ / w.re))
+    (hlow : ∀ γ : ℝ, 2 ≤ |γ| → 1 / (K' * |γ|) ≤ ‖f ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖)
+    (γ : ℝ) (hγ : 2 ≤ |γ|) :
+    ∀ w ∈ Metric.closedBall ((3/2:ℂ) + (γ:ℂ) * Complex.I) (6/5),
+      ‖f w‖ ≤ Real.exp (Real.log (10 * K * K' * |γ| ^ 2)) *
+        ‖f ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ := by
+  intro w hw
+  set s0 : ℂ := (3/2:ℂ) + (γ:ℂ) * Complex.I with hs0
+  have hγ0 : 0 < |γ| := by linarith
+  have hγne : |γ| ≠ 0 := hγ0.ne'
+  have hK'0 : K' ≠ 0 := by linarith
+  have hlow0 := hlow γ hγ
+  rw [Metric.mem_closedBall, dist_eq_norm] at hw
+  rw [Real.exp_log (by positivity)]
+  have hre := Complex.abs_re_le_norm (w - s0)
+  have him := Complex.abs_im_le_norm (w - s0)
+  have hre' : (w - s0).re = w.re - 3/2 := by simp [hs0]
+  have him' : (w - s0).im = w.im - γ := by simp [hs0]
+  rw [hre'] at hre; rw [him'] at him
+  have hwre1 : 3/10 ≤ w.re := by have := (abs_le.mp (hre.trans hw)).1; linarith
+  have hwim : 4/5 ≤ |w.im| := by
+    have h1 : |γ| ≤ |w.im| + |w.im - γ| := by
+      have := abs_sub_abs_le_abs_sub γ w.im
+      rw [abs_sub_comm γ w.im] at this; linarith
+    linarith
+  have hw1 : w ≠ 1 := by intro h; rw [h] at hwim; simp at hwim; linarith
+  have hnw : ‖w‖ ≤ |γ| + 3 := by
+    have h1 : ‖w‖ ≤ ‖s0‖ + ‖w - s0‖ := by
+      have := norm_add_le s0 (w - s0); simpa using this
+    have h2 : ‖s0‖ ≤ 3/2 + |γ| := by
+      rw [hs0]; refine (norm_add_le _ _).trans ?_
+      rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; norm_num
+    linarith
+  have hwm1 : 4/5 ≤ ‖w - 1‖ := by
+    have := Complex.abs_im_le_norm (w - 1); simp at this; linarith
+  have hfw := hgr w (by linarith) hw1
+  have a : 1 / ‖w - 1‖ ≤ 5/4 := by rw [div_le_iff₀ (by linarith)]; linarith
+  have b : ‖w‖ / w.re ≤ 10/3 * (|γ| + 3) := by
+    rw [div_le_iff₀ (by linarith)]
+    have : 0 ≤ ‖w‖ := norm_nonneg _
+    nlinarith
+  have hfw2 : ‖f w‖ ≤ K * (10 * |γ|) := by
+    refine hfw.trans (mul_le_mul_of_nonneg_left ?_ (by linarith)); linarith
+  have e : K * (10 * |γ|) = 10 * K * K' * |γ| ^ 2 * (1 / (K' * |γ|)) := by
+    field_simp
+  calc ‖f w‖ ≤ K * (10 * |γ|) := hfw2
+    _ = 10 * K * K' * |γ| ^ 2 * (1 / (K' * |γ|)) := e
+    _ ≤ 10 * K * K' * |γ| ^ 2 * ‖f s0‖ := mul_le_mul_of_nonneg_left hlow0 (by positivity)
+
+lemma window_count_generic {f : ℂ → ℂ} (hf : Differentiable ℂ f) {K K' : ℝ} (hK : 1 ≤ K)
+    (hK' : 1 ≤ K')
+    (hgr : ∀ w : ℂ, 0 < w.re → w ≠ 1 → ‖f w‖ ≤ K * (1 + 1 / ‖w - 1‖ + ‖w‖ / w.re))
+    (hlow : ∀ γ : ℝ, 2 ≤ |γ| → 1 / (K' * |γ|) ≤ ‖f ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖)
+    (hnz : ∀ w : ℂ, 1 ≤ w.re → f w ≠ 0) (γ : ℝ) (hγ : 2 ≤ |γ|) (S : Set ℂ)
+    (hS : ∀ w ∈ S, ‖w - ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ ≤ 28/25 ∧ f w = 0) :
+    S.Finite ∧ (S.ncard : ℝ) * Real.log (15/14) ≤ Real.log (10 * K * K' * |γ| ^ 2) := by
+  have hs0 : f ((3/2:ℂ) + (γ:ℂ) * Complex.I) ≠ 0 := hnz _ (by simp; norm_num)
+  obtain ⟨zs, h, hz, hd, hne, hfac, hlen⟩ := factor_jensen (f := f)
+    (s0 := (3/2:ℂ) + (γ:ℂ) * Complex.I) (r2 := 28/25) (R := 6/5) (by norm_num) (by norm_num)
+    hf hs0 (disk_bound_generic hK hK' hgr hlow γ hγ)
+  have hsub : S ⊆ (zs.toFinset : Set ℂ) := by
+    intro w hw
+    obtain ⟨h1, h0⟩ := hS w hw
+    rw [hfac] at h0
+    rw [List.coe_toFinset, Set.mem_setOf_eq]
+    rcases mul_eq_zero.mp h0 with h4 | h4
+    · exact zprod_zero_mem _ _ h4
+    · exact absurd h4 (hne w (by rw [Metric.mem_closedBall, dist_eq_norm]; exact h1))
+  refine ⟨(Finset.finite_toSet _).subset hsub, ?_⟩
+  have hc : S.ncard ≤ zs.length :=
+    calc S.ncard ≤ (zs.toFinset : Set ℂ).ncard := Set.ncard_le_ncard hsub (Finset.finite_toSet _)
+      _ = zs.toFinset.card := Set.ncard_coe_finset _
+      _ ≤ zs.length := List.toFinset_card_le zs
+  have hq : (6/5:ℝ) / (28/25) = 15/14 := by norm_num
+  rw [hq] at hlen
+  have hl := Real.log_le_log (by positivity) hlen
+  rw [Real.log_pow, Real.log_exp] at hl
+  have hlq : 0 ≤ Real.log (15/14:ℝ) := Real.log_nonneg (by norm_num)
+  have : (S.ncard : ℝ) ≤ zs.length := by exact_mod_cast hc
+  nlinarith
+
+lemma head_finite_generic {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hnz : ∀ w : ℂ, 1 ≤ w.re → f w ≠ 0) :
+    {s : ℂ | 1/2 ≤ s.re ∧ s.re < 1 ∧ 0 < s.im ∧ s.im ≤ 2 ∧ f s = 0}.Finite := by
+  set s0 : ℂ := (3/2:ℂ) + Complex.I with hs0
+  have hf0 : f s0 ≠ 0 := hnz s0 (by simp [hs0]; norm_num)
+  have hfp : 0 < ‖f s0‖ := norm_pos_iff.mpr hf0
+  obtain ⟨K2, hK2⟩ := (isCompact_closedBall s0 (29/20)).exists_bound_of_continuousOn
+    hf.continuous.continuousOn
+  set M : ℝ := Real.log (max K2 1 / ‖f s0‖) with hM
+  have hb : ∀ w ∈ Metric.closedBall s0 (29/20), ‖f w‖ ≤ Real.exp M * ‖f s0‖ := by
+    intro w hw
+    rw [hM, Real.exp_log (by positivity), div_mul_cancel₀ _ hfp.ne']
+    exact (hK2 w hw).trans (le_max_left _ _)
+  obtain ⟨zs, h, hz, hd, hne, hfac, -⟩ := factor_jensen (f := f) (s0 := s0) (r2 := 71/50)
+    (R := 29/20) (by norm_num) (by norm_num) hf hf0 hb
+  refine (Finset.finite_toSet zs.toFinset).subset ?_
+  rintro w ⟨h1, h2, h3, h4, h0⟩
+  have hwin : ‖w - s0‖ ≤ 71/50 := by
+    have hre : (w - s0).re = w.re - 3/2 := by simp [hs0]
+    have him : (w - s0).im = w.im - 1 := by simp [hs0]
+    have hsq := Complex.sq_norm (w - s0)
+    rw [Complex.normSq_apply, hre, him] at hsq
+    nlinarith [norm_nonneg (w - s0)]
+  rw [hfac] at h0
+  rw [List.coe_toFinset, Set.mem_setOf_eq]
+  rcases mul_eq_zero.mp h0 with h5 | h5
+  · exact zprod_zero_mem _ _ h5
+  · exact absurd h5 (hne w (by rw [Metric.mem_closedBall, dist_eq_norm]; exact hwin))
+
+def zsetH (f : ℂ → ℂ) (T : ℝ) : Set ℂ :=
+  {s : ℂ | 1/2 ≤ s.re ∧ s.re < 1 ∧ 0 < s.im ∧ s.im ≤ T ∧ f s = 0}
+
+def winH (f : ℂ → ℂ) (n : ℕ) : Set ℂ :=
+  {s : ℂ | 1/2 ≤ s.re ∧ s.re < 1 ∧ (n:ℝ) < s.im ∧ s.im ≤ (n:ℝ) + 1 ∧ f s = 0}
+
+lemma winH_in_disk (f : ℂ → ℂ) (n : ℕ) :
+    ∀ w ∈ winH f n, ‖w - ((3/2:ℂ) + (((n:ℝ) + 1/2 : ℝ):ℂ) * Complex.I)‖ ≤ 28/25 ∧ f w = 0 := by
+  rintro w ⟨h1, h2, h3, h4, h5⟩
+  refine ⟨?_, h5⟩
+  have hre : (w - ((3/2:ℂ) + (((n:ℝ) + 1/2 : ℝ):ℂ) * Complex.I)).re = w.re - 3/2 := by simp
+  have him : (w - ((3/2:ℂ) + (((n:ℝ) + 1/2 : ℝ):ℂ) * Complex.I)).im = w.im - ((n:ℝ) + 1/2) := by
+    simp
+  have hsq := Complex.sq_norm (w - ((3/2:ℂ) + (((n:ℝ) + 1/2 : ℝ):ℂ) * Complex.I))
+  rw [Complex.normSq_apply, hre, him] at hsq
+  nlinarith [norm_nonneg (w - ((3/2:ℂ) + (((n:ℝ) + 1/2 : ℝ):ℂ) * Complex.I)),
+    mul_nonneg (sub_nonneg.2 h1) (by linarith : (0:ℝ) ≤ 5/2 - w.re),
+    mul_nonneg (by linarith : (0:ℝ) ≤ w.im - n) (by linarith : (0:ℝ) ≤ (n:ℝ) + 1 - w.im)]
+
+/-- generic: Jensen windows give the T log T count for any f with the generic hypotheses. -/
+theorem count_generic {f : ℂ → ℂ} (hf : Differentiable ℂ f) {K K' : ℝ} (hK : 1 ≤ K)
+    (hK' : 1 ≤ K')
+    (hgr : ∀ w : ℂ, 0 < w.re → w ≠ 1 → ‖f w‖ ≤ K * (1 + 1 / ‖w - 1‖ + ‖w‖ / w.re))
+    (hlow : ∀ γ : ℝ, 2 ≤ |γ| → 1 / (K' * |γ|) ≤ ‖f ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖)
+    (hnz : ∀ w : ℂ, 1 ≤ w.re → f w ≠ 0) :
+    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → ((zsetH f T).ncard : ℝ) ≤ C * T * Real.log T := by
+  set A0 : ℝ := 10 * K * K' with hA0
+  have hA1 : 1 ≤ A0 := by rw [hA0]; nlinarith
+  have hlA : 0 ≤ Real.log A0 := Real.log_nonneg hA1
+  have hL : 0 < Real.log (15/14:ℝ) := Real.log_pos (by norm_num)
+  -- windows
+  have hW : ∀ n : ℕ, 2 ≤ n → (winH f n).Finite ∧
+      ((winH f n).ncard : ℝ) ≤ (2 * Real.log A0 + 4) / Real.log (15/14) * Real.log n := by
+    intro n hn
+    have hn2 : (2:ℝ) ≤ n := by exact_mod_cast hn
+    have hγ : |(n:ℝ) + 1/2| = (n:ℝ) + 1/2 := abs_of_pos (by positivity)
+    obtain ⟨hfin, hc⟩ := window_count_generic hf hK hK' hgr hlow hnz ((n:ℝ) + 1/2)
+      (by rw [hγ]; linarith) (winH f n) (winH_in_disk f n)
+    refine ⟨hfin, ?_⟩
+    rw [hγ] at hc
+    have hln : 1/2 ≤ Real.log n := by
+      have := Real.log_le_log (by norm_num) hn2
+      have := Real.log_two_gt_d9; linarith
+    have hlg : Real.log ((n:ℝ) + 1/2) ≤ 2 * Real.log n := by
+      have : Real.log ((n:ℝ) + 1/2) ≤ Real.log ((n:ℝ) ^ 2) :=
+        Real.log_le_log (by positivity) (by nlinarith)
+      rw [Real.log_pow] at this; push_cast at this; linarith
+    have hM : Real.log (10 * K * K' * ((n:ℝ) + 1/2) ^ 2) ≤ (2 * Real.log A0 + 4) * Real.log n := by
+      rw [show 10 * K * K' = A0 by rw [hA0], Real.log_mul (by positivity) (by positivity),
+        Real.log_pow]
+      push_cast
+      nlinarith [mul_nonneg hlA (by linarith : (0:ℝ) ≤ Real.log n - 1/2)]
+    rw [div_mul_eq_mul_div, le_div_iff₀ hL]; nlinarith
+  -- finiteness
+  have hsplit : ∀ n : ℕ, zsetH f ((n:ℝ) + 1) ⊆ zsetH f n ∪ winH f n := by
+    intro n s ⟨h1, h2, h3, h4, h5⟩
+    by_cases him : s.im ≤ n
+    · exact Or.inl ⟨h1, h2, h3, him, h5⟩
+    · exact Or.inr ⟨h1, h2, lt_of_not_ge him, h4, h5⟩
+  have hfin2 : ∀ k : ℕ, (zsetH f ((k:ℝ) + 2)).Finite := by
+    intro k
+    induction k with
+    | zero =>
+      refine (head_finite_generic hf hnz).subset ?_
+      rintro s ⟨h1, h2, h3, h4, h5⟩
+      exact ⟨h1, h2, h3, by simpa using h4, h5⟩
+    | succ k ih =>
+      have e : ((k + 1 : ℕ) : ℝ) + 2 = (((k + 2 : ℕ)) : ℝ) + 1 := by push_cast; ring
+      rw [e]
+      refine ((show (zsetH f (((k + 2 : ℕ)) : ℝ)).Finite by
+        have : ((k + 2 : ℕ) : ℝ) = (k:ℝ) + 2 := by push_cast; ring
+        rw [this]; exact ih).union (hW (k + 2) (by omega)).1).subset (hsplit (k + 2))
+  have hfin : ∀ T : ℝ, (zsetH f T).Finite := by
+    intro T
+    refine (hfin2 ⌈T⌉₊).subset ?_
+    rintro s ⟨h1, h2, h3, h4, h5⟩
+    exact ⟨h1, h2, h3, by linarith [Nat.le_ceil T], h5⟩
+  have hmono : ∀ T₁ T₂ : ℝ, T₁ ≤ T₂ → (zsetH f T₁).ncard ≤ (zsetH f T₂).ncard := by
+    intro T₁ T₂ h
+    apply Set.ncard_le_ncard _ (hfin T₂)
+    rintro s ⟨h1, h2, h3, h4, h5⟩
+    exact ⟨h1, h2, h3, h4.trans h, h5⟩
+  set C : ℝ := (2 * Real.log A0 + 4) / Real.log (15/14) with hCdef
+  have hC : 0 ≤ C := by rw [hCdef]; positivity
+  have hwin' : ∀ n : ℕ, 2 ≤ n →
+      ((zsetH f ((n:ℝ) + 1)).ncard : ℝ) ≤ (zsetH f n).ncard + C * Real.log n := by
+    intro n hn
+    have h1 : (zsetH f ((n:ℝ) + 1)).ncard ≤ (zsetH f n).ncard + (winH f n).ncard :=
+      (Set.ncard_le_ncard (hsplit n) ((hfin _).union (hW n hn).1)).trans (Set.ncard_union_le _ _)
+    have h1' : ((zsetH f ((n:ℝ) + 1)).ncard : ℝ) ≤ (zsetH f n).ncard + (winH f n).ncard := by
+      exact_mod_cast h1
+    linarith [(hW n hn).2]
+  have hind : ∀ k : ℕ, ((zsetH f ((k+2 : ℕ):ℝ)).ncard : ℝ) ≤
+      (zsetH f 2).ncard + C * ((k+2:ℕ):ℝ) * Real.log ((k+2:ℕ):ℝ) := by
+    intro k
+    induction k with
+    | zero =>
+      have : 0 ≤ C * ((0+2:ℕ):ℝ) * Real.log ((0+2:ℕ):ℝ) := by
+        apply mul_nonneg (mul_nonneg hC (by positivity)); apply Real.log_nonneg; norm_num
+      norm_num at this ⊢; linarith
+    | succ k ih =>
+      have h1 := hwin' (k+2) (by omega)
+      have e : (((k+1+2 : ℕ)) : ℝ) = ((k+2 : ℕ):ℝ) + 1 := by push_cast; ring
+      rw [e]
+      have hlk : Real.log ((k+2:ℕ):ℝ) ≤ Real.log (((k+2:ℕ):ℝ)+1) :=
+        Real.log_le_log (by positivity) (by linarith)
+      have hl0 : 0 ≤ Real.log ((k+2:ℕ):ℝ) := Real.log_nonneg (by push_cast; linarith)
+      have : C * ((k+2:ℕ):ℝ) * Real.log ((k+2:ℕ):ℝ) + C * Real.log ((k+2:ℕ):ℝ)
+          ≤ C * (((k+2:ℕ):ℝ)+1) * Real.log (((k+2:ℕ):ℝ)+1) := by
+        have hp : (0:ℝ) ≤ ((k+2:ℕ):ℝ) + 1 := by positivity
+        have := mul_le_mul_of_nonneg_left hlk (mul_nonneg hC hp)
+        nlinarith
+      linarith
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine ⟨((zsetH f 2).ncard : ℝ) / Real.log 2 + 4 * C, fun T hT => ?_⟩
+  have hTlog : Real.log 2 ≤ Real.log T := Real.log_le_log (by norm_num) hT
+  have hlT : 0 < Real.log T := lt_of_lt_of_le hl2 hTlog
+  have hn2 : 2 ≤ ⌈T⌉₊ := by
+    have : (2:ℝ) ≤ ⌈T⌉₊ := le_trans hT (Nat.le_ceil T)
+    exact_mod_cast this
+  obtain ⟨k, hk⟩ : ∃ k, ⌈T⌉₊ = k + 2 := ⟨⌈T⌉₊ - 2, by omega⟩
+  have hTn : T ≤ ((k+2:ℕ):ℝ) := by rw [← hk]; exact Nat.le_ceil T
+  have hnT : ((k+2:ℕ):ℝ) < T + 1 := by rw [← hk]; exact Nat.ceil_lt_add_one (by linarith)
+  have h1 := hmono _ _ hTn
+  have h2 := hind k
+  have hn2T : ((k+2:ℕ):ℝ) ≤ 2 * T := by linarith
+  have hlogn : Real.log ((k+2:ℕ):ℝ) ≤ 2 * Real.log T := by
+    have : Real.log ((k+2:ℕ):ℝ) ≤ Real.log (2 * T) :=
+      Real.log_le_log (by positivity) hn2T
+    rw [Real.log_mul (by norm_num) (by linarith)] at this
+    linarith
+  have hl0 : 0 ≤ Real.log ((k+2:ℕ):ℝ) := Real.log_nonneg (by push_cast; linarith)
+  have hA : C * ((k+2:ℕ):ℝ) * Real.log ((k+2:ℕ):ℝ) ≤ 4 * C * T * Real.log T := by
+    have := mul_le_mul hn2T hlogn hl0 (by linarith)
+    nlinarith
+  have hB : ((zsetH f 2).ncard : ℝ) ≤ ((zsetH f 2).ncard : ℝ) / Real.log 2 * T * Real.log T := by
+    have hN : (0:ℝ) ≤ (zsetH f 2).ncard := by positivity
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ hl2]
+    have : Real.log 2 ≤ T * Real.log T := by nlinarith
+    nlinarith
+  have h1' : ((zsetH f T).ncard : ℝ) ≤ (zsetH f ((k+2:ℕ):ℝ)).ncard := by exact_mod_cast h1
+  nlinarith
+
+/-- Zero count for Dirichlet L-functions (χ ≠ 1): zeros with 1/2 ≤ Re < 1, 0 < Im ≤ T
+  number ≤ C T log T. -/
+theorem nt_gen_3 {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ ≠ 1) :
+    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T →
+      ((zsetH (DirichletCharacter.LFunction χ) T).ncard : ℝ) ≤ C * T * Real.log T := by
+  have hN : (1:ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hK' : (1:ℝ) ≤ 192 * (N:ℝ) ^ 4 := by
+    have : (1:ℝ) ≤ (N:ℝ) ^ 4 := one_le_pow₀ hN
+    linarith
+  exact count_generic (DirichletCharacter.differentiable_LFunction hχ) hN hK'
+    (fun w h0 h1 => L_growth_raw χ w h0 h1) (fun γ hγ => L_lower χ γ hγ)
+    (fun w hw => DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (Or.inl hχ) hw)
+
+end NTC
+
+
+section NTR
+open Complex
+
+theorem core_from_disk {f : ℂ → ℂ} (hf : Differentiable ℂ f) {A : ℝ} (hA : 1 ≤ A)
+    (hdisk : ∀ γ : ℝ, 2 ≤ |γ| → ∀ w ∈ Metric.closedBall ((3/2:ℂ) + (γ:ℂ) * Complex.I) (6/5),
+      ‖f w‖ ≤ A * |γ| ^ 3 * ‖f ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖)
+    (hnz : ∀ w : ℂ, 1 ≤ w.re → f w ≠ 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+      (-deriv f ((σ:ℂ) + (γ:ℂ) * Complex.I) / f ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| := by
+  have hlA : 0 ≤ Real.log A := Real.log_nonneg hA
+  refine ⟨1760 * (2 * Real.log A + 10), by positivity, ?_⟩
+  intro γ hγ σ hσ1 hσ2
+  set s0 : ℂ := (3/2:ℂ) + (γ:ℂ) * Complex.I with hs0
+  set z : ℂ := (σ:ℂ) + (γ:ℂ) * Complex.I with hz
+  have hγ0 : 0 < |γ| := by linarith
+  have hl2 : 1/2 ≤ Real.log |γ| := by
+    have := Real.log_le_log (by norm_num) hγ
+    have := Real.log_two_gt_d9; linarith
+  set M : ℝ := Real.log (A * |γ| ^ 3) with hM
+  have hM0 : 0 ≤ M := Real.log_nonneg (by nlinarith [one_le_pow₀ (by linarith : (1:ℝ) ≤ |γ|) (n := 3)])
+  have hMle : M + 1 ≤ (2 * Real.log A + 10) * Real.log |γ| := by
+    rw [hM, Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast
+    nlinarith [mul_nonneg hlA (by linarith : (0:ℝ) ≤ Real.log |γ| - 1/2)]
+  have hfs0 : f s0 ≠ 0 := hnz s0 (by simp [hs0]; norm_num)
+  have hb : ∀ w ∈ Metric.closedBall s0 (6/5), ‖f w‖ ≤ Real.exp M * ‖f s0‖ := by
+    intro w hw
+    rw [hM, Real.exp_log (by positivity)]
+    exact hdisk γ hγ w hw
+  have hzs : z - s0 = ((σ - 3/2 : ℝ) : ℂ) := by rw [hz, hs0]; push_cast; ring
+  have hzd : ‖z - s0‖ ≤ 1/2 := by
+    rw [hzs, Complex.norm_real, Real.norm_eq_abs, abs_le]; constructor <;> linarith
+  have hzre : z.re = σ := by simp [hz]
+  have hzeros : ∀ w ∈ Metric.closedBall s0 (11/20), f w = 0 → w.re < z.re := by
+    intro w _ hw0
+    rw [hzre]
+    by_contra hc
+    exact hnz w (by linarith [not_lt.mp hc]) hw0
+  obtain ⟨hA', -⟩ := landau_entire (r1 := 1/2) (r2 := 11/20) (R := 6/5) (by norm_num)
+    (by norm_num) (by norm_num) hf hfs0 hM0 hb hzd hzeros
+  have hconst : (8 * (M + 1) * (11/20) / (11/20 - 1/2) ^ 2 : ℝ) = 1760 * (M + 1) := by
+    norm_num; ring
+  rw [hconst] at hA'
+  nlinarith
+
+lemma triv1_of_ne {N : ℕ} [NeZero N] {w : ℂ} (h : w ≠ 1) :
+    DirichletCharacter.LFunctionTrivChar₁ N w =
+      (w - 1) * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) w := by
+  simp [DirichletCharacter.LFunctionTrivChar₁, Function.update_of_ne h]
+
+lemma triv1_ne_zero {N : ℕ} [NeZero N] (w : ℂ) (hw : 1 ≤ w.re) :
+    DirichletCharacter.LFunctionTrivChar₁ N w ≠ 0 := by
+  by_cases h : w = 1
+  · rw [h]; exact DirichletCharacter.LFunctionTrivChar₁_apply_one_ne_zero N
+  · rw [triv1_of_ne h]
+    exact mul_ne_zero (sub_ne_zero.mpr h)
+      (DirichletCharacter.LFunction_ne_zero_of_one_le_re _ (Or.inr h) hw)
+
+lemma triv1_eventually {N : ℕ} [NeZero N] {z : ℂ} (h : z ≠ 1) :
+    DirichletCharacter.LFunctionTrivChar₁ N =ᶠ[nhds z]
+      fun s => (s - 1) * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) s := by
+  filter_upwards [isOpen_compl_singleton.mem_nhds h] with w hw
+  exact triv1_of_ne hw
+
+lemma triv1_logderiv {N : ℕ} [NeZero N] {z : ℂ} (h : z ≠ 1)
+    (hz : DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) z ≠ 0) :
+    -deriv (DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N)) z /
+        DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) z =
+      -deriv (DirichletCharacter.LFunctionTrivChar₁ N) z / DirichletCharacter.LFunctionTrivChar₁ N z
+        + 1 / (z - 1) := by
+  rw [(triv1_eventually h).deriv_eq, triv1_of_ne h]
+  have hd : deriv (fun s => (s - 1) * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) s) z
+      = DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) z +
+        (z - 1) * deriv (DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N)) z := by
+    have h0 : HasDerivAt (fun s : ℂ => s - 1) 1 z := (hasDerivAt_id z).sub_const 1
+    have := h0.mul (DirichletCharacter.differentiableAt_LFunction _ z (Or.inl h)).hasDerivAt
+    have h2 : HasDerivAt (fun s => (s - 1) * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) s)
+        (1 * DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) z +
+          (z - 1) * deriv (DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N)) z) z := this
+    rw [h2.deriv]; ring
+  rw [hd]
+  have h1 : z - 1 ≠ 0 := sub_ne_zero.mpr h
+  field_simp
+  ring
+
+/-- H3b for the principal character: Re(-L'/L(σ+iγ, χ₀)) ≤ C log|γ|. -/
+theorem triv_H3b {N : ℕ} [NeZero N] :
+    ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+      (-deriv (DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N))
+          ((σ:ℂ) + (γ:ℂ) * Complex.I) /
+        DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| := by
+  have hN : (1:ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hK' : (1:ℝ) ≤ 192 * (N:ℝ) ^ 4 := by
+    have : (1:ℝ) ≤ (N:ℝ) ^ 4 := one_le_pow₀ hN
+    linarith
+  set A0 : ℝ := 10 * (N:ℝ) * (192 * (N:ℝ) ^ 4) with hA0
+  have hA01 : 1 ≤ A0 := by rw [hA0]; nlinarith
+  have hdisk : ∀ γ : ℝ, 2 ≤ |γ| → ∀ w ∈ Metric.closedBall ((3/2:ℂ) + (γ:ℂ) * Complex.I) (6/5),
+      ‖DirichletCharacter.LFunctionTrivChar₁ N w‖ ≤ (3 * A0) * |γ| ^ 3 *
+        ‖DirichletCharacter.LFunctionTrivChar₁ N ((3/2:ℂ) + (γ:ℂ) * Complex.I)‖ := by
+    intro γ hγ w hw
+    have hγ0 : 0 < |γ| := by linarith
+    set s0 : ℂ := (3/2:ℂ) + (γ:ℂ) * Complex.I with hs0
+    have hb := disk_bound_generic (f := DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N))
+      hN hK' (fun w h0 h1 => L_growth_raw _ w h0 h1) (fun γ hγ => L_lower _ γ hγ) γ hγ w hw
+    rw [Real.exp_log (by positivity)] at hb
+    have hw' := hw
+    rw [Metric.mem_closedBall, dist_eq_norm] at hw'
+    have him := Complex.abs_im_le_norm (w - s0)
+    have him' : (w - s0).im = w.im - γ := by simp [hs0]
+    rw [him'] at him
+    have hwim : 4/5 ≤ |w.im| := by
+      have h1 : |γ| ≤ |w.im| + |w.im - γ| := by
+        have := abs_sub_abs_le_abs_sub γ w.im
+        rw [abs_sub_comm γ w.im] at this; linarith
+      linarith
+    have hw1 : w ≠ 1 := by intro h; rw [h] at hwim; simp at hwim; linarith
+    have hs01 : s0 ≠ 1 := by
+      intro h; have := congrArg Complex.re h; simp [hs0] at this; norm_num at this
+    rw [triv1_of_ne hw1, triv1_of_ne hs01, norm_mul, norm_mul]
+    have hn1 : |γ| ≤ ‖s0 - 1‖ := by
+      have := Complex.abs_im_le_norm (s0 - 1); simpa [hs0] using this
+    have hwm : ‖w - 1‖ ≤ 3 * |γ| := by
+      have h1 : ‖w - 1‖ ≤ ‖w - s0‖ + ‖s0 - 1‖ := by
+        have := norm_add_le (w - s0) (s0 - 1); simpa using this
+      have h2 : ‖s0 - 1‖ ≤ 1/2 + |γ| := by
+        rw [show s0 - 1 = (1/2:ℂ) + (γ:ℂ) * Complex.I by rw [hs0]; ring]
+        refine (norm_add_le _ _).trans ?_
+        rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; norm_num
+      linarith
+    set L0 := ‖DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) s0‖
+    have hL0 : 0 ≤ L0 := norm_nonneg _
+    have hLw := hb
+    have hγ3 : |γ| ^ 2 ≤ |γ| ^ 3 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    calc ‖w - 1‖ * ‖DirichletCharacter.LFunction (1 : DirichletCharacter ℂ N) w‖
+        ≤ (3 * |γ|) * (A0 * |γ| ^ 2 * L0) :=
+          mul_le_mul hwm (by rw [hA0]; exact hLw) (norm_nonneg _) (by linarith)
+      _ = (3 * A0) * |γ| ^ 2 * (|γ| * L0) := by ring
+      _ ≤ (3 * A0) * |γ| ^ 3 * (‖s0 - 1‖ * L0) := by
+          apply mul_le_mul (mul_le_mul_of_nonneg_left hγ3 (by linarith))
+            (mul_le_mul_of_nonneg_right hn1 hL0) (by positivity) (by positivity)
+  obtain ⟨C, hC0, hC⟩ := core_from_disk (DirichletCharacter.differentiable_LFunctionTrivChar₁ N)
+    (by linarith : (1:ℝ) ≤ 3 * A0) hdisk (fun w hw => triv1_ne_zero w hw)
+  refine ⟨C + 1, fun γ hγ σ h1 h2 => ?_⟩
+  have hl2 : 1/2 ≤ Real.log |γ| := by
+    have := Real.log_le_log (by norm_num) hγ
+    have := Real.log_two_gt_d9; linarith
+  set z : ℂ := (σ:ℂ) + (γ:ℂ) * Complex.I with hz
+  have hz1 : z ≠ 1 := by
+    intro h; have := congrArg Complex.im h; simp [hz] at this; rw [this] at hγ; simp at hγ; linarith
+  have hzre : 1 ≤ z.re := by simp [hz]; linarith
+  have hLz := DirichletCharacter.LFunction_ne_zero_of_one_le_re (1 : DirichletCharacter ℂ N)
+    (Or.inr hz1) hzre
+  rw [triv1_logderiv hz1 hLz, Complex.add_re]
+  have hr1 : (1 / (z - 1)).re ≤ 1/2 := by
+    have h1 : |γ| ≤ ‖z - 1‖ := by
+      have := Complex.abs_im_le_norm (z - 1); simpa [hz] using this
+    have h2 : (1 / (z - 1)).re ≤ ‖1 / (z - 1)‖ := Complex.re_le_norm _
+    rw [norm_div, norm_one] at h2
+    have h3 : 1 / ‖z - 1‖ ≤ 1/2 := by
+      rw [div_le_iff₀ (by linarith)]; linarith
+    linarith
+  have := hC γ hγ σ h1 h2
+  nlinarith
+
+/-- de la Vallée-Poussin zero-free region for real characters (χ ≠ 1, χ² = 1). -/
+theorem nt_gen_1_real {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ1 : χ ≠ 1)
+    (hχ2 : χ ^ 2 = 1) :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      DirichletCharacter.LFunction χ ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 := by
+  have hN : (1:ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hK' : (1:ℝ) ≤ 192 * (N:ℝ) ^ 4 := by
+    have : (1:ℝ) ≤ (N:ℝ) ^ 4 := one_le_pow₀ hN
+    linarith
+  have coreB := landau_core_generic (f := DirichletCharacter.LFunction χ)
+    (DirichletCharacter.differentiable_LFunction hχ1) hN hK'
+    (fun w h0 h1 => L_growth_raw χ w h0 h1) (fun γ hγ => L_lower χ γ hγ)
+    (fun w hw => DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (Or.inl hχ1) hw)
+  have H3b : ∃ C : ℝ, ∀ γ : ℝ, 2 ≤ |γ| → ∀ σ : ℝ, 1 < σ → σ ≤ 2 →
+      (-deriv (DirichletCharacter.LFunction (χ ^ 2)) ((σ:ℂ) + (γ:ℂ) * Complex.I) /
+        DirichletCharacter.LFunction (χ ^ 2) ((σ:ℂ) + (γ:ℂ) * Complex.I)).re
+        ≤ C * Real.log |γ| := by
+    rw [hχ2]; exact triv_H3b
+  exact dvp_generic (fun σ hσ t => L_logderiv_341 χ hσ t) (hyp3_of_core coreB) H3b
+    (fun w hw => DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (Or.inl hχ1) hw)
+
+/-- de la Vallée-Poussin zero-free region for EVERY nontrivial Dirichlet character. -/
+theorem nt_gen_1_all {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (hχ1 : χ ≠ 1) :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      DirichletCharacter.LFunction χ ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0 := by
+  by_cases h2 : χ ^ 2 = 1
+  · exact nt_gen_1_real χ hχ1 h2
+  · exact nt_gen_1 χ h2
+
+end NTR
+
+#print axioms nt_gen_1_real
+#print axioms nt_gen_1_all
+
