@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Jared Wilder. Exact algebra checks for Encirclement IV.
+# 21 December 2026: the two time-derivative checks now differentiate the constraint instead of restating it.
 import sympy as sp
 
 def check_bessel_curvature():
@@ -17,23 +19,28 @@ def check_heat_coefficient_pde():
         coeff = sp.expand(L).coeff(z,k)
         assert sp.simplify(coeff-(2*k+2)*(2*k+1)*a[k+1]) == 0
 
+def _normalized_equation():
+    """F(t) = RB*exp(X(t)) + AB*exp(Y(t)) - 1, with X = Delta_k^2 U and Y = Delta_r^2 U."""
+    t = sp.symbols("t")
+    RB, AB = sp.symbols("RB AB", positive=True)
+    X, Y = sp.Function("X")(t), sp.Function("Y")(t)
+    return t, X, Y, RB*sp.exp(X), AB*sp.exp(Y)
+
 def check_dynamic_harmonicity():
-    RB,AB,X,Y,Xt,Yt = sp.symbols("RB AB X Y Xt Yt", positive=True)
-    RD = RB*sp.exp(X)
-    AD = AB*sp.exp(Y)
-    dF = sp.expand(RD*Xt + AD*Yt)
-    assert sp.simplify(dF-(RD*Xt+AD*Yt)) == 0
+    # Differentiate the constraint itself: F' = RD*X' + AD*Y'.
+    t, X, Y, RD, AD = _normalized_equation()
+    dF = sp.diff(RD + AD - 1, t)
+    assert sp.simplify(dF - (RD*X.diff(t) + AD*Y.diff(t))) == 0
+    assert sp.simplify(dF - (RD*X.diff(t) - AD*Y.diff(t))) != 0  # a wrong sign must fail
 
 def check_second_time_identity():
-    RB,AB,X,Y,Xt,Yt,Xtt,Ytt = sp.symbols(
-        "RB AB X Y Xt Yt Xtt Ytt", positive=True
-    )
-    RD = RB*sp.exp(X)
-    AD = AB*sp.exp(Y)
-    lhs = RD*Xtt + AD*Ytt
-    source = -RD*Xt**2-AD*Yt**2
-    second = RD*(Xtt+Xt**2)+AD*(Ytt+Yt**2)
-    assert sp.simplify(second - (lhs-source)) == 0
+    # F'' = 0 gives RD*X'' + AD*Y'' = -RD*(X')^2 - AD*(Y')^2.
+    t, X, Y, RD, AD = _normalized_equation()
+    ddF = sp.diff(RD + AD - 1, t, 2)
+    lhs = RD*X.diff(t, 2) + AD*Y.diff(t, 2)
+    source = -RD*X.diff(t)**2 - AD*Y.diff(t)**2
+    assert sp.simplify(ddF - (lhs - source)) == 0
+    assert sp.simplify(ddF - (lhs + source)) != 0  # a wrong sign must fail
 
 def reciprocal_sequence(h, N):
     e=[sp.Integer(1)]
