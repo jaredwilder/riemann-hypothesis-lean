@@ -1,8 +1,10 @@
-# Toward the Riemann Hypothesis in Lean 4: a zero-free region and five routes to RH
+# Riemann Hypothesis research in Lean 4: a zero-free region and five routes to RH
 
 **Jared Wilder**
 
-The Riemann Hypothesis says that every nontrivial zero of the zeta function lies on one vertical line. It controls how evenly the prime numbers are spread. The hypothesis is open. This repository holds theorems about it that the Lean 4 kernel has checked, written so that other people can build on them.
+The Riemann Hypothesis says that every nontrivial zero of the zeta function lies on one vertical line. It controls how evenly the prime numbers are spread. This repository holds theorems about it that the Lean 4 kernel has checked, written so that other people can build on them.
+
+The main results here date from 27 to 29 October 2026. On 20 November 2026, Levent Alpöge released a [Lean proof of the hypothesis itself](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/). The work here is separate from that proof and does not use it.
 
 Every theorem in the tables below depends only on Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`. Each file imports only Mathlib, so you can check any one of them on its own.
 
@@ -60,7 +62,7 @@ There are 44 candidate papers, on topics from zero-free regions to heat flow and
 
 ## Where the work stands
 
-RH remains open, and no zero off the line has been found. On the Nicolas route, the main missing step for the second input is named `MertensExcessSign` in [RM55c](proof-packets/2026-10-29-night/rh-reductions/RM55c_mertens_excess.CLEAN.lean). It needs Mertens' third theorem with the exact constant γ, and control of the error at well-chosen points. If you work on explicit prime estimates, that is the place to push.
+Nothing here proves RH on its own. On the Nicolas route, the main missing step for the second input is named `MertensExcessSign` in [RM55c](proof-packets/2026-10-29-night/rh-reductions/RM55c_mertens_excess.CLEAN.lean). It needs Mertens' third theorem with the exact constant γ, and control of the error at well-chosen points. If you work on explicit prime estimates, that is the place to push.
 
 ## Finding your way around
 
