@@ -1,0 +1,10 @@
+   FULL cap (= n). Distribution = the zeta ordinates. Precision 400. (K811)
+      n      exit index    increment    time
+      16     14                         0.0s
+      32     30            16           0.0s
+      64     62            32           0.1s
+
+   READING: an index below n is the true cost. NONE at the FULL cap means the criterion
+   genuinely does not fire -- the instrument would be UNSOUND as a refuter there.
+
+DONE

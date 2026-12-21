@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-small-radius-floor-k71",
+ "spec": {
+  "id": "rh-ns-small-radius-floor-k71",
+  "imports": "Mathlib",
+  "conclusion": "(\u2200 (\u03be u : \u211d), |Real.sin (\u03be * u)| \u2264 |\u03be| * |u|) \u2227 (\u2200 (n : \u2115) (p q : Fin n \u2192 \u211d) (\u03b5 S : \u211d), (\u2200 k, p k \u2264 \u03b5 * q k) \u2192 2 * \u2211 k, p k - 2 * S \u2264 2 * \u03b5 * \u2211 k, q k - 2 * S)",
+  "proof": "by\n  refine \u27e8fun \u03be u => ?_, fun n p q \u03b5 S h => ?_\u27e9\n  \u00b7 calc |Real.sin (\u03be * u)| \u2264 |\u03be * u| := Real.abs_sin_le_abs\n      _ = |\u03be| * |u| := abs_mul \u03be u\n  \u00b7 have hs : \u2211 k, p k \u2264 \u2211 k, \u03b5 * q k := Finset.sum_le_sum (fun k _ => h k)\n    rw [\u2190 Finset.mul_sum] at hs\n    linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 45.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-small-radius-floor-k71.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 33.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_small_radius_floor_k71",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-small-radius-floor-k71\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-small-radius-floor-k71.lean\n  THEOREMS msl_rh_ns_small_radius_floor_k71\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T14:11:14Z"
+}

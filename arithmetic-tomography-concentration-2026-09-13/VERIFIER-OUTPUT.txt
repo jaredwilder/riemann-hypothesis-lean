@@ -1,0 +1,14 @@
+ARITHMETIC TOMOGRAPHY TRANSFER VERIFIER
+atoms [(0.5, 7.0), (0.43, 2.0), (0.57, 2.0), (0.31, 3.0), (0.69, 3.0), (0.12, 1.0), (0.88, 1.0)]
+layer_cake_max_error 0.000e+00
+moment_identity_max_error 1.110e-16
+gaussian_quartet_max_error 5.421e-20
+gaussian_negative_witness -1.815956e-05 PASS
+laguerre_formula_max_error 0.000e+00
+laguerre_positive_min 1.000000 PASS
+countermodel_p1_moment 4.000000e-10
+countermodel_p2_moment 8.000000e-11
+countermodel_p4_moment 3.200000e-12
+countermodel_p8_moment 5.120000e-15
+countermodel_support_radius 0.2
+VERDICT PASS

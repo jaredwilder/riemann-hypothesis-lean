@@ -1,0 +1,11 @@
+   prime kernel A(r) precomputed once over 18120 prime powers, 3001 grid points: 2.8s
+   recalibrate after amortization:
+      t=0.15 c=20  zero sum 2.995731e+00   W_arith 2.995731e+00   rel 1.76e-10
+      t=0.20 c=30  zero sum 3.271677e+00   W_arith 3.271677e+00   rel 7.68e-11
+
+   calibrated absolute error 5.264e-10 ; qualifying threshold declared in advance = 1000x = 5.264e-07
+   swept 1210 settings in 2.6s
+      minimum W_arith: -6.082764e-08 at t=0.60 c=0.0
+      QUALIFYING witnesses (below -5.264e-07): 0
+
+DONE

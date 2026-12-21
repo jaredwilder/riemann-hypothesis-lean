@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": ": Try this:\n  [apply] exact Finset.eq_sum_range_sub lam N\nf.lean:8:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_node_T_li_telescope_7288bff136' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T084751.results.jsonl"
+}

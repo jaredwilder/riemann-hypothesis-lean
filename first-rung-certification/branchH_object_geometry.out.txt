@@ -1,0 +1,13 @@
+   40 ordinates in 0.5s
+
+   integrand roughness per side of a reflection-closed box around ordinates 10..20
+      side                              max |zeta'/zeta|   clearance
+      VERTICAL  Re=1/2-w, Im in [lo,hi]     4.8512657          0.3
+      HORIZONTAL Im=lo, Re in [1/2-w,1/2+w] 1.7704885          0.884341
+
+   local zero spacing near ordinate 10: 3.19649 ; half of it: 1.59824
+
+   READING: if the HORIZONTAL side's roughness is the larger, the cost is set by the
+   shrinking clearance and the object's geometry does NOT have the favourable form.
+
+DONE

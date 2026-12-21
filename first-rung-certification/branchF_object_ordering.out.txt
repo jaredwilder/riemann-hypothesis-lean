@@ -1,0 +1,12 @@
+   SYMBOLIC SCREEN: height-ordered weights on a same-height violating pair
+      case                         d=1e-2        d=1e-4        d=1e-6       order
+      distinct weights w=1,w'=2    0.01          0.0001        1.0e-6       1.0
+      SAME weight (height tie)     0.0           0.0           0.0          -
+
+   and the ROOT CAUSE: do the two members share a height?
+      violating pair heights: 14.134725 and 14.134725   equal? True
+
+   READING: a height tie forces equal weights, which the control above shows gives ZERO.
+   The object's own ordering therefore cannot separate the pair.
+
+DONE

@@ -1,0 +1,16 @@
+   Turan quantities on ALL-REAL configurations, and their sign under the flow
+      cfg  min Turan at t=0   min Turan forward   min Turan backward   all >=0?
+      0    609.22544          612.22544           607.28628            yes
+      1    525.42386          528.42386           522.90277            yes
+      2    807.16997          810.16999           804.60652            yes
+      3    361.97926          364.97926           360.04715            yes
+      4    112.90284          115.90299           111.00374            yes
+      5    1327.8964          1330.9009           1330.6551            yes
+
+   CONTROL: a configuration with a COMPLEX pair (roots not all real) -- Turan must be
+   able to detect it, or the criterion is useless here
+      imag part 0.5     min Turan = 682.88386           detects? no
+      imag part 1.0     min Turan = 682.13386           detects? no
+      imag part 2.0     min Turan = 679.13386           detects? no
+
+DONE

@@ -1,0 +1,11 @@
+   ANALYTIC invariants: finite-valued? separates? reads Re(z)?   (both arms controlled)
+      invariant                on-line values                     off-line values                   fin  sep
+      local multiplicity       1                                  1                                 yes  no
+      H''/H' at the zero       (-1.34392e-33 + 1.36551j),(-2.753  (-10.294 - 5.16221j),(10.294 - 5  NO   YES
+      |H(1-conj z)|            0.0                                0.0                               NO   no
+      arg H'(z) sign           -1,1                               -1                                yes  no
+
+   READING: a FINITE-valued invariant that SEPARATES and does not read Re(z) would be the
+   escape's instance. A continuous one cannot quotient a family into finitely many classes.
+
+DONE

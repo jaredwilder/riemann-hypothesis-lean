@@ -1,0 +1,4 @@
+ERRORS
+f.lean:6228:17: error: Unknown identifier `DV.dvp_explicit_grow`
+f.lean:6238:0: info: 'alch_rh_iff_thin_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+f.lean:6239:0: info: 'alch_rh_of_thin_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

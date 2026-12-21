@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "info: Try this:\n  [apply] exact Real.exp_pos (lam * u ^ 4)\nf.lean:8:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_rpos_gauss_exp_pos_e08c8c94b0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/dbn-lambda-le-half/machinegun-20261028T175001.results.jsonl"
+}

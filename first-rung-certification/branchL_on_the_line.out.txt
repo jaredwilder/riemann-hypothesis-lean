@@ -1,0 +1,39 @@
+
+branch L, round forty five -- THE READER PLACED ON THE LINE ITSELF.
+
+Every reading of this branch kept its left edge strictly right of the line, because that is
+where the identity is clean. The edge AT the line was never measured, and it is the sharpest
+single reading available:
+
+    L(1/2, T) = 2*pi * sum_{beta > 1/2, gamma < T} (beta - 1/2)
+              = pi * sum_{gamma < T} |beta - 1/2|            (by the reflection pairing)
+
+which is zero if and only if every zero below T lies on the line. One number, one reading, no
+family and no limit -- the first absolute moment, where the first signed moment is identically
+zero (K904) and the second is the aggregate of round five.
+
+The integrand has an integrable logarithmic singularity at every zero ordinate, so the height
+integral is split at each of them. The zeros sit ON the contour, which is exactly the
+precondition every earlier instrument of this branch was built to avoid, so the first thing
+this file prints is what that does to the reading.
+
+       T  zeros<T           L(1/2,T)  target predicts      log T
+    20.0        1     0.000000000001              0.0     2.9957
+    30.0        3    -0.000000000001              0.0     3.4012
+    40.0        6     0.000000001096              0.0     3.6889
+    50.0       10     0.000000337432              0.0     3.9120
+    60.0       13     0.000004461543              0.0     4.0943
+    70.0       17     0.000021360864              0.0     4.2485
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  largest absolute reading over the sweep :  2.136e-05
+  the same quantity read one hundredth right of the line at T=30 (round three) : 3.446e-02
+
+  FALSIFIER  MEASURE the reading at every height.
+             DEAD IF any reading is NEGATIVE beyond the instrument scale, since the
+             quantity is pi times a sum of absolute values and cannot be negative.
+  FALSIFIER_VERDICT SURVIVED
+
+  READS_AS a THRESHOLD and never a verdict: every height here is inside the verified
+  region, so a reading of zero is a calibration of an instrument whose contour now
+  passes through the zeros themselves.

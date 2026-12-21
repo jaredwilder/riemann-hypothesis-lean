@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "h does not follow the mathlib naming conventions. Consider using single underscores instead.\n\nNote: This linter can be disabled with `set_option linter.style.nameCheck false`\nf.lean:164:0: info: 'mg_node_T_weil_gram2_psd_gram_at__fafa4afc1f' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "first | (intros; grind) | (intros; nlinarith) | (intros; positivity) | (decide; done) | (norm_num; done) | (simp; done) | (omega; done) | (intros; omega) | (intros; simp_all; done) | (aesop; done)",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T111315.results.jsonl"
+}

@@ -1,0 +1,37 @@
+
+branch L, round thirteen -- the WINDOWED aggregate.
+
+Q(T) sums the squared displacement over every zero below T. Differentiating it pointwise is
+useless: Q is a step function, so its derivative vanishes almost everywhere in BOTH worlds
+and the whole violation sits in a spike. The right localization is therefore not the
+derivative but the WINDOW:
+
+    Q(T1, T2) = sum over zeros with T1 < gamma < T2 of (beta - 1/2)^2
+
+obtained from the same exchanged double integral over the rectangle t in [T1, T2] instead of
+[0, T]. It is exact, it reads only the zeros in the window, and it turns one global statement
+into a sequence of independent local ones, each falsifiable on its own.
+
+planted world: on-line at 5, 15, 20;  d = 0.20 pair at 10;  d = 0.05 pair at 17
+
+          window         Q(window)          truth       error
+      [1.0, 8.0]    -0.00000000000   0.0000000000   -1.06e-15
+     [8.0, 12.0]     0.07999945039   0.0800000000   -5.50e-07
+    [12.0, 16.0]    -0.00000000000   0.0000000000   -8.68e-16
+    [16.0, 18.0]     0.00500033038   0.0050000000    3.30e-07
+    [18.0, 22.0]    -0.00000000000   0.0000000000   -3.94e-15
+     [1.0, 22.0]     0.08499978078   0.0850000000   -2.19e-07
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  largest reading on a window containing NO off-line zero :  3.942e-15
+  smallest reading on a window that DOES contain one      :  0.0050003304
+  additivity check, sum of the four disjoint windows       :  0.08499978078
+  the same read as one window [1, 22]                      :  0.08499978078
+  SELECTIVITY, window level                                : 1.268e+12
+
+  FALSIFIER  MEASURE the empty-window readings against the smallest loaded one.
+             DEAD IF the ratio is at or below 1.5, or if the disjoint windows fail
+             to add to the single wide window within the empty-window scale.
+  additivity residual :  4.170e-13
+  tolerance in force  :  3.942e-14
+  FALSIFIER_VERDICT KILLED

@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:7:0: info: 'r2_zero_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]

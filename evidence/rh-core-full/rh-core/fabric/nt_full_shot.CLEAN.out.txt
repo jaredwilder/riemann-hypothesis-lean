@@ -1,0 +1,5 @@
+CLEAN
+f.lean:2325:0: info: 'jensen_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2326:0: info: 'factor_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2327:0: info: 'nt_hwin' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2328:0: info: 'nt_full_shot_1' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+ERRORS
+f.lean:34:20: error: unexpected token '|'; expected ')', ',' or ':'
+f.lean:33:9: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+f.lean:371:5: error: linarith failed to find a contradiction
+x : ℝ
+hx : |x| < 1
+a✝ : |x| ^ 2 / (1 - |x|) < |Real.log (1 - x) + x|
+⊢ False
+failed
+f.lean:373:0: info: 'compose_grh_taylor_log_remainder_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

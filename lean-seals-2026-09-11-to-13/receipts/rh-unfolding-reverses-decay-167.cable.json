@@ -1,0 +1,71 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-unfolding-reverses-decay-167",
+ "spec": {
+  "id": "rh-unfolding-reverses-decay-167",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(d : \u211d)",
+   "(hd : 0 < d)",
+   "(t1 t2 : \u211d)",
+   "(h1 : Real.exp 1 < t1)",
+   "(hlt : t1 < t2)"
+  ],
+  "conclusion": "d * Real.log t1 < d * Real.log t2",
+  "proof": "by\n  have ht1 : 0 < t1 := lt_trans (Real.exp_pos 1) h1\n  have := Real.log_lt_log ht1 hlt\n  exact (mul_lt_mul_left hd).mpr this"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL INSTANCE[/tmp/oracle_lean_bAIHTd9q.lean:8:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 66.0,
+   "errors": [
+    "/tmp/oracle_lean_bAIHTd9q.lean:8:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-unfolding-reverses-decay-167.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 54.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_unfolding_reverses_decay_167",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_bAIHTd9q.lean:8:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-unfolding-reverses-decay-167\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-unfolding-reverses-decay-167.lean\n  THEOREMS msl_rh_unfolding_reverses_decay_167\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL INSTANCE[/tmp/oracle_lean_bAIHTd9q.lean:8:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T17:56:19Z"
+}

@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "f.lean:162:10: info: Try this:\n  [apply] (expose_names; exact riemannZeta_conj s)\nf.lean:164:0: info: 'mg_node_T_box_conj_zeta_d16f0db874' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T085642.results.jsonl"
+}

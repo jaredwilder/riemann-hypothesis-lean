@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:178:0: info: 'sinh_ge_exp_div_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:179:0: info: 'gamma_quarter_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:180:0: info: 'gammaR_line_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

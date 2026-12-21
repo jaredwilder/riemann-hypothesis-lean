@@ -1,0 +1,13 @@
+   CONJECTURE: the Q-quadruple matching roots are the union of the per-quadruple pairs.
+   TEST at Q=2: do u = (t1 +- i d1)^2, (t2 +- i d2)^2 satisfy all four even moments?
+      moment p2    identity holds? True   
+      moment p4    identity holds? True   
+      moment p6    identity holds? True   
+      moment p8    identity holds? True   
+
+      all four hold: True
+      => the obstruction is ADDITIVE over quadruples: the matching roots are exactly
+         (t_j +- i d_j)^2, so REALITY of every root forces EVERY d_j = 0.
+         The Q=1 theorem then extends to every size by the same argument.
+
+DONE

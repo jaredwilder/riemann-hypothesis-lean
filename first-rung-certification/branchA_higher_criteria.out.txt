@@ -1,0 +1,15 @@
+   CONTROL FIRST: do these go negative when a complex pair is present?
+      imag   min L1           min L3 (Newton)   min L4 (Hankel-3)   which detect?
+      0.2    683.09386        19.108715         -4.2878598e+11      L4
+      0.5    682.88386        18.604715         -4.3180795e+11      L4
+      1.0    682.13386        16.804715         -4.4280576e+11      L4
+      2.0    679.13386        -1646030.7        -4.9010092e+11      L3,L4
+      4.0    667.13386        -15313012.0       -7.3851284e+11      L3,L4
+
+   AND the all-real arm: anything that goes negative THERE is a false alarm, not a test
+      all-real cfg 0   L1 609.225        L3 30.2667        L4 -1.65249e+11   false alarms: L4
+      all-real cfg 1   L1 525.424        L3 46.3255        L4 -4.22148e+10   false alarms: L4
+      all-real cfg 2   L1 807.17         L3 105.881        L4 -3.42417e+11   false alarms: L4
+      all-real cfg 3   L1 361.979        L3 30.2389        L4 -4.90923e+9    false alarms: L4
+
+DONE

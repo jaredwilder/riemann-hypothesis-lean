@@ -1,0 +1,13 @@
+   scanning the Lehmer pair region [7005.0, 7005.2] at several steps
+      step        evals    sign changes found
+      0.02        10       2   (0.2s)
+      0.005       40       2   (0.6s)
+      0.001       200      2   (3.6s)
+      0.0002      1000     2   (19.3s)
+      0.00005     4000     2   (64.3s)
+
+   READING: if the coarse step reports 0 and a fine step reports 2, a fixed-step scan
+   DEMONSTRABLY misses pairs, and the instrument's agreement at low heights is a
+   property of the step being finer than the local gap THERE, not a guarantee.
+
+DONE

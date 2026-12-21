@@ -1,0 +1,10 @@
+   unfolded instrument, background FIXED (20 pairs), only the adversary's height moves
+      T        |A|=|B|   rel sep k=2      k=3           k=4           k=5
+      25       44        0.00469524        0.0140499     0.0279921     0.0464132
+      50       44        7.29979e-6        2.18573e-5    4.35888e-5    7.23697e-5
+      100      44        7.41564e-8        2.22004e-7    4.42616e-7    7.34619e-7
+      200      44        1.47978e-9        4.42998e-9    8.83199e-9    1.46582e-8
+
+   compare branch J RAW at the same heights: 2.60e-5, 1.66e-6, 1.05e-7, 6.61e-9 (k=2)
+
+DONE

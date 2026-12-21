@@ -1,0 +1,12 @@
+      T       N(T)   N_line(T)   difference   (RH says 0)
+      40.0       6      6           0
+      80.0      21     21           0
+      140.0     48     48           0
+      200.0     79     79           0
+
+   A1 is the ONLY candidate surviving the campaign's own laws: the difference is a
+   nonnegative INTEGER at every T, so K549 does not bite and K560 decides it at each T.
+   Its difficulty is exact: 'this integer function is identically zero' IS the target,
+   so A1 is the target in integer clothing -- K515 convicts it as a restatement.
+
+DONE

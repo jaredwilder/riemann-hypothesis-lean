@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "inter.unusedTactic false`\nf.lean:162:270: warning: '((intros; positivity); done)' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:164:0: info: 'mg_node_T_li_four_pi_bounds_635051b15c' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "all_goals (first | (omega; done) | (decide; done) | (trivial; done) | ((constructor <;> intro <;> omega); done) | (ring; done) | (linarith; done) | (nlinarith; done) | (norm_num; done) | (simp; done) | ((intros; nlinarith [Real.pi_gt_three, Real.pi_le_four]); done) | ((intros; positivity); done))",
+ "found_in": "oracle/sequitur/campaigns/converse-rh-from-robin/machinegun-20261028T113123.results.jsonl"
+}

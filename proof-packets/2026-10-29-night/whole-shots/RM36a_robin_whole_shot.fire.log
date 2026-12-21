@@ -1,0 +1,8 @@
+ERRORS
+f.lean:19:2: error: linarith failed to find a contradiction
+n : ℕ
+hn : 5041 ≤ n
+a✝ : Real.exp Real.eulerMascheroniConstant * ↑n * Real.log (Real.log ↑n) ≤ ∑ x ∈ n.divisors, ↑x
+⊢ False
+failed
+f.lean:21:0: info: 'RM36_robin_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

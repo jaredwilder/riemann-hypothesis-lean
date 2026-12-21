@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1482:0: info: 'count_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1483:0: info: 'nt_gen_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

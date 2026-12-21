@@ -1,0 +1,42 @@
+
+branch L, round twenty three -- the REPAIRED marginal, with the sealed convexity as its gate.
+
+The first marginal instrument was convicted: it differenced the UNEXCHANGED reader on a grid
+whose first node sat exactly on the critical line, so its first bin was minus infinity by
+construction and every other bin carried negative mass. K917 seals that the reader is midpoint
+convex in its left edge, so a negative second difference contradicts a kernel-checked theorem.
+That conviction is free and total, and it runs here before any reading is interpreted.
+
+REPAIRS
+  1. the grid nodes are OFFSET from the line, never on it;
+  2. the height integral is SPLIT at every zero ordinate, as the exchanged evaluator does;
+  3. the working precision is raised;
+  4. D901 -- nonnegativity of every bin -- is asserted before the marginal is printed.
+
+
+=== ON-LINE   four zeros, all on the line
+    planted real parts right of the line : {}
+    D901 GATE, most negative bin mass = -1.745e-13  ->  PASS
+    total recovered mass :  0.000000
+
+=== VIOLATION one pair at d = 0.20
+    planted real parts right of the line : {0.7: 1}
+    D901 GATE, most negative bin mass = -6.879e-14  ->  PASS
+       a =  0.69688   mass =  0.928571
+       a =  0.74062   mass =  0.071429
+    total recovered mass :  1.000000
+
+=== VIOLATION two pairs, d = 0.20 and d = 0.10
+    planted real parts right of the line : {0.7: 1, 0.6: 1}
+    D901 GATE, most negative bin mass = -6.451e-14  ->  PASS
+       a =  0.56563   mass =  0.214286
+       a =  0.60938   mass =  0.785714
+       a =  0.69688   mass =  0.928571
+       a =  0.74062   mass =  0.071429
+    total recovered mass :  2.000000
+
+DISCRIMINATING QUANTITY (law SA18):
+  D901 gate verdicts across the three worlds : ['PASS', 'PASS', 'PASS']
+  FALSIFIER  MEASURE every bin mass against nonnegativity, which K917 forces.
+             DEAD IF any world fails the gate.
+  FALSIFIER_VERDICT SURVIVED

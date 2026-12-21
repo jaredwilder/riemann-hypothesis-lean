@@ -1,0 +1,20 @@
+a=0.4 tau=1.25 sigma=0.25 Q=3.2 X=24.53253020
+Q > 2(tau+sigma): True
+
+c      n      J    M rank   projection       distance         proj*sqrt(c)   row-smin
+100   125    25   13 13    0.7994069685    0.6007898956    7.99406969    0.04414154
+200   250    50   13 13    0.7003488937    0.7138006915    9.90442903    0.43461871
+400   500    100  13 13    0.5456827312    0.8379918597   10.91365462    0.66447265
+800   1000   200  13 13    0.2946267257    0.9556124175    8.33330779    0.78293185
+1200  1500   300  13 13    0.2400146552    0.9707692647    8.31435117    0.91235685
+1600  2000   400  13 13    0.1949177505    0.9808195912    7.79671002    0.85431804
+2400  3000   600  13 13    0.1600020632    0.9871166799    7.83846833    0.92261482
+
+Interpretation:
+- the exact finite active-prime span remains full row rank;
+- its smallest normalized singular value is not collapsing in the asymptotic part of this run;
+- the pole projection falls strongly;
+- projection*sqrt(c) stabilizes near a constant for the largest c values, matching the c^(-1/2) stationary-phase prediction;
+- the pole distance to the prime span tends rapidly toward one.
+
+This file is a numerical receipt only. The asymptotic theorem is in SEMICLASSICAL-PRIME-POLE-ANGLE.md.

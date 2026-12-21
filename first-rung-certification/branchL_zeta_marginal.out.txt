@@ -1,0 +1,32 @@
+
+branch L, round twenty five -- the marginal READ ON ZETA.
+
+The repaired marginal recovers the whole horizontal distribution of a planted world exactly:
+total mass to six decimals, each atom to four, every bin nonnegative under the gate the sealed
+convexity forces. This file points it at the actual object.
+
+Every height reachable here is inside the verified region, so a reading of zero mass right of
+the line is a THRESHOLD and never a verdict. What it establishes is the scale at which this
+instrument can say "no zero here" about zeta itself.
+
+  T = 30.0, bins = 12, zeros below T = 3, right edge 1.2
+  D901 GATE, most negative bin mass = -9.659e-16  ->  PASS
+           a            mass
+     0.58750     0.000000000
+     0.64583     0.000000000
+     0.70417     0.000000000
+     0.76250     0.000000000
+     0.82083     0.000000000
+     0.87917     0.000000000
+     0.93750    -0.000000000
+     0.99583     0.000000000
+     1.05417    -0.000000000
+     1.11250    -0.000000000
+     1.17083     0.000000000
+  TOTAL recovered mass right of the line :  0.000000000
+  the target predicts                    :  0.000000000
+
+  FALSIFIER  MEASURE the recovered mass right of the line.
+             DEAD IF the gate fails, or the total mass exceeds one tenth of a zero.
+  FALSIFIER_VERDICT SURVIVED
+  READS_AS a THRESHOLD and never a verdict: this height is inside the verified region.

@@ -1,0 +1,12 @@
+   second moment M of the log-derivative on a FIXED contour (K811: margin only)
+      im           M(complex)              M(real partner)         difference    order
+      0.1          8.952344813e-41         6.588651731e-41         3.69089e-41   
+      0.03         -2.295180239e-41        6.588651731e-41         1.05884e-40   -0.8753
+      0.01         6.166155866e-42         6.588651731e-41         7.40379e-41   0.3257
+      0.003        3.391385727e-41         6.588651731e-41         4.08127e-41   0.4947
+      0.001        -9.294909028e-41        6.588651731e-41         1.6567e-40    -1.275
+
+   READING: a difference ORDER near 2 is second-order (margin-blind like the
+   discriminant). An order near 0 or 1 means the cross terms DO respond.
+
+DONE

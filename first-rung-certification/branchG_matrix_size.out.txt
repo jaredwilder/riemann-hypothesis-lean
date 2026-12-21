@@ -1,0 +1,10 @@
+   does matrix size m detect a pair at position POS among n=10 roots? (verified per K958)
+      pair at   m=2    m=3    m=4    m=5    m=6
+      1         no     no     YES    YES    YES
+      4         no     no     no     no     YES
+      8         no     no     YES    YES    YES
+
+   CONTROL: all-real must be 'no' at every m
+      all real  no  no  no  no  no
+
+DONE

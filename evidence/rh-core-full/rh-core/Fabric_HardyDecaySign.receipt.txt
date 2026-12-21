@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:640:0: info: 'cosh_le_exp_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:641:0: info: 'one_add_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:642:0: info: 'moments_integrable_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:643:0: info: 'hardy_of_decay_and_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

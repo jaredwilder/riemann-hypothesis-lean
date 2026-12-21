@@ -1,0 +1,35 @@
+
+branch L, round forty six -- IS THE READER CIRCULAR?
+
+The on-the-line reader is FED A LIST OF ZERO ORDINATES, used to split the height integral. An
+instrument that asks "is any zero off the line" while being told where the zeros are is exactly
+the shape of a circular measurement, and this epoch has convicted itself three times for not
+checking a dependency it declared.
+
+The value of the integral cannot depend on where it is split -- splitting is a quadrature
+device, not a change of integrand. That is a claim about this implementation, and a claim about
+an implementation is checked by running it, not by asserting it.
+
+THREE ARMS, same height, same everything else:
+  TRUE      the ordinates of the zeros
+  NONE      no split at all
+  WRONG     a list of ordinates deliberately displaced off every zero
+
+     T     arm  splits             L(1/2,T)
+  30.0    TRUE       3      -0.000000000001
+  30.0    NONE       0       0.081857964911
+  30.0   WRONG       3      -0.000305864605
+
+  50.0    TRUE      10       0.000000337432
+  50.0    NONE       0      -0.463856324469
+  50.0   WRONG       9       0.031107816852
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  T = 30.0:  TRUE-NONE = -8.186e-02   TRUE-WRONG =  3.059e-04
+  T = 50.0:  TRUE-NONE =  4.639e-01   TRUE-WRONG = -3.111e-02
+
+  FALSIFIER  MEASURE the spread across the three arms at each height.
+             DEAD IF the value depends on the split list by more than the reading
+             itself, which would make the instrument circular rather than merely
+             better conditioned when told where to split.
+  FALSIFIER_VERDICT KILLED

@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:224:0: info: 'EM.rcbox_6_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:225:0: info: 'EM.rcbox_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:226:0: info: 'EM.rcbox_7_0' depends on axioms: [propext, Classical.choice, Quot.sound]

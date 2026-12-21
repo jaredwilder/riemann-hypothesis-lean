@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:139:0: info: 'RCT.cs_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:140:0: info: 'RCT.trig_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-one-window-certificate-k51",
+ "spec": {
+  "id": "rh-ns-one-window-certificate-k51",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (W legal D G S : \u211d), W = legal - D \u2192 0 \u2264 legal \u2192 legal \u2264 G \u2192 D \u2264 G - W \u2227 (G - W < 2 * S ^ 2 \u2192 D < 2 * S ^ 2)",
+  "proof": "by\n  intro W legal D G S hW h0 hG\n  refine \u27e8by linarith, fun h => by linarith\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 53.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-one-window-certificate-k51.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 43.0,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_one_window_certificate_k51",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-one-window-certificate-k51\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-one-window-certificate-k51.lean\n  THEOREMS msl_rh_ns_one_window_certificate_k51\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T13:27:29Z"
+}

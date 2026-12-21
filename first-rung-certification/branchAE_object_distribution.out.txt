@@ -1,0 +1,15 @@
+   128 real zeta ordinates in 6.8s; gamma_1=14.134725 gamma_128=283.21119
+
+   FIXED: the ZETA ordinate distribution, pair at the middle ordinate, precision 400
+      n      pair at        exit index   increment   time
+      16     43.32707       14                       0.0s
+      32     67.07981       30           16          0.0s
+      64     105.4466       none                     0.1s
+      128    169.912        none                     0.3s
+
+   CONTROL: the same ordinates with NO complex pair must give no failure
+      n=16    all real ordinates -> no failure (correct)
+      n=64    all real ordinates -> no failure (correct)
+      n=128   all real ordinates -> no failure (correct)
+
+DONE

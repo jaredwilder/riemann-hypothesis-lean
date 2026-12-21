@@ -1,0 +1,63 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-degrading-reach-104",
+ "spec": {
+  "id": "rh-degrading-reach-104",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(err0 k tol : Real)",
+   "(hk : 1 \u2264 k)",
+   "(he : 0 < err0)",
+   "(hbad : tol < err0)",
+   "(n : Nat)"
+  ],
+  "conclusion": "tol < err0 * k ^ n",
+  "proof": "by\n  have h1 : (1:Real) \u2264 k ^ n := one_le_pow\u2080 hk\n  nlinarith [he, hbad, h1]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 64.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-degrading-reach-104.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 53.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_degrading_reach_104",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-degrading-reach-104\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-degrading-reach-104.lean\n  THEOREMS msl_rh_degrading_reach_104\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T12:00:10Z"
+}

@@ -1,0 +1,16 @@
+   CLAIM A pushed: exit index vs n, complex pair FIXED at (2, 0.5), precision 400 digits
+      n       exit index      time
+      32      10              0.0s
+      48      12              0.0s
+      64      13              0.0s
+      96      16              0.1s
+      128     19              0.1s
+
+   CLAIM B pushed: minimum digits for a correct ALL-REAL verdict vs n
+      n       min digits ok    time
+      32      80               0.0s
+      48      80               0.1s
+      64      160              0.2s
+      96      320              0.8s
+
+DONE

@@ -1,0 +1,18 @@
+CLEAN
+f.lean:142:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:142:29: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:208:43: warning: Variable name `h1` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+f.lean:222:0: info: 'etaK_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:223:0: info: 'etaK_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:224:0: info: 'etaP_eq_on_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:225:0: info: 'etaP_real_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:226:0: info: 'lam01_completed_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:227:0: info: 'lam01_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

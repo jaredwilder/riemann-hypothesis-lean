@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1131:0: info: 'zeta_line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1132:0: info: 'xiDecay_of_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1133:0: info: 'hardy_of_gamma_decay_and_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

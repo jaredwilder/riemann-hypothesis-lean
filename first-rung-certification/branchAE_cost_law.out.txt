@@ -1,0 +1,12 @@
+   FIXED: pair at center (5.0, 0.5), precision 400 digits   VARIED: n   (K811)
+      n       exit index    idx/log2(n)     idx/n^0.5      time
+      16      8             2.0             2.0            0.0s
+      32      13            2.6             2.2981         0.0s
+      64      17            2.83333         2.125          0.0s
+      128     21            3.0             1.85616        0.1s
+      256     25            3.125           1.5625         0.6s
+
+   READING: a CONSTANT idx/log2(n) column is logarithmic growth; a constant idx/sqrt(n)
+   column is a power. Neither constant means more doublings are needed.
+
+DONE

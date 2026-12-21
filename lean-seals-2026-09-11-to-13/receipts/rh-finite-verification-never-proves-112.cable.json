@@ -1,0 +1,58 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-finite-verification-never-proves-112",
+ "spec": {
+  "id": "rh-finite-verification-never-proves-112",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(U : Type)",
+   "(S : Set U)",
+   "(x : U)",
+   "(hx : x \u2209 S)"
+  ],
+  "conclusion": "\u2203 P : U \u2192 Prop, (\u2200 y \u2208 S, P y) \u2227 \u00ac P x",
+  "proof": "by\n  refine \u27e8fun y => y \u2260 x, ?_, ?_\u27e9\n  \u00b7 intro y hy hxy\n    exact hx (hxy \u25b8 hy)\n  \u00b7 simp"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 58.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-finite-verification-never-proves-112.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 45.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_finite_verification_never_proves_112",
+    "clean": true,
+    "axioms": [
+     "propext"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-finite-verification-never-proves-112\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-finite-verification-never-proves-112.lean\n  THEOREMS msl_rh_finite_verification_never_proves_112\n  BACKEND wsl\n  AXIOMS propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T13:11:43Z"
+}

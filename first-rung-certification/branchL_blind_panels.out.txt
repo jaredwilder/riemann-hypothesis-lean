@@ -1,0 +1,28 @@
+
+branch L, round fifty one -- THE BLIND REPAIR: PANELS PLACED WITHOUT KNOWING THE ZEROS.
+
+BN217 named its own repair: panel placement that does not require the ordinate list. The told
+instrument places one panel boundary at each zero; a blind instrument cannot. But it can place
+MANY boundaries, uniformly, knowing nothing -- and a uniform grid fine enough to separate the
+dips does the same work as a list that names them.
+
+The question is a number: how fine must a blind uniform grid be before the aggregate's floor
+comes down to the told instrument's?
+
+                   arm  panels                Q(30)
+    TOLD (3 ordinates)       3      -0.000000000001
+         BLIND uniform       0       0.000899837789
+         BLIND uniform       7       0.000044438603
+         BLIND uniform      29      -0.000001056403
+         BLIND uniform     119       0.000000113420
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  blind with    0 panel boundaries :  8.998e-04   ratio to told :  8.52e+08
+  blind with    7 panel boundaries :  4.444e-05   ratio to told :  4.21e+07
+  blind with   29 panel boundaries :  1.056e-06   ratio to told :  1.00e+06
+  blind with  119 panel boundaries :  1.134e-07   ratio to told :  1.07e+05
+
+  FALSIFIER  MEASURE the blind floor as the uniform grid is refined.
+             DEAD IF it does not fall, which would mean the deficit is not panel
+             placement and BN217's named repair is wrong.
+  FALSIFIER_VERDICT SURVIVED

@@ -1,0 +1,15 @@
+ERRORS
+f.lean:556:25: error: Tactic `assumption` failed
+
+c : ℝ
+hc : 0 < c
+hOsc :
+  ∀ (X : ℝ),
+    ∃ x,
+      X ≤ x ∧
+        ∏ p ∈ Finset.range (⌊x⌋₊ + 1) with Nat.Prime p, ↑p / (↑p - 1) ≥
+          Real.exp Real.eulerMascheroniConstant *
+              Real.log (∑ p ∈ Finset.range (⌊x⌋₊ + 1) with Nat.Prime p, Real.log ↑p) *
+            (1 + c / Real.log x)
+⊢ ↑Real.pi = 0
+f.lean:889:0: info: 'compose_converse_part3_evaluation_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

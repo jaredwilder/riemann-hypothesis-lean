@@ -1,0 +1,13 @@
+   FIXED: contour (0,1), precision 8 digits   VARIED: n only   (K811)
+      n       spacing     min NP for err<0.4     NP/n      time
+      32      0.06061     50                     1.5625    0.0s
+      64      0.03077     100                    1.5625    0.0s
+      128     0.0155      200                    1.5625    0.2s
+      256     0.007782    400                    1.5625    0.9s
+      512     0.003899    800                    1.5625    3.8s
+      1024    0.001951    1600                   1.5625    17.4s
+
+   READING: a CONSTANT NP/n means the cost is linear in the number of zeros -- which for
+   the object is linear in T log T, a polynomial cost and not a bounded one.
+
+DONE

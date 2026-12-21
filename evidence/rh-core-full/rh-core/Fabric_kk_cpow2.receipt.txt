@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:37:0: info: 'two_cpow_neg_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:38:0: info: 'two_cpow_neg_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:39:0: info: 'main2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

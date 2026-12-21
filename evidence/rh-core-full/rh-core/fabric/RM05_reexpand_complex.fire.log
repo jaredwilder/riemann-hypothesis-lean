@@ -1,0 +1,55 @@
+ERRORS
+f.lean:17:76: error: unsolved goals
+case convert_2
+a : ℕ → ℝ
+ha : ∀ (n : ℕ), 0 ≤ a n
+x : ℝ
+hx : 0 ≤ x
+y : ℂ
+hs : Summable fun n => a n * (x + ‖y‖) ^ n
+hinner : ∀ (k : ℕ), Summable fun n => a n * ↑(n.choose k) * x ^ (n - k)
+F : ℕ × ℕ → ℝ := ⋯
+hF : F = fun p => a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2) * ‖y‖ ^ p.2
+hF0 : 0 ≤ F
+n : ℕ
+hz : ∀ k ∉ Finset.range (n + 1), F (n, k) = 0
+⊢ (SummationFilter.unconditional ℕ).LeAtTop
+f.lean:33:36: error: unsolved goals
+a : ℕ → ℝ
+ha : ∀ (n : ℕ), 0 ≤ a n
+x : ℝ
+hx : 0 ≤ x
+y : ℂ
+hs : Summable fun n => a n * (x + ‖y‖) ^ n
+hinner : ∀ (k : ℕ), Summable fun n => a n * ↑(n.choose k) * x ^ (n - k)
+F : ℕ × ℕ → ℝ := fun p => a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2) * ‖y‖ ^ p.2
+hF : F = fun p => a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2) * ‖y‖ ^ p.2
+hF0 : 0 ≤ F
+hFrow : ∀ (n : ℕ), HasSum (fun k => F (n, k)) (a n * (x + ‖y‖) ^ n)
+hFsum : Summable F
+G : ℕ × ℕ → ℂ := fun p => ↑(a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2)) * y ^ p.2
+hG : G = fun p => ↑(a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2)) * y ^ p.2
+p : ℕ × ℕ
+⊢ a p.1 * |↑(p.1.choose p.2)| * |x| ^ (p.1 - p.2) * ‖y‖ ^ p.2 = a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2) * ‖y‖ ^ p.2
+f.lean:39:92: error: unsolved goals
+case convert_2
+a : ℕ → ℝ
+ha : ∀ (n : ℕ), 0 ≤ a n
+x : ℝ
+hx : 0 ≤ x
+y : ℂ
+hs : Summable fun n => a n * (x + ‖y‖) ^ n
+hinner : ∀ (k : ℕ), Summable fun n => a n * ↑(n.choose k) * x ^ (n - k)
+F : ℕ × ℕ → ℝ := ⋯
+hF : F = fun p => a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2) * ‖y‖ ^ p.2
+hF0 : 0 ≤ F
+hFrow : ∀ (n : ℕ), HasSum (fun k => F (n, k)) (a n * (x + ‖y‖) ^ n)
+hFsum : Summable F
+G : ℕ × ℕ → ℂ := ⋯
+hG : G = fun p => ↑(a p.1 * ↑(p.1.choose p.2) * x ^ (p.1 - p.2)) * y ^ p.2
+hGnorm : ∀ (p : ℕ × ℕ), ‖G p‖ = F p
+hGsum : Summable G
+n : ℕ
+hz : ∀ k ∉ Finset.range (n + 1), G (n, k) = 0
+⊢ (SummationFilter.unconditional ℕ).LeAtTop
+f.lean:65:0: info: 'RM05_reexpand_complex' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+ERRORS
+f.lean:449:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Summable G
+in the target expression
+  Summable (G ∘ Prod.swap)
+
+c : ℕ → ℝ
+hc : ∀ (n : ℕ), 0 ≤ c n
+σ0 ε : ℝ
+hε : 0 < ε
+F : ℂ → ℂ
+hF : DifferentiableOn ℂ F (re ⁻¹' Set.Ioi σ0 ∪ Metric.ball (↑σ0) ε)
+hser : ∀ (s : ℂ), σ0 < s.re → HasSum (fun n => ↑(c n) * ↑(n + 1) ^ (-s)) (F s)
+N : ℕ → ℝ := fun n => ↑(n + 1)
+hN : N = fun n => ↑(n + 1)
+hNpos : ∀ (n : ℕ), 0 < N n
+L : ℕ → ℝ := fun n => Real.log (N n)
+hLdef : L = fun n => Real.log (N n)
+hL : ∀ (n : ℕ), 0 ≤ L n
+c' : ℕ → ℝ := fun n => c n * N n ^ (-(σ0 + 1))
+hc'def : c' = fun n => c n * N n ^ (-(σ0 + 1))
+hc' : ∀ (n : ℕ), 0 ≤ c' n
+hreal_id : ∀ (n : ℕ) (t : ℝ), c n * N n ^ (-(σ0 + 1 - t)) = c' n * Real.exp (L n * t)
+hsR : ∀ t < 1, Summable fun n => c' n * Real.exp (L n * t)
+hinner : ∀ (k : ℕ), Summable fun n => c' n * (L n ^ k / ↑k.factorial)
+a : ℕ → ℝ := fun k => ∑' (n : ℕ), c' n * (L n ^ k / ↑k.factorial)
+hadef : a = fun k => ∑' (n : ℕ), c' n * (L n ^ k / ↑k.factorial)
+ha : ∀ (k : ℕ), 0 ≤ a k
+g : ℂ → ℂ := fun w => F (↑(σ0 + 1) - w)
+hgdef : g = fun w => F (↑(σ0 + 1) - w)
+hg : DifferentiableOn ℂ g (Metric.ball 0 1 ∪ Metric.ball (↑1) ε)
+hgser : ∀ w ∈ Metric.ball 0 1, HasSum (fun k => ↑(a k) * w ^ k) (g w)
+δ : ℝ
+hδ : δ > 0
+hsum : Summable fun n => a n * (1 + δ) ^ n
+G : ℕ × ℕ → ℝ := fun p => c' p.2 * (L p.2 ^ p.1 / ↑p.1.factorial) * (1 + δ) ^ p.1
+hGdef : G = fun p => c' p.2 * (L p.2 ^ p.1 / ↑p.1.factorial) * (1 + δ) ^ p.1
+hG0 : 0 ≤ G
+hGs : Summable G
+hGs' : Summable (G ∘ Prod.swap)
+⊢ ∃ δ > 0, Summable fun n => c n * ↑(n + 1) ^ (-(σ0 - δ))
+f.lean:461:0: info: 'RM06_landau_dirichlet' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

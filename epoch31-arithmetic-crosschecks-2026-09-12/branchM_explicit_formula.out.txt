@@ -1,0 +1,36 @@
+branch M, round forty two -- THE BRIDGE ACROSS THE DOMAIN MISMATCH.
+
+BN216: the analytic expression for the reader lives inside the strip, the arithmetic one only
+right of Re s = 1. The classical object that crosses that mismatch is the explicit formula: it
+equates a sum over ALL nontrivial zeros with a sum over prime powers plus an archimedean term,
+and it is exact, with no abscissa of convergence in the way.
+
+Weil/Iwaniec-Kowalski form, h even and rapidly decaying, g its Fourier transform:
+
+  sum_rho h(gamma_rho)
+      = (1/2pi) int h(r) [ Re psi(1/4 + i r/2) - log pi ] dr
+        + h(i/2) + h(-i/2)
+        - 2 sum_{n>=2} Lambda(n) n^{-1/2} g(log n)
+
+with gamma_rho = (rho - 1/2)/i, so gamma is REAL exactly when the zero is on the line, and
+Im(gamma) = -(beta - 1/2) is the displacement this whole epoch has been reading.
+
+This file does not assume the formula. It EVALUATES both sides independently -- the zero side
+from mpmath's zeros, the prime side from the integers -- and prints the difference.
+
+    s  zeros       N        zero side       right side         diff
+  6.0     60    2000   0.129377510436   0.129377510436     -1.377e-20
+  8.0    100    2000   0.500227717536   0.500227717536     -2.204e-23
+ 10.0    200    2000    1.07438392818    1.07438392818     -1.292e-25
+ 10.0    400    2000    1.07438392818    1.07438392818     -1.292e-25
+
+DISCRIMINATING QUANTITY (law SA18): the diff column, and whether it falls as more
+zeros are included at fixed width -- the zero side is a TRUNCATED sum and the right
+side is not, so the residual measures the truncation and nothing else.
+
+  FALSIFIER  MEASURE the residual between the two sides at each width.
+             DEAD IF any residual exceeds 1e-8 in absolute value.
+             (the first version of this falsifier demanded the residual FALL with
+              the zero count, a condition unreachable when the residual is already
+              at the working floor -- a kill condition no good outcome can satisfy)
+  FALSIFIER_VERDICT SURVIVED

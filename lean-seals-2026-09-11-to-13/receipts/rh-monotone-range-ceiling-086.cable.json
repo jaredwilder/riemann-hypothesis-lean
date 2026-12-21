@@ -1,0 +1,64 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-monotone-range-ceiling-086",
+ "spec": {
+  "id": "rh-monotone-range-ceiling-086",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(E : Real -> Real)",
+   "(a b : Real)",
+   "(hab : a \u2264 b)",
+   "(hmono : \u2200 x y : Real, a \u2264 x \u2192 x \u2264 y \u2192 y \u2264 b \u2192 E y \u2264 E x)",
+   "(B : Real)",
+   "(hB : E a \u2264 B)"
+  ],
+  "conclusion": "\u2200 x : Real, a \u2264 x \u2192 x \u2264 b \u2192 E x \u2264 B",
+  "proof": "by\n  intro x hax hxb\n  exact le_trans (hmono a x le_rfl hax hxb) hB"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 76.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-monotone-range-ceiling-086.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 65.3,
+  "declarations": [
+   {
+    "declaration": "msl_rh_monotone_range_ceiling_086",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-monotone-range-ceiling-086\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-monotone-range-ceiling-086.lean\n  THEOREMS msl_rh_monotone_range_ceiling_086\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T09:57:21Z"
+}

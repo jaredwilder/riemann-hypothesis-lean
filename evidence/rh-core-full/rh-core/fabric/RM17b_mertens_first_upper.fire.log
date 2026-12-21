@@ -1,0 +1,60 @@
+ERRORS
+f.lean:91:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun t => 1 / t) t
+in the target expression
+  (-fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) t ≤ K * t⁻¹
+
+b : ℝ
+hb : 2 ≤ b
+K : ℝ := Real.log 4 + 4
+hK : K = Real.log 4 + 4
+hl4 : 0 ≤ Real.log 4
+hK0 : 0 ≤ K
+hS : ∀ (t : ℝ), (∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) = Chebyshev.theta t
+hθ : ∀ (t : ℝ), 0 ≤ t → Chebyshev.theta t ≤ K * t
+hb0 : 0 < b
+h1 : 1 / b * Chebyshev.theta b ≤ K
+h2 : 0 ≤ 1 / 2 * Chebyshev.theta 2
+hderiv : ∀ (t : ℝ), t ≠ 0 → deriv (fun t => 1 / t) t = -(t ^ 2)⁻¹
+hint : MeasureTheory.IntegrableOn (deriv fun t => 1 / t) (Set.Icc 2 b) MeasureTheory.volume
+hgI :
+  MeasureTheory.IntegrableOn
+    (fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) (Set.Ioc 2 b)
+    MeasureTheory.volume
+hKI : MeasureTheory.IntegrableOn (fun t => K * t⁻¹) (Set.Ioc 2 b) MeasureTheory.volume
+t : ℝ
+ht : t ∈ Set.Ioc 2 b
+ht0 : 0 < t
+⊢ (-fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) t ≤ K * t⁻¹
+f.lean:104:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ k ∈ Icc 0 ⌊?t⌋₊, if Nat.Prime k then Real.log ↑k else 0
+in the target expression
+  (-∫ (a : ℝ) in Set.Ioc 2 b, deriv (fun t => 1 / t) a * ∑ k ∈ Icc 0 ⌊a⌋₊, if Nat.Prime k then Real.log ↑k else 0) ≤
+    K * Real.log (b / 2)
+
+b : ℝ
+hb : 2 ≤ b
+K : ℝ := Real.log 4 + 4
+hK : K = Real.log 4 + 4
+hl4 : 0 ≤ Real.log 4
+hK0 : 0 ≤ K
+hS : ∀ (t : ℝ), (∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) = Chebyshev.theta t
+hθ : ∀ (t : ℝ), 0 ≤ t → Chebyshev.theta t ≤ K * t
+hb0 : 0 < b
+h1 : 1 / b * Chebyshev.theta b ≤ K
+h2 : 0 ≤ 1 / 2 * Chebyshev.theta 2
+hderiv : ∀ (t : ℝ), t ≠ 0 → deriv (fun t => 1 / t) t = -(t ^ 2)⁻¹
+hint : MeasureTheory.IntegrableOn (deriv fun t => 1 / t) (Set.Icc 2 b) MeasureTheory.volume
+hgI :
+  MeasureTheory.IntegrableOn
+    (fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) (Set.Ioc 2 b)
+    MeasureTheory.volume
+hKI : MeasureTheory.IntegrableOn (fun t => K * t⁻¹) (Set.Ioc 2 b) MeasureTheory.volume
+hmono :
+  (-∫ (a : ℝ) in Set.Ioc 2 b, deriv (fun t => 1 / t) a * ∑ k ∈ Icc 0 ⌊a⌋₊, if Nat.Prime k then Real.log ↑k else 0) ≤
+    K * Real.log (b / 2)
+hval : ∫ (t : ℝ) in Set.Ioc 2 b, K * t⁻¹ = K * Real.log (b / 2)
+⊢ (1 / b * Chebyshev.theta b - 1 / 2 * Chebyshev.theta 2 -
+      ∫ (t : ℝ) in Set.Ioc 2 b, deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) ≤
+    K * (1 + Real.log (b / 2))
+f.lean:110:0: info: 'RM17b_mertens_first_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

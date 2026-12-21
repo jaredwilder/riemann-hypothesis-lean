@@ -1,0 +1,31 @@
+case                                                        L(measured)      2pi*sum(beta-a)   error
+NULL          one on-line zero at 1/2 + 10i                    0.627582776      0.628318531   -7.36e-04
+NULL(REARR)   same zero moved along the line to 1/2 + 13i      0.627891987      0.628318531   -4.27e-04
+NULL(REARR)   same zero moved along the line to 1/2 + 3i       0.628329389      0.628318531    1.09e-05
+NULL(PAIR)    two on-line zeros, 1/2+4i and 1/2+16i            1.256614120      1.256637061   -2.29e-05
+NULL(PAIR')   same two, rearranged to 1/2+7i and 1/2+9i        1.255873409      1.256637061   -7.64e-04
+VIOLATION d=0.05  zero at 0.55 + 10i                           0.942421051      0.942477796   -5.67e-05
+VIOLATION d=0.20  zero at 0.70 + 10i                           1.884955566      1.884955592   -2.63e-08
+VIOLATION d=0.20 at a DIFFERENT height 0.70 + 3i               1.884955592      1.884955592    1.62e-13
+VIOLATION d=0.20 at a DIFFERENT height 0.70 + 17i              1.884955592      1.884955592    1.62e-13
+
+DISCRIMINATING QUANTITY, printed before any interpretation (law SA18):
+  null spread, 3 on-line 1-zero configurations :  7.466e-04
+  null spread, 2 on-line 2-zero configurations :  7.407e-04
+  violation d=0.05 minus null mean             :  0.314486334   (2*pi*0.05 = 0.314159265)
+  violation d=0.20 minus null mean             :  1.257020848   (2*pi*0.20 = 1.256637061)
+  same d=0.20 at gamma= 3 minus null mean      :  1.257020875
+  same d=0.20 at gamma=17 minus null mean      :  1.257020875
+  height spread of the d=0.20 reading          :  2.631e-08
+
+  SELECTIVITY (smallest violation / null spread) = 4.212e+02
+  BN211 threshold to beat: 1.5
+
+  FALSIFIER  MEASURE the null spread against the d=0.05 signal.
+             DEAD IF the ratio is at or below 1.5, or if the d=0.20 reading
+             moves with gamma by more than the null spread.
+  FALSIFIER_VERDICT SURVIVED
+  NOTE the null spread here is QUADRATURE ERROR, not an instrument floor:
+       the on-line value is exactly 2*pi*sum(1/2 - a) by Littlewood, independent
+       of every ordinate. Raising N and M shrinks it. This is therefore an
+       UPPER BOUND on the null, and the selectivity is a LOWER BOUND.

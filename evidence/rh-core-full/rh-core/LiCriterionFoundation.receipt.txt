@@ -1,0 +1,7 @@
+f.lean:68:0: info: 'li_sq_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:69:0: info: 'li_norm_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:70:0: info: 'li_mod_le_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:71:0: info: 'li_mod_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:72:0: info: 'li_pair_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:73:0: info: 'li_zero_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+re-checked independently on the 36-kernel Vast pool (Mathlib 919544d4, Lean v4.31.0-rc1), 2026-10-26; verdict CLEAN

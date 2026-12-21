@@ -1,0 +1,2 @@
+CLEAN
+f.lean:403:0: info: 'RM47_mertens2_constant_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

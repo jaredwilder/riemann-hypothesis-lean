@@ -1,0 +1,12 @@
+   ARM 1: precision VARIED, sampling FIXED at 400   (n=1024, expected 1024)
+      digits    got             err
+      8         1022.69637      1.30363
+      15        1022.69637      1.30363
+      25        1022.69637      1.30363
+      40        1022.69637      1.30363
+
+   ARM 2: sampling VARIED, precision FIXED at 8 digits   (n=1024, expected 1024)
+      samples   got             err
+      400       1022.69637      1.30363
+      1600      1023.91183      0.0881681
+      6400      1024.00001      5.72205e-6

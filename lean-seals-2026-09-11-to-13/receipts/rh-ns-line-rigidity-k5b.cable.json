@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-line-rigidity-k5b",
+ "spec": {
+  "id": "rh-ns-line-rigidity-k5b",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (h1 h2 : \u2102 \u2192 \u2102), Differentiable \u2102 h1 \u2192 Differentiable \u2102 h2 \u2192 (\u2200 y : \u211d, h1 ((y:\u2102) * Complex.I) + h1 (-((y:\u2102) * Complex.I)) = h2 ((y:\u2102) * Complex.I) + h2 (-((y:\u2102) * Complex.I))) \u2192 \u2200 (a y : \u211d), h1 ((a:\u2102) + (y:\u2102) * Complex.I) + h1 (-((a:\u2102) + (y:\u2102) * Complex.I)) + h1 ((a:\u2102) - (y:\u2102) * Complex.I) + h1 (-((a:\u2102) - (y:\u2102) * Complex.I)) = h2 ((a:\u2102) + (y:\u2102) * Complex.I) + h2 (-((a:\u2102) + (y:\u2102) * Complex.I)) + h2 ((a:\u2102) - (y:\u2102) * Complex.I) + h2 (-((a:\u2102) - (y:\u2102) * Complex.I))",
+  "proof": "by\n  intro h1 h2 hd1 hd2 hline a y\n  have odd : \u2200 (h : \u2102 \u2192 \u2102), Differentiable \u2102 h \u2192 (\u2200 y : \u211d, h ((y:\u2102) * Complex.I) + h (-((y:\u2102) * Complex.I)) = 0) \u2192 \u2200 w, h (-w) = -h w := by\n      intro h hd hline w\n      set g : \u2102 \u2192 \u2102 := fun z => h z + h (-z) with hg\n      have gd : Differentiable \u2102 g := hd.add (hd.comp differentiable_neg)\n      have gan : AnalyticOnNhd \u2102 g Set.univ := fun z _ => gd.analyticAt z\n      have hfreq : \u2203\u1da0 z in nhdsWithin (0:\u2102) {(0:\u2102)}\u1d9c, g z = 0 := by\n        rw [Filter.frequently_iff]\n        intro U hU\n        rcases Metric.mem_nhdsWithin_iff.mp hU with \u27e8\u03b5, h\u03b5, hsub\u27e9\n        have he2 : 0 < \u03b5 / 2 := half_pos h\u03b5\n        refine \u27e8((\u03b5/2 : \u211d):\u2102) * Complex.I, hsub \u27e8?_, ?_\u27e9, ?_\u27e9\n        \u00b7 rw [Metric.mem_ball, dist_zero_right, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos he2]\n          linarith\n        \u00b7 exact Set.mem_compl_singleton_iff.mpr (mul_ne_zero (Complex.ofReal_ne_zero.mpr he2.ne') Complex.I_ne_zero)\n        \u00b7 simpa [hg] using hline (\u03b5/2)\n      have hz := gan.eqOn_zero_of_preconnected_of_frequently_eq_zero isPreconnected_univ (Set.mem_univ 0) hfreq (Set.mem_univ w)\n      have h2 : h w + h (-w) = 0 := by simpa [hg] using hz\n      linear_combination h2\n  have hk := odd (fun z => h1 z - h2 z) (hd1.sub hd2) (fun y => by have := hline y; show h1 _ - h2 _ + (h1 _ - h2 _) = 0; linear_combination this)\n  have e1 := hk ((a:\u2102) + (y:\u2102) * Complex.I)\n  have e2 := hk ((a:\u2102) - (y:\u2102) * Complex.I)\n  linear_combination e1 + e2"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 7.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-line-rigidity-k5b.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_line_rigidity_k5b",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-line-rigidity-k5b\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-line-rigidity-k5b.lean\n  THEOREMS msl_rh_ns_line_rigidity_k5b\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T13:58:52Z"
+}

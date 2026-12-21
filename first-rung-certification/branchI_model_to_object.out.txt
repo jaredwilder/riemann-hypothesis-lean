@@ -1,0 +1,12 @@
+   M1: for zeta an off-line zero forces a reflection quadruple (functional equation +
+       conjugation). the MODEL's shape is the OBJECT's shape. no freedom there.
+
+   M2: how tightly is the count pinned? N(T) = smooth(T) + S(T); S(T) measured directly.
+      T        true N(T)   smooth(T)          S(T) = N - smooth
+      10       0           0.023719898        -0.023719898
+      30       3           3.564877444        -0.56487744
+      50       10          9.422914422        0.57708558
+      100      29          29.0024099         -0.0024099023
+      200      79          79.19328035        -0.19328035
+      400      202         201.638631         0.36136901
+      800      491         490.6564772        0.34352283

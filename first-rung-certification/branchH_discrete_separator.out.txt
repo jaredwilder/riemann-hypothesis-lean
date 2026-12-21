@@ -1,0 +1,11 @@
+   DISCRETE separator: zeros inside a reflection-closed disc about height 4
+      off-line d    true zeros there   counted     integer?   separates?
+      0             2                  1.0         yes        n/a
+      0.001         4                  2.0         yes        YES
+      0.01          4                  2.0         yes        YES
+      0.1           4                  2.0         yes        YES
+
+   READING: an integer count that CHANGES when the pair leaves the line is a DISCRETE
+   separator that never reads the real part -- the escape's instance.
+
+DONE

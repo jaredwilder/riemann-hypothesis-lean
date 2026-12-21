@@ -1,0 +1,8 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1507:0: info: 'landau_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1508:0: info: 'zetaHyp1_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1509:0: info: 'zetaHyp3b_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1510:0: info: 'zetaHyp3_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1511:0: info: 'zeta_zero_free_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-isolated-stripper-closing-k25",
+ "spec": {
+  "id": "rh-ns-isolated-stripper-closing-k25",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (S L M legal W : \u211d), 0 < S \u2192 0 \u2264 L \u2192 0 \u2264 M \u2192 0 \u2264 legal \u2192 legal \u2264 2 * Real.pi * (1 + L) * S * M \u2192 W = legal - 2 * S ^ 2 \u2192 Real.pi * (1 + L) * M < S \u2192 W < 0",
+  "proof": "by\n  intro S L M legal W hS hL hM h0 hG hW hcond\n  have h1 : 2 * Real.pi * (1 + L) * S * M < 2 * S ^ 2 := by nlinarith [hcond, hS]\n  rw [hW]\n  linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 46.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-isolated-stripper-closing-k25.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 35.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_isolated_stripper_closing_k25",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-isolated-stripper-closing-k25\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-isolated-stripper-closing-k25.lean\n  THEOREMS msl_rh_ns_isolated_stripper_closing_k25\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T14:24:13Z"
+}

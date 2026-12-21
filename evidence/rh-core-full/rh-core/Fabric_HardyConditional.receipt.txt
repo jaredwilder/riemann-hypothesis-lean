@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:349:0: info: 'hardy_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:350:0: info: 'one_signed_of_not_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:351:0: info: 'hardy_of_no_one_signed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

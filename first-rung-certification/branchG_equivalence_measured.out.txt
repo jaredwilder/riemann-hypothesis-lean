@@ -1,0 +1,16 @@
+   200 zero ordinates in 18.7s
+
+   lambda_n from the first J zeros; the TRUNCATION is the error term, reported
+      n     J=50            J=100           J=200           drift J100->J200
+      1     0.018541944     0.019984852     0.02103486      0.00105001
+      2     0.074130738     0.079902325     0.084102344     0.00420002
+      3     0.16665541      0.17964131      0.18909131      0.00945
+      5     0.46170165      0.49777209      0.52402169      0.0262496
+      10    1.8240132       1.9682668       2.0732576       0.104991
+      20    6.9485811       7.5251447       7.9449877       0.419843
+      40    23.204323       25.503376       27.180824       1.67745
+
+   READING: positive at every n tested is CONSISTENT with the target and proves nothing;
+   the drift column is the honest size of what truncation hides.
+
+DONE

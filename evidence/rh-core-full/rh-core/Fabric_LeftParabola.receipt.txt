@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1029:0: info: 'strip_zero_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1030:0: info: 'zeta_ne_zero_left_parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

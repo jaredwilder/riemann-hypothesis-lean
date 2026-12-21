@@ -1,0 +1,17 @@
+   margin at MIDPOINTS between consecutive zeros (the instrument picks its own T)
+      j    midpoint T     N(T)            frac        dist to half-int
+      1    17.578382      0.98012305601   0.980123    0.480123
+      2    23.016449      1.98591665288   0.985917    0.485917
+      3    27.717867      3.01004691168   0.0100469   0.489953
+      4    31.679969      3.99757712338   0.997577    0.497577
+      5    35.26062       4.97054973512   0.97055     0.47055
+      6    39.252449      6.04179634892   0.0417963   0.458204
+      7    42.122896      6.96157581759   0.961576    0.461576
+      8    45.666112      8.01324907476   0.0132491   0.486751
+
+   also the WORST case: T just after a zero (T = g + 1%% of the gap)
+      worst margin just after a zero: 0.41154 at T=43.373854 (frac 0.91154)
+      worst margin at midpoints:      0.458204 at T=39.252449
+   6.6s
+
+DONE

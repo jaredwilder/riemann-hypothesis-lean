@@ -1,0 +1,25 @@
+   ARM 1: MARGIN pushed (n=6, 50 digits fixed)
+      s              real/complex   chain len   separates?
+      1e-8            3/1            7           yes
+      1e-12           3/1            7           yes
+      1e-16           3/1            7           yes
+      1e-24           3/3            7           NO
+      1e-40           1/1            7           NO
+
+   ARM 2: SIZE pushed (s=1e-8, 50 digits fixed)
+      n              real/complex   chain len   separates?
+      6              3/1            7           yes
+      10             3/1            11          yes
+      16             5/3            17          yes
+      24             6/4            25          yes
+      32             8/6            33          yes
+
+   ARM 3: PRECISION pushed DOWN (n=16, s=1e-8)
+      digits         real/complex   chain len   separates?
+      50             5/3            17          yes
+      30             5/3            17          yes
+      20             5/5            17          NO
+      15             5/5            17          NO
+      10             1/1            17          NO
+
+DONE

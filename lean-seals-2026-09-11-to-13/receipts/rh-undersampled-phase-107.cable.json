@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-undersampled-phase-107",
+ "spec": {
+  "id": "rh-undersampled-phase-107",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(acc truth : Real)",
+   "(hacc : |acc| \u2264 Real.pi)",
+   "(hbig : 2 * Real.pi < |truth|)"
+  ],
+  "conclusion": "acc \u2260 truth",
+  "proof": "by\n  intro h\n  rw [h] at hacc\n  have : (0:Real) < Real.pi := Real.pi_pos\n  linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 53.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-undersampled-phase-107.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 42.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_undersampled_phase_107",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-undersampled-phase-107\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-undersampled-phase-107.lean\n  THEOREMS msl_rh_undersampled_phase_107\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T12:27:40Z"
+}

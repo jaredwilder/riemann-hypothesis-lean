@@ -1,0 +1,13 @@
+   two sets: do they agree BELOW the verified height and differ ABOVE?
+      region            count in A     count in B     agree?
+      below T (0.5,10.5) 10.000002      10.0           YES
+      above T (10.5,20.5) 3.9999994      6.0000013      NO -- differ
+      GLOBAL (all)       28.00002       32.000026      NO -- differ
+
+      A has every zero on the line.  B has 2 off-line quadruples above T.
+
+   READING: agreement below T and on the GLOBAL count, with B violating the line above T,
+   is an explicit two-set witness that the wall holds -- no amount of verification below T,
+   even with the global count known, distinguishes A from B.
+
+DONE

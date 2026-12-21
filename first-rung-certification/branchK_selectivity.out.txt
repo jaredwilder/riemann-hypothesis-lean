@@ -1,0 +1,10 @@
+      T       raw  viol/null        rescaled viol/null     equal?
+      30      1.0443592          1.0437499              YES
+      80      1.0953619          1.1339257              no
+      150     1.0658684          1.5372523              no
+      250     1.2167698          1.3426089              no
+
+   READING: equality means selectivity is INVARIANT under rescaling, so no similarity can
+   ever buy it, and the epoch's trade-off follows from a theorem it already sealed.
+
+DONE

@@ -1,0 +1,2 @@
+f.lean:25:0: info: 'rh_strip_window_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel: lean_daemon (Mathlib 919544d4, Lean v4.31.0-rc1), 2026-10-26, 204.9 s incl. queue

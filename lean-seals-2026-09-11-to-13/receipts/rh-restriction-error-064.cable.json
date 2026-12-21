@@ -1,0 +1,67 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-restriction-error-064",
+ "spec": {
+  "id": "rh-restriction-error-064",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(A B M eps R : Real)",
+   "(heps : 0 < eps)",
+   "(hR : 0 <= R)",
+   "(hA : 0 <= A)",
+   "(hB : 0 <= B)",
+   "(hM : A + B = M)",
+   "(hMpos : 0 < M)",
+   "(hlight : B <= eps * M)",
+   "(hrange : A <= R * M)"
+  ],
+  "conclusion": "A <= M * R \u2227 B <= eps * M",
+  "proof": "by\n  exact \u27e8by nlinarith [hrange], hlight\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 53.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-restriction-error-064.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 42.1,
+  "declarations": [
+   {
+    "declaration": "msl_rh_restriction_error_064",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-restriction-error-064\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-restriction-error-064.lean\n  THEOREMS msl_rh_restriction_error_064\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T07:43:08Z"
+}

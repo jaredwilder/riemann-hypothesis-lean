@@ -1,0 +1,23 @@
+   campaign strip width d = 4T/NP with NP = budget/2 evaluations per edge
+   classical zero-free width ~ c/log(T) with c about 1/10 for illustration
+      budget(s)   T        NP         d_campaign     c/log T      campaign narrower?
+      60          16       218658     2.927e-04      3.607e-02    yes
+      60          100      218658     1.829e-03      2.171e-02    yes
+      60          1000     218658     1.829e-02      1.448e-02    no
+      60          10000    218658     1.829e-01      1.086e-02    no
+
+      600         16       2186588    2.927e-05      3.607e-02    yes
+      600         100      2186588    1.829e-04      2.171e-02    yes
+      600         1000     2186588    1.829e-03      1.448e-02    yes
+      600         10000    2186588    1.829e-02      1.086e-02    no
+
+      6000        16       21865889   2.927e-06      3.607e-02    yes
+      6000        100      21865889   1.829e-05      2.171e-02    yes
+      6000        1000     21865889   1.829e-04      1.448e-02    yes
+      6000        10000    21865889   1.829e-03      1.086e-02    yes
+
+   READING: the campaign's strip narrows with budget and WIDENS with height, while the
+   classical region narrows with height -- so the campaign wins only at small heights and
+   loses at every large one, at any fixed budget.
+
+DONE

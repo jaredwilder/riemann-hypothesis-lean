@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "56c5dbb7c48f19c4f5791c16dc151fc579826db9c0fe880ac8c9433a5e301f3b",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-disk-3-2/box-receipts/live.T_zeta_reflect_zero.1793143725.json"
+}

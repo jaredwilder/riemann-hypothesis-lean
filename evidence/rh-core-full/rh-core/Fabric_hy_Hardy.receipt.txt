@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:2492:0: info: 'hy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2493:0: info: 'hy_hardy_limit_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2494:0: info: 'hy_full_shot_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

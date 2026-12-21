@@ -1,0 +1,61 @@
+ERRORS
+f.lean:75:115: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b + c - d ≥ 1
+  a ≥ 1
+where
+ a := ↑k
+ b := ↑(k + 1) * ↑(2 * k * (2 * k - 1))
+ c := ↑(4 * k) * ↑(k + 1)
+ d := ↑k * ↑((2 * k + 1) * (2 * k + 2))
+f.lean:147:147: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  a ≥ 1
+where
+ a := ↑m
+ b := ↑(m - 1) * ↑(m + 2)
+ c := ↑m * ↑(m + 1)
+f.lean:162:2: error: Expected type must not contain free variables
+  localOK = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:165:2: error: Expected type must not contain free variables
+  ¬check = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:167:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:170:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  7
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:1580:44: error: unexpected token '\'; expected ':=', 'where' or '|'
+f.lean:1580:22: error: Function expected at
+  u2227
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  IsExactlyN
+
+Hint: The identifier `u2227` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:1586:42: error: unexpected token '\'; expected ':=', 'where' or '|'
+f.lean:1689:0: info: 'compose_cable_core_244_r55_campaign_summary' depends on axioms: [propext]

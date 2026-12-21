@@ -1,0 +1,96 @@
+ERRORS
+f.lean:141:4: error: linarith failed to find a contradiction
+t : ℝ
+ht : 2 ≤ t
+ht0 : 0 < t
+h0 : (t - 1) * Real.log 2 - Real.log (t + 2) - 2 * √t * Real.log t ≤ Chebyshev.theta t
+hp : 1 ≤ t ^ (3 / 4)
+hl2 : Real.log 2 < 1
+a1 : Real.log 2 ≤ t ^ (3 / 4)
+a2 : Real.log (t + 2) ≤ 3 * t ^ (3 / 4)
+h : Real.log t ≤ 4 * t ^ (1 / 4)
+hs : √t = t ^ (1 / 2)
+hadd : t ^ (1 / 2) * t ^ (1 / 4) = t ^ (3 / 4)
+hsq : 0 ≤ √t
+hdiv : t ^ (1 / 4) / (1 / 4) = 4 * t ^ (1 / 4)
+this : t ^ (1 / 2) * Real.log t ≤ t ^ (1 / 2) * (4 * t ^ (1 / 4))
+a✝ : 8 * t ^ (3 / 4) < 2 * √t * Real.log t
+⊢ False
+failed
+f.lean:203:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun t => 1 / t) t
+in the target expression
+  g t ≤ (-fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) t
+
+b : ℝ
+hb : 2 ≤ b
+hS : ∀ (t : ℝ), (∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) = Chebyshev.theta t
+hb0 : 0 < b
+h1 : 0 ≤ 1 / b * Chebyshev.theta b
+h2 : 1 / 2 * Chebyshev.theta 2 ≤ 7
+hderiv : ∀ (t : ℝ), t ≠ 0 → deriv (fun t => 1 / t) t = -(t ^ 2)⁻¹
+hint : MeasureTheory.IntegrableOn (deriv fun t => 1 / t) (Set.Icc 2 b) MeasureTheory.volume
+hgI :
+  MeasureTheory.IntegrableOn
+    (fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) (Set.Ioc 2 b)
+    MeasureTheory.volume
+g : ℝ → ℝ := fun t => Real.log 2 * t⁻¹ - 12 * t ^ (-5 / 4)
+hgdef : g = fun t => Real.log 2 * t⁻¹ - 12 * t ^ (-5 / 4)
+hgc : ContinuousOn g (Set.Icc 2 b)
+hgI2 : MeasureTheory.IntegrableOn g (Set.Ioc 2 b) MeasureTheory.volume
+t : ℝ
+ht : t ∈ Set.Ioc 2 b
+ht2 : 2 ≤ t
+ht0 : 0 < t
+⊢ g t ≤ (-fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) t
+f.lean:236:42: error: failed to synthesize instance of type class
+  LocallyFiniteOrder ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+f.lean:236:29: error: unsolved goals
+b : ℝ
+hb : 2 ≤ b
+hS : ∀ (t : ℝ), (∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) = Chebyshev.theta t
+hb0 : 0 < b
+h1 : 0 ≤ 1 / b * Chebyshev.theta b
+h2 : 1 / 2 * Chebyshev.theta 2 ≤ 7
+hderiv : ∀ (t : ℝ), t ≠ 0 → deriv (fun t => 1 / t) t = -(t ^ 2)⁻¹
+hint : MeasureTheory.IntegrableOn (deriv fun t => 1 / t) (Set.Icc 2 b) MeasureTheory.volume
+hgI :
+  MeasureTheory.IntegrableOn
+    (fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) (Set.Ioc 2 b)
+    MeasureTheory.volume
+g : ℝ → ℝ := fun t => Real.log 2 * t⁻¹ - 12 * t ^ (-5 / 4)
+hgdef : g = fun t => Real.log 2 * t⁻¹ - 12 * t ^ (-5 / 4)
+hgc : ContinuousOn g (Set.Icc 2 b)
+hgI2 : MeasureTheory.IntegrableOn g (Set.Ioc 2 b) MeasureTheory.volume
+hmono :
+  ∫ (t : ℝ) in Set.Ioc 2 b, g t ≤
+    ∫ (t : ℝ) in Set.Ioc 2 b, -(deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0)
+hii : IntervalIntegrable (fun t => Real.log 2 * t⁻¹) MeasureTheory.volume 2 b
+hir : IntervalIntegrable (fun t => 12 * t ^ (-5 / 4)) MeasureTheory.volume 2 b
+⊢ ¬?m.1184 = -1
+f.lean:236:61: error: unsolved goals
+b : ℝ
+hb : 2 ≤ b
+hS : ∀ (t : ℝ), (∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) = Chebyshev.theta t
+hb0 : 0 < b
+h1 : 0 ≤ 1 / b * Chebyshev.theta b
+h2 : 1 / 2 * Chebyshev.theta 2 ≤ 7
+hderiv : ∀ (t : ℝ), t ≠ 0 → deriv (fun t => 1 / t) t = -(t ^ 2)⁻¹
+hint : MeasureTheory.IntegrableOn (deriv fun t => 1 / t) (Set.Icc 2 b) MeasureTheory.volume
+hgI :
+  MeasureTheory.IntegrableOn
+    (fun t => deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0) (Set.Ioc 2 b)
+    MeasureTheory.volume
+g : ℝ → ℝ := fun t => Real.log 2 * t⁻¹ - 12 * t ^ (-5 / 4)
+hgdef : g = fun t => Real.log 2 * t⁻¹ - 12 * t ^ (-5 / 4)
+hgc : ContinuousOn g (Set.Icc 2 b)
+hgI2 : MeasureTheory.IntegrableOn g (Set.Ioc 2 b) MeasureTheory.volume
+hmono :
+  ∫ (t : ℝ) in Set.Ioc 2 b, g t ≤
+    ∫ (t : ℝ) in Set.Ioc 2 b, -(deriv (fun t => 1 / t) t * ∑ k ∈ Icc 0 ⌊t⌋₊, if Nat.Prime k then Real.log ↑k else 0)
+hii : IntervalIntegrable (fun t => Real.log 2 * t⁻¹) MeasureTheory.volume 2 b
+hir : IntervalIntegrable (fun t => 12 * t ^ (-5 / 4)) MeasureTheory.volume 2 b
+⊢ 0 < ?m.1193
+f.lean:251:0: info: 'RM18_mertens_first_lower' depends on axioms: [propext, sorryAx, choice, Quot.sound]

@@ -1,0 +1,13 @@
+   normalizer = same roots, pair replaced by TWO REAL roots at the local spacing (SA14)
+   the quantity: ratio = |D(pair at im)| / |D(real neighbour)|   -- floor is the minimum
+      im         min ratio            max ratio            #draws
+      0.3        4.4566383e-6         2.1896381e+8         150
+      0.1        6.71221e-10          10735542.0           150
+      0.03       5.7506557e-12        863948.74            150
+      0.01       4.5814622e-13        95031.874            150
+      0.003      3.959291e-14         8543.0489            150
+
+   READING: a min ratio that stays BELOW 1 and falls with im is a usable floor; the
+   decision fires when the observed ratio drops under the all-real minimum.
+
+DONE

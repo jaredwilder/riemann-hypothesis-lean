@@ -1,0 +1,10 @@
+   spacing rule enforced: NP = 4*T/d ; T = 16, true count N = 1
+      d          NP        A(1/2+d)          time
+      0.1        600       -2.830999091e-21  0.8s
+      0.03       2000      1.213285325e-21   1.4s
+      0.01       6000      2.156951688e-21   4.0s
+
+   CONTROL at sigma = 0.45 (below the line) with the same rule: must give 1
+      NP=1200   count = 1.0
+
+DONE

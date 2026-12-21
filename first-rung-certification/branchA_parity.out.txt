@@ -1,0 +1,14 @@
+   CLAIM under test: every pair contributes POSITIVELY except a conjugate pair with itself
+      case                                   contribution        sign
+      real x complex-pair (both cross terms)  16.83862587         POSITIVE
+      conjugate pair with ITSELF             -4.0                NEGATIVE
+      two DISTINCT conjugate pairs (4 terms) 11681.30802         POSITIVE
+
+   CONSEQUENCE TEST: sign of the full discriminant vs the NUMBER of complex pairs
+      #complex pairs   discriminant sign     predicted (-1)^k
+      0                pos                   pos              MATCH
+      1                neg                   neg              MATCH
+      2                pos                   pos              MATCH
+      3                neg                   neg              MATCH
+
+DONE

@@ -1,0 +1,57 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-aggregate-blind-to-multiplicity-180",
+ "spec": {
+  "id": "rh-aggregate-blind-to-multiplicity-180",
+  "imports": "Mathlib",
+  "hypotheses": [],
+  "conclusion": "\u2203 f : Bool \u2192 \u211d, (\u2211 i \u2208 (Finset.univ : Finset Bool), (f i - 1/2)^2 = 0) \u2227 \u00ac Function.Injective f",
+  "proof": "by\n  refine \u27e8fun _ => (1:\u211d)/2, ?_, ?_\u27e9\n  \u00b7 refine Finset.sum_eq_zero ?_\n    intro i _\n    norm_num\n  \u00b7 intro hinj\n    have : (true : Bool) = false := hinj (rfl)\n    exact Bool.noConfusion this"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 60.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-aggregate-blind-to-multiplicity-180.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 50.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_aggregate_blind_to_multiplicity_180",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-aggregate-blind-to-multiplicity-180\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-aggregate-blind-to-multiplicity-180.lean\n  THEOREMS msl_rh_aggregate_blind_to_multiplicity_180\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T20:08:51Z"
+}

@@ -1,0 +1,12 @@
+   ANALYTIC evaluation (pi*cot(pi z)): ONE call per sample, no sum over zeros
+      box height   true zeros   min NP   evaluations   time
+      4            2            25       100           0.0s
+      8            2            25       100           0.0s
+      16           2            25       100           0.0s
+      32           2            25       100           0.0s
+      64           2            25       100           0.0s
+
+   READING: the evaluation factor is CONSTANT here by construction. If min NP is also
+   constant, the TOTAL cost is bounded -- and K990's product argument does not bite.
+
+DONE

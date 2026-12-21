@@ -1,0 +1,53 @@
+
+branch L, round two -- the LEGAL null, and the conviction of round one.
+
+Round one measured the Littlewood functional against a null built from ONE displaced zero.
+That configuration is not a possible zeta configuration. The functional equation forces
+zeros into reflected pairs, so a zero at 1/2 + d + i*gamma is accompanied by one at
+1/2 - d + i*gamma at the SAME height. Round one's adversary was inadmissible, and its
+selectivity of 421 was measured against a world that cannot exist -- the same disease that
+killed the epoch-30 headline, one epoch later.
+
+This file runs the legal null and reports what it does to the round-one number, then tests
+the repair: move the left edge of the rectangle from a < 1/2 to a > 1/2.
+
+
+=== LEFT EDGE BELOW THE LINE (round one's rectangle):  a = 0.4,  b = 3.0,  T = 20.0
+case                                                             L(measured)      2pi*sum(beta-a)
+NULL       four on-line zeros at gamma = 5, 10, 15, 20              4.396283528      5.026548246
+NULL_REARR the same four, ordinates 3, 8, 12, 18                    5.028927248      5.026548246
+VIOLATION  one reflected pair pushed to d = 0.05 at gamma = 10      4.387824243      5.026548246
+VIOLATION  one reflected pair pushed to d = 0.20 at gamma = 10      5.025337788      5.654866776
+VIOLATION  the same d = 0.20 pair moved to gamma = 17               5.026084427      5.654866776
+  null spread                       :  6.326e-01
+  d=0.05 signal above the null      :  0.324781145
+  d=0.20 signal above the null      :  0.312732399
+  d=0.20 at the other ordinate      :  0.313479039
+  SELECTIVITY                       : 5.134e-01
+
+=== LEFT EDGE ABOVE THE LINE (the repair):  a = 0.55,  b = 3.0,  T = 20.0
+case                                                             L(measured)      2pi*sum(beta-a)
+NULL       four on-line zeros at gamma = 5, 10, 15, 20             -0.032019665      0.000000000
+NULL_REARR the same four, ordinates 3, 8, 12, 18                    0.034273926      0.000000000
+VIOLATION  one reflected pair pushed to d = 0.05 at gamma = 10             -inf      0.000000000
+VIOLATION  one reflected pair pushed to d = 0.20 at gamma = 10      0.930149145      0.942477796
+VIOLATION  the same d = 0.20 pair moved to gamma = 17               0.930206362      0.942477796
+  null spread                       :  6.629e-02
+  d=0.05 signal above the null      :  inf
+  d=0.20 signal above the null      :  0.929022015
+  d=0.20 at the other ordinate      :  0.929079231
+  SELECTIVITY                       : inf
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  selectivity with a < 1/2 : 5.134e-01
+  selectivity with a > 1/2 : inf
+  round one reported       : 4.212e+02, against an inadmissible adversary
+
+  FALSIFIER  MEASURE the selectivity of the a < 1/2 reader against the LEGAL null.
+             DEAD IF the ratio is at or below 1.5.
+  FALSIFIER_VERDICT KILLED
+
+=== REAL ZETA CONTACT:  a = 0.55,  b = 3.0,  T = 30.0
+  L((s-1)zeta, a, b, T)             :  0.007254120
+  RH predicts                       :  0.000000000
+  meaning of a nonzero value        :  2*pi*sum(beta - a) over zeros with beta > a

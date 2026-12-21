@@ -34,6 +34,15 @@ The same theorem says what the primes would do if RH were false: ψ(x) would str
 
 Proof: [RM54a_rh_master.CLEAN.lean](proof-packets/2026-10-29-night/rh-reductions/RM54a_rh_master.CLEAN.lean)
 
+### Exact certificates for the Xi function
+
+RH would force an infinite family of matrices built from the Riemann Xi function to be positive. These computations check the first of them in exact rational arithmetic, with error bounds:
+
+- **Size 17:** both 17 × 17 matrices are positive definite. [Certificate and replay](epoch46-theta-hankel-17x17)
+- **Size 18:** the first of the two 18 × 18 matrices is positive definite. The second is undecided. [Certificate and replay](epoch47-theta-hankel-18x18)
+
+These are Python computations that anyone can rerun. They have not been checked in Lean, and the error bounds behind them would benefit from an outside review.
+
 ## Theorems you can build on
 
 | Result | What it says | Source |
@@ -45,6 +54,10 @@ Proof: [RM54a_rh_master.CLEAN.lean](proof-packets/2026-10-29-night/rh-reductions
 | Robin's inequality, converse step | For every c ≥ 20, a large enough swing in the prime product breaks Robin's bound | [RM40](proof-packets/2026-10-29-night/rh-reductions/RM40_part3_large_c.CLEAN.lean) |
 | Zeta and Euler's constant | Pieces linking the Euler product to γ, including the logarithm of zeta as a Dirichlet series | [gamma-link](proof-packets/2026-10-29-night/gamma-link) |
 
+## Written papers and notes
+
+There are 44 candidate papers, on topics from zero-free regions to heat flow and prime-sum estimates. The [index](publication-ledger/publication-week-2026-11-24/PUBLICATION_INDEX.tsv) lists each one with its source file and what a referee should check. Four [manuscripts](manuscripts/2026-10-27) are the best place to start reading. These are drafts: they have not been refereed, and corrections are welcome.
+
 ## Where the work stands
 
 RH remains open, and no zero off the line has been found. On the Nicolas route, the main missing step for the second input is named `MertensExcessSign` in [RM55c](proof-packets/2026-10-29-night/rh-reductions/RM55c_mertens_excess.CLEAN.lean). It needs Mertens' third theorem with the exact constant γ, and control of the error at well-chosen points. If you work on explicit prime estimates, that is the place to push.
@@ -55,10 +68,11 @@ RH remains open, and no zero off the line has been found. On the Nicolas route, 
 |---|---|
 | [`proof-packets/`](proof-packets) | The main results, grouped by night of work. Start here. |
 | [`lean-seals-2026-09-11-to-13/`](lean-seals-2026-09-11-to-13) | Earlier theorems, sorted into `kernel-verified` and `not-verified` |
+| [`manuscripts/`](manuscripts), `epoch…/` folders | Written proofs, notes, certificates and the scripts that check them |
 | [`sealed-campaigns/`](sealed-campaigns) | The program's wider theorem bank |
 | [`evidence/`](evidence) | Working files, including attempts that did not finish |
 
-There are 5,525 Lean files in all, at the paths they have in the working repository. In `proof-packets`, a name ending in `.CLEAN.lean` marks a file recorded as accepted by the kernel.
+There are 5,525 Lean files in all, at the paths they have in the working repository. In `proof-packets`, a name ending in `.CLEAN.lean` marks a file recorded as accepted by the kernel, and the matching `.fire.log` is the saved Lean output. Some notes were written while this work was private and still say so.
 
 ## Credits
 

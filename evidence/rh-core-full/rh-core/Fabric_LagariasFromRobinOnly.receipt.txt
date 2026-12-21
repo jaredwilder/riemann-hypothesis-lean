@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:619:0: info: 'lagarias_all_from_robin_only' depends on axioms: [propext, Classical.choice, Quot.sound]

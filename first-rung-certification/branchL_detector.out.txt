@@ -1,0 +1,37 @@
+
+branch L, round forty seven -- CAN THE BRANCH BUILD A DETECTOR?
+
+BN217: every reading this epoch took on the object was taken by an instrument holding the
+object's own zero ordinates. A detector never has them.
+
+The dependency has two different causes and they must not be pooled:
+  ON the line   the ordinates are genuine SINGULARITIES of the integrand, and an unsplit rule
+                is wrong by its own sign.
+  RIGHT of it   the ordinates are only places where the integrand dips, so an unsplit rule is
+                merely worse conditioned, not wrong.
+
+This file measures the second case with the list REMOVED, which is the only configuration a
+detector is ever in.
+
+=== the squared-displacement aggregate, left edge sweeping down to the line
+     T      arm                 Q(T)
+  20.0     TOLD      -0.000000000000
+  20.0    BLIND       0.000780255841
+  30.0     TOLD      -0.000000000001
+  30.0    BLIND       0.000899837789
+
+=== the horizontal marginal, nodes offset from the line, T = 30
+    TOLD   total mass  0.000000000   worst bin -1.022e-15   D901 gate PASS
+   BLIND   total mass  0.025741245   worst bin  1.507e-10   D901 gate PASS
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  aggregate T=20.0: told -3.365e-15   blind  7.803e-04
+  aggregate T=30.0: told -1.056e-12   blind  8.998e-04
+  marginal total mass: told  9.137e-14   blind  2.574e-02
+
+  FALSIFIER  MEASURE the blind readings against the smallest planted signal this
+             epoch resolved, two ten-thousandths of a zero.
+             DEAD IF a blind reading exceeds that, since the instrument would then
+             be unable to see the smallest violation it was built to see.
+  worst blind reading :  2.574e-02   threshold : 2.0e-04
+  FALSIFIER_VERDICT KILLED

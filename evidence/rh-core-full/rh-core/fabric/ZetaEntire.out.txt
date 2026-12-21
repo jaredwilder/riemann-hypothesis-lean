@@ -1,0 +1,8 @@
+CLEAN
+f.lean:107:32: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+f.lean:534:0: info: 'gz_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:535:0: info: 'gz_logderiv' depends on axioms: [propext, Classical.choice, Quot.sound]

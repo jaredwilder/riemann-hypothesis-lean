@@ -1,0 +1,139 @@
+ERRORS
+f.lean:2113:28: error: unsolved goals
+θ C : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hC : 0 ≤ C
+hψ : ∀ (x : ℝ), 2 ≤ x → ∑ n ∈ range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n - x ≤ C * x ^ θ
+hθ' : θ - 1 ≤ 0
+αr : ℕ → ℝ
+hαr : αr = fun n => C * ↑(n + 1) ^ (θ - 1) + 1 - ArithmeticFunction.vonMangoldt (n + 1)
+cr : ℕ → ℝ
+hcrdef : cr = fun n => ∑ j ∈ range n, αr j
+α : ℕ → ℂ
+hαdef : α = fun n => ↑(αr n)
+hcr0 : cr 0 = 0
+hΛsum :
+  ∀ (n : ℕ),
+    ∑ j ∈ range n, ArithmeticFunction.vonMangoldt (j + 1) = ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hcr :
+  ∀ (n : ℕ), cr n = C * ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1) + ↑n - ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hψnn : ∀ (n : ℕ), 0 ≤ ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hpowle : ∀ (j : ℕ), ↑(j + 1) ^ (θ - 1) ≤ 1
+hsumlow : ∀ (n : ℕ), 1 ≤ n → ↑n ^ θ ≤ ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1)
+hcr_nn : ∀ (n : ℕ), 0 ≤ cr n
+hcr_le : ∀ (n : ℕ), cr n ≤ (C + 1) * ↑n
+hc_cast : ∀ (n : ℕ), ∑ j ∈ range n, α j = ↑(cr n)
+hK : ∀ (n : ℕ), ‖∑ j ∈ range n, α j‖ ≤ (C + 1) * (↑n + 1)
+hαexp : ∀ (n : ℕ), α n = ↑C * ↑(n + 1) ^ (↑θ - 1) + 1 - ↑(ArithmeticFunction.vonMangoldt (n + 1))
+hnorm1 : ∀ (n : ℕ) (w : ℂ), ‖↑(n + 1) ^ (-w)‖ = ↑(n + 1) ^ (-w.re)
+hP1 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (-w)) (riemannZeta w)
+hP2 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (↑θ - 1) * ↑(n + 1) ^ (-w)) (riemannZeta (w + 1 - ↑θ))
+hP3 :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => ↑(ArithmeticFunction.vonMangoldt (n + 1)) * ↑(n + 1) ^ (-w))
+        (-deriv riemannZeta w / riemannZeta w)
+hS :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => α n * ↑(n + 1) ^ (-w))
+        (↑C * riemannZeta (w + 1 - ↑θ) + riemannZeta w - -deriv riemannZeta w / riemannZeta w)
+zl :
+  ∀ (w : ℂ),
+    w ≠ 1 → riemannZeta w ≠ 0 → riemannZeta w + deriv riemannZeta w / riemannZeta w = dslope gz 1 w + deriv gz w / gz w
+ER : ℂ → ℂ
+hERdef : ER = fun w => ∑' (k : ℕ), ↑(cr (k + 1)) * EM.emD (↑k + 1) (w + 1)
+hER : DifferentiableOn ℂ ER {w | 0 < w.re}
+shift : ∀ (f : ℕ → ℂ), f 0 = 0 → ∑' (n : ℕ), f n = ∑' (n : ℕ), f (n + 1)
+Φ : ℂ → ℂ
+hΦdef :
+  Φ = fun s => (↑C * riemannZeta (s - ↑θ) + dslope gz 1 (s - 1) + deriv gz (s - 1) / gz (s - 1)) / (s - 1) - ER (s - 1)
+hDsum : ∀ (s : ℂ), 2 < s.re → Summable fun n => ↑(cr n) * ↑(n + 1) ^ (-s)
+s : ℂ
+hs : 3 < s.re
+hw : 1 < 0
+e : s - 1 = 0
+⊢ False
+f.lean:2154:70: error: Type mismatch
+  DifferentiableAt.comp s ?m.3330 h1
+has type
+  DifferentiableAt ℂ (?m.3329 ∘ fun s => s - 1) s
+but is expected to have type
+  DifferentiableAt ℂ (fun s => deriv gz (s - 1)) s
+f.lean:2245:40: error: unsolved goals
+θ C : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hC : 0 ≤ C
+hψ : ∀ (x : ℝ), 2 ≤ x → ∑ n ∈ range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n - x ≤ C * x ^ θ
+hθ' : θ - 1 ≤ 0
+αr : ℕ → ℝ
+hαr : αr = fun n => C * ↑(n + 1) ^ (θ - 1) + 1 - ArithmeticFunction.vonMangoldt (n + 1)
+cr : ℕ → ℝ
+hcrdef : cr = fun n => ∑ j ∈ range n, αr j
+α : ℕ → ℂ
+hαdef : α = fun n => ↑(αr n)
+hcr0 : cr 0 = 0
+hΛsum :
+  ∀ (n : ℕ),
+    ∑ j ∈ range n, ArithmeticFunction.vonMangoldt (j + 1) = ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hcr :
+  ∀ (n : ℕ), cr n = C * ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1) + ↑n - ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hψnn : ∀ (n : ℕ), 0 ≤ ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hpowle : ∀ (j : ℕ), ↑(j + 1) ^ (θ - 1) ≤ 1
+hsumlow : ∀ (n : ℕ), 1 ≤ n → ↑n ^ θ ≤ ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1)
+hcr_nn : ∀ (n : ℕ), 0 ≤ cr n
+hcr_le : ∀ (n : ℕ), cr n ≤ (C + 1) * ↑n
+hc_cast : ∀ (n : ℕ), ∑ j ∈ range n, α j = ↑(cr n)
+hK : ∀ (n : ℕ), ‖∑ j ∈ range n, α j‖ ≤ (C + 1) * (↑n + 1)
+hαexp : ∀ (n : ℕ), α n = ↑C * ↑(n + 1) ^ (↑θ - 1) + 1 - ↑(ArithmeticFunction.vonMangoldt (n + 1))
+hnorm1 : ∀ (n : ℕ) (w : ℂ), ‖↑(n + 1) ^ (-w)‖ = ↑(n + 1) ^ (-w.re)
+hP1 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (-w)) (riemannZeta w)
+hP2 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (↑θ - 1) * ↑(n + 1) ^ (-w)) (riemannZeta (w + 1 - ↑θ))
+hP3 :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => ↑(ArithmeticFunction.vonMangoldt (n + 1)) * ↑(n + 1) ^ (-w))
+        (-deriv riemannZeta w / riemannZeta w)
+hS :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => α n * ↑(n + 1) ^ (-w))
+        (↑C * riemannZeta (w + 1 - ↑θ) + riemannZeta w - -deriv riemannZeta w / riemannZeta w)
+zl :
+  ∀ (w : ℂ),
+    w ≠ 1 → riemannZeta w ≠ 0 → riemannZeta w + deriv riemannZeta w / riemannZeta w = dslope gz 1 w + deriv gz w / gz w
+ER : ℂ → ℂ
+hERdef : ER = fun w => ∑' (k : ℕ), ↑(cr (k + 1)) * EM.emD (↑k + 1) (w + 1)
+hER : DifferentiableOn ℂ ER {w | 0 < w.re}
+shift : ∀ (f : ℕ → ℂ), f 0 = 0 → ∑' (n : ℕ), f n = ∑' (n : ℕ), f (n + 1)
+Φ : ℂ → ℂ
+hΦdef :
+  Φ = fun s => (↑C * riemannZeta (s - ↑θ) + dslope gz 1 (s - 1) + deriv gz (s - 1) / gz (s - 1)) / (s - 1) - ER (s - 1)
+hDsum : ∀ (s : ℂ), 2 < s.re → Summable fun n => ↑(cr n) * ↑(n + 1) ^ (-s)
+hagree : ∀ (s : ℂ), 3 < s.re → HasSum (fun n => ↑(cr n) * ↑(n + 1) ^ (-s)) (Φ s)
+hgzd : ∀ (z : ℂ), DifferentiableAt ℂ gz z
+hdsl : ∀ (z : ℂ), DifferentiableAt ℂ (dslope gz 1) z
+hdgz : ∀ (z : ℂ), DifferentiableAt ℂ (deriv gz) z
+hreop : ∀ (a : ℝ), IsOpen {w | a < w.re}
+hΦat : ∀ (s : ℂ), 0 < (s - 1).re → gz (s - 1) ≠ 0 → s - ↑θ ≠ 1 → s - 1 ≠ 0 → DifferentiableAt ℂ Φ s
+hgz_ne : ∀ (w : ℂ), (w ≠ 1 → riemannZeta w ≠ 0) → gz w ≠ 0
+hΦ : ∀ (a : ℝ), θ + 1 < a → ∃ η > 0, DifferentiableOn ℂ Φ {s | a - η < s.re ∧ |s.im| < η}
+h3 : Summable fun n => cr n * ↑(n + 1) ^ (-3)
+hconv : ∀ (σ : ℝ), θ + 1 < σ → Summable fun n => cr n * ↑(n + 1) ^ (-σ)
+hnormD : ∀ (n : ℕ) (s : ℂ), ‖↑(cr n) * ↑(n + 1) ^ (-s)‖ = cr n * ↑(n + 1) ^ (-s.re)
+Dz : ℂ → ℂ
+hDzdef : Dz = fun s => ∑' (n : ℕ), ↑(cr n) * ↑(n + 1) ^ (-s)
+hDd : DifferentiableOn ℂ Dz {s | θ + 1 < s.re}
+Kf : ℂ → ℂ
+hKdef : Kf = fun w => w * Dz (w + 1) + w * ER w - ↑C * riemannZeta (w + 1 - ↑θ) - dslope gz 1 w
+hKd : ∀ (w : ℂ), θ < w.re → DifferentiableAt ℂ Kf w
+hUo : IsOpen {w | θ < w.re}
+hUc : IsPreconnected {w | θ < w.re}
+hA1 : AnalyticOnNhd ℂ (deriv gz) {w | θ < w.re}
+hA2 : AnalyticOnNhd ℂ (fun w => Kf w * gz w) {w | θ < w.re}
+h3U : ↑3 ∈ {w | θ < w.re}
+⊢ 2 < 3
+f.lean:2247:64: error: No goals to be solved
+f.lean:2283:0: info: 'RM10_T_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

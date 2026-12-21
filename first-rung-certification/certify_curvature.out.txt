@@ -1,0 +1,18 @@
+   pi in [3.141592653589793, 3.141592653589793]  width 3.000e-40
+
+   certified lower bound on the mode, then on the curvature
+      m    U (rational)    4*pi*U*e^{4U} <= ?   m+1    u_m > U   need u >= (m-1)/(4(m+1))   VERDICT
+       2   1/12            1.461482             3      yes       1/12                       CERTIFIED
+       4   3/20            3.434613             5      yes       3/20                       CERTIFIED
+       6   5/28            4.583869             7      yes       5/28                       CERTIFIED
+       8   7/36            5.318510             9      yes       7/36                       CERTIFIED
+      10   9/44            5.825478             11     yes       9/44                       CERTIFIED
+      12   11/52           6.195540             13     yes       11/52                      CERTIFIED
+      16   15/68           6.698742             17     yes       15/68                      CERTIFIED
+      24   23/100          7.252515             25     yes       23/100                     CERTIFIED
+
+   >>> at every index tested the stationarity left side at the threshold is STRICTLY
+   >>> below m+1, so the true mode EXCEEDS the threshold, so (m+1)(4u+1) >= 2m,
+   >>> so the curvature requirement holds -- in exact rational arithmetic.
+
+DONE

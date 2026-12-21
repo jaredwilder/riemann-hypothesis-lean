@@ -1,0 +1,4 @@
+CLEAN
+f.lean:959:0: info: 'zetaHyp3b_of_landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:960:0: info: 'zetaHyp3_of_landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:961:0: info: 'zeta_zero_free_region_of_landau' depends on axioms: [propext, Classical.choice, Quot.sound]

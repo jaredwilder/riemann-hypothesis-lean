@@ -1,0 +1,10 @@
+   REAL zeta zeros as the background. window of 20 zeros centred near T.
+      T        #zeros   |ref det|          |gap|              relative
+      30       40       4.1049887          0.0011426866       0.000278365
+      80       40       3.7033998          0.42486662         0.114723
+      150      40       5.5222153          0.18403474         0.0333263
+      250      40       5.0929001          0.38653449         0.0758967
+
+   compare synthetic: |gap| 0.28755 0.28834 0.33577 0.34364 across T=25..200
+
+DONE

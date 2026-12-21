@@ -1,0 +1,15 @@
+   CONTROL FIRST: all-real reference |D| = 1.5728001e+22
+
+   |D| / |D_allreal| as pairs approach the axis   (thresholdless = falls smoothly to 0)
+      im         1 pair ratio         2 pairs ratio        4 pairs ratio
+      1.0        0.81242244           0.0051692953         3.6505483e-6
+      0.3        0.009529958          2.101837e-7          4.4360104e-15
+      0.1        0.00084095216        1.131847e-9          9.2972342e-20
+      0.03       7.3666817e-5         8.250117e-12         4.7125989e-24
+      0.01       8.1657005e-6         1.0089977e-13        7.0189284e-28
+      0.001      8.1632897e-8         1.0078224e-17        6.9988864e-36
+
+   READING: a ratio falling smoothly toward 0 for BOTH odd and even pair counts is a
+   thresholdless, parity-free witness -- the shape K856's seal leaves open.
+
+DONE

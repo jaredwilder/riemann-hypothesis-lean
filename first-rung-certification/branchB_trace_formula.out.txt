@@ -1,0 +1,13 @@
+   modulated test function: c centres on the ordinates, s controls the transform width
+      c       s      zero side        prime side       ratio |prime|/|zero|
+      14.13   1.00   1.999978e+00     1.355536e+00     6.7778e-01
+      25.00   1.00   2.000616e+00     8.994312e-01     4.4958e-01
+      50.00   1.00   2.247243e+00     5.924868e-01     2.6365e-01
+      14.13   0.50   1.999911e+00     1.676932e+00     8.3850e-01
+      25.00   0.50   1.999529e+00     1.448696e+00     7.2452e-01
+      50.00   2.00   3.886137e+00     5.775853e-01     1.4863e-01
+
+   READING: both sides of the same order means the modulated function decouples the two
+   scales and the trace-formula rung is buildable.
+
+DONE

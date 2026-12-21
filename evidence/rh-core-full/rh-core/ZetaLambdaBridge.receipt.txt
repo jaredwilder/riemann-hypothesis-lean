@@ -1,0 +1,4 @@
+f.lean:19:0: info: 'zeta_zero_iff_completed_zero_of_re_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:29:0: info: 'completedRiemannZeta_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:89:0: info: 'riemannHypothesis_iff_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+re-checked independently on the 36-kernel Vast pool (Mathlib 919544d4, Lean v4.31.0-rc1), 2026-10-26; verdict CLEAN

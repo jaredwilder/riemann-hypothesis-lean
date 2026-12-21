@@ -1,0 +1,20 @@
+random-cluster checks: actual relative negative floor >= Rayleigh softmax lower bound
+case=1 theta=2.320408637376e-01 bound=7.679591362624e-01 actual=9.958107709375e-01 pass=True
+case=2 theta=3.363263781217e-01 bound=6.636736218783e-01 actual=1.123211948783e+00 pass=True
+case=3 theta=3.024860462955e-01 bound=6.975139537045e-01 actual=9.947092538170e-01 pass=True
+case=4 theta=3.354904037225e-01 bound=6.645095962775e-01 actual=9.104872797003e-01 pass=True
+case=5 theta=3.254241595480e-01 bound=6.745758404520e-01 actual=1.092023613574e+00 pass=True
+
+fixed-gap asymptotic: theta -> 0
+L=10 theta=1.407086800222e+00 retained_floor_bound=0.000000000000e+00
+L=15 theta=3.904586132526e-01 retained_floor_bound=6.095413867474e-01
+L=20 theta=1.305769427375e-01 retained_floor_bound=8.694230572625e-01
+L=25 theta=4.869144608650e-02 retained_floor_bound=9.513085539135e-01
+L=30 theta=1.933526384054e-02 retained_floor_bound=9.806647361595e-01
+L=40 theta=3.350960733225e-03 retained_floor_bound=9.966490392668e-01
+
+co-maximal warning: b=a does not decay in the absolute-overlap bound
+L=10 P/S=1.129597525545e+00
+L=20 P/S=1.004722047520e+00
+L=30 P/S=1.000135192683e+00
+L=40 P/S=1.000003376067e+00

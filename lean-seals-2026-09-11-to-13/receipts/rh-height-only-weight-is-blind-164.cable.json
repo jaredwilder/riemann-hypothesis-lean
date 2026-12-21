@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-height-only-weight-is-blind-164",
+ "spec": {
+  "id": "rh-height-only-weight-is-blind-164",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(w : \u2102 \u2192 \u211d)",
+   "(hw : \u2200 z z' : \u2102, z.im = z'.im \u2192 w z = w z')",
+   "(d t : \u211d)"
+  ],
+  "conclusion": "w (Complex.mk (1/2+d) t) + w (Complex.mk (1/2+d) (-t)) + w (Complex.mk (1/2-d) t) + w (Complex.mk (1/2-d) (-t)) = w (Complex.mk (1/2) t) + w (Complex.mk (1/2) (-t)) + w (Complex.mk (1/2) t) + w (Complex.mk (1/2) (-t))",
+  "proof": "by\n  have h1 : w (Complex.mk (1/2+d) t) = w (Complex.mk (1/2) t) := hw _ _ rfl\n  have h2 : w (Complex.mk (1/2-d) t) = w (Complex.mk (1/2) t) := hw _ _ rfl\n  have h3 : w (Complex.mk (1/2+d) (-t)) = w (Complex.mk (1/2) (-t)) := hw _ _ rfl\n  have h4 : w (Complex.mk (1/2-d) (-t)) = w (Complex.mk (1/2) (-t)) := hw _ _ rfl\n  rw [h1, h2, h3, h4]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 15.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-height-only-weight-is-blind-164.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 10.7,
+  "declarations": [
+   {
+    "declaration": "msl_rh_height_only_weight_is_blind_164",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-height-only-weight-is-blind-164\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-height-only-weight-is-blind-164.lean\n  THEOREMS msl_rh_height_only_weight_is_blind_164\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T17:42:33Z"
+}

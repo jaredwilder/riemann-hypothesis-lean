@@ -1,0 +1,9 @@
+ERRORS
+f.lean:216:10: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+f.lean:887:5: error: linarith failed to find a contradiction
+θ C : ℝ
+hθ : θ < 1
+hψ : ∀ (x : ℝ), 2 ≤ x → ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n - x ≤ C * x ^ θ
+⊢ False
+failed
+f.lean:889:0: info: 'compose_landau_oscillation_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

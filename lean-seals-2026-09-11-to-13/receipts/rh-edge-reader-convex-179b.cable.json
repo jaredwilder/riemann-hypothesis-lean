@@ -1,0 +1,77 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-edge-reader-convex-179b",
+ "spec": {
+  "id": "rh-edge-reader-convex-179b",
+  "imports": "Mathlib",
+  "definitions": "\ntheorem pp_midpoint (c a1 a2 : \u211d) :\n    max (c - (a1 + a2)/2) 0 \u2264 (max (c - a1) 0 + max (c - a2) 0) / 2 := by\n  have h1 : c - a1 \u2264 max (c - a1) 0 := le_max_left _ _\n  have h2 : c - a2 \u2264 max (c - a2) 0 := le_max_left _ _\n  have h3 : (0:\u211d) \u2264 max (c - a1) 0 := le_max_right _ _\n  have h4 : (0:\u211d) \u2264 max (c - a2) 0 := le_max_right _ _\n  by_cases h : c - (a1 + a2)/2 \u2264 0\n  \u00b7 rw [max_eq_right h]; linarith\n  \u00b7 push_neg at h\n    rw [max_eq_left (le_of_lt h)]; linarith\n",
+  "hypotheses": [
+   "{I : Type*} (s : Finset I) (f : I \u2192 \u211d) (a1 a2 : \u211d)"
+  ],
+  "conclusion": "\u2211 i \u2208 s, max (f i - (a1 + a2)/2) 0 \u2264 (\u2211 i \u2208 s, (max (f i - a1) 0 + max (f i - a2) 0)) / 2",
+  "proof": "by\n  rw [\u2190 Finset.sum_add_distrib, \u2190 Finset.sum_div]\n  refine Finset.sum_le_sum ?_\n  intro i _\n  exact pp_midpoint (f i) a1 a2"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_5j3jHbXA.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 52.8,
+   "errors": [
+    "/tmp/oracle_lean_5j3jHbXA.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-edge-reader-convex-179b.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 41.7,
+  "declarations": [
+   {
+    "declaration": "pp_midpoint",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "msl_rh_edge_reader_convex_179b",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_5j3jHbXA.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-edge-reader-convex-179b\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-edge-reader-convex-179b.lean\n  THEOREMS msl_rh_edge_reader_convex_179b\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_5j3jHbXA.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T20:02:24Z"
+}

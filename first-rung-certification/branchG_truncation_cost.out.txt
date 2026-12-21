@@ -1,0 +1,11 @@
+   sinc truncation: TRUE zeros are the nonzero integers (computed truth, SC33)
+      interval    true count   m=6    m=10   m=14   m=18
+      (-3,3)     4            4      4      4      4
+      (-5,5)     8            4*     4*     8      8
+      (-7,7)     12           4*     4*     8*     8*
+      (* = wrong)
+
+   READING: the degree needed to get the interval right is the truncation cost, and it
+   growing with the interval is exactly what epoch 23 recorded.
+
+DONE

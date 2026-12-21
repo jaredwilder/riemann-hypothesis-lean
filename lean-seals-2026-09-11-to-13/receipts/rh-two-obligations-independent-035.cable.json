@@ -1,0 +1,53 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-two-obligations-independent-035",
+ "spec": {
+  "id": "rh-two-obligations-independent-035",
+  "imports": "none",
+  "hypotheses": [
+   "(Row Mono Crit : Prop)",
+   "(hred : Row -> Mono -> Crit)",
+   "(hwit : Row \u2227 \u00ac Mono)"
+  ],
+  "conclusion": "\u00ac (Row -> Mono)",
+  "proof": "by\n  intro h\n  exact hwit.2 (h hwit.1)"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 1.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-two-obligations-independent-035.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 1.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_two_obligations_independent_035",
+    "clean": true,
+    "axioms": []
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-two-obligations-independent-035\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-two-obligations-independent-035.lean\n  THEOREMS msl_rh_two_obligations_independent_035\n  BACKEND windows\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T04:36:03Z"
+}

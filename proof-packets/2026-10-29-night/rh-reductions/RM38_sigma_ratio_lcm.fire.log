@@ -1,0 +1,2 @@
+CLEAN
+f.lean:80:0: info: 'RM38_sigma_ratio_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]

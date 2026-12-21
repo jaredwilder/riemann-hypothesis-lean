@@ -1,0 +1,2 @@
+CLEAN
+f.lean:484:0: info: 'RM40_part3_large_c' depends on axioms: [propext, Classical.choice, Quot.sound]

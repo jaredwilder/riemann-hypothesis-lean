@@ -1,0 +1,64 @@
+
+branch N, round forty three -- A CRITERION COMPUTABLE WITHOUT EVER LOOKING AT A ZERO.
+
+BN216 after the bridge: what lies beyond the explicit formula is a SIGN condition quantified
+over a function space. A sign condition has one property the readings of branch L never had --
+a single negative value REFUTES the target outright. So the criterion is falsifiable at finite
+cost in a way no positive reading is.
+
+Li's criterion is the diagonal instance:
+
+    lambda_n = (1/(n-1)!) * d^n/ds^n [ s^(n-1) log xi(s) ] at s = 1
+
+and the target holds if and only if lambda_n >= 0 for every n >= 1. The right-hand side is
+Taylor data of the completed function at s = 1. **No zero is evaluated anywhere in this file.**
+
+FALSIFIER, at birth: MEASURE lambda_n for n = 1..N. THE CLAIM IS DEAD IF any lambda_n is
+negative by more than the differentiation error at that order -- and that death is the target's
+death, not this branch's.
+
+  working precision 60, Cauchy radius 0.4, orders 1..30
+
+   n                   lambda_n   sign
+   1      0.0230957089661210338      +
+   2      0.0923457352280466704      +
+   3       0.207638920554324804      +
+   4       0.368790479492241639      +
+   5       0.575542714461177452      +
+   6       0.827566012282379297      +
+   7        1.12446011757095949      +
+   8        1.46575567714706063      +
+   9        1.85091604838253416      +
+  10        2.27933936319315774      +
+  11        2.75036083822019606      +
+  12        3.26325532062461985      +
+  13        3.81724005784794599      +
+  14        4.41147767868059851      +
+  15        5.04507937202679346      +
+  16        5.71710824886879264      +
+  17         6.4265828721172029      +
+  18        7.17248093829172296      +
+  19         7.9537430943119003      +
+  20        8.76927687209321513      +
+  21        9.61796072314291898      +
+  22        10.4986481349348747      +
+  23        11.4101718105151008      +
+  24         12.351347892551317      +
+  25        13.3209802128915758      +
+  26        14.3178645486396693      +
+  27         15.340792865788583      +
+  28        16.3885575315775612      +
+  29        17.4599554769526194      +
+  30        18.5537922908134356      +
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  smallest value over the range : 0.0230957089661
+  count of negative values      : 0
+
+  FALSIFIER  MEASURE every value in the range.
+             DEAD IF any is negative, and that death is the TARGET's.
+  FALSIFIER_VERDICT SURVIVED
+
+  READS_AS a THRESHOLD and never a verdict in the surviving direction: these orders
+  correspond to the low zeros, a region the target is already known to satisfy, so
+  survival here measures the instrument. Only a NEGATIVE value would carry force.

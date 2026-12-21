@@ -1,0 +1,72 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-row-as-monotonicity-053",
+ "spec": {
+  "id": "rh-row-as-monotonicity-053",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(A B p q : Real)",
+   "(hp : 0 < p)",
+   "(hq : 0 < q)"
+  ],
+  "conclusion": "(A * q <= B * p) <-> (A / p <= B / q)",
+  "proof": "by\n  constructor <;> intro h\n  \u00b7 have h1 : A / p * (p * q) = A * q := by field_simp; ring\n    have h2 : B / q * (p * q) = B * p := by field_simp; ring\n    have hpq : 0 < p * q := mul_pos hp hq\n    nlinarith [h, h1, h2, hpq, mul_le_mul_of_nonneg_right (le_refl (A/p)) (le_of_lt hpq)]\n  \u00b7 have hpq : 0 < p * q := mul_pos hp hq\n    have := mul_le_mul_of_nonneg_right h (le_of_lt hpq)\n    field_simp at this\n    nlinarith [this]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_7DfdBh28.lean:7:56: error: No goals to be solved]",
+  "((supplied proof)) RAW[/tmp/oracle_lean_7DfdBh28.lean:8:56: error: No goals to be solved]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 6.2,
+   "errors": [
+    "/tmp/oracle_lean_7DfdBh28.lean:7:56: error: No goals to be solved",
+    "/tmp/oracle_lean_7DfdBh28.lean:8:56: error: No goals to be solved"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-row-as-monotonicity-053.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 3.4,
+  "declarations": [
+   {
+    "declaration": "msl_rh_row_as_monotonicity_053",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_7DfdBh28.lean:7:56: error: No goals to be solved",
+   "/tmp/oracle_lean_7DfdBh28.lean:8:56: error: No goals to be solved"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-row-as-monotonicity-053\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-row-as-monotonicity-053.lean\n  THEOREMS msl_rh_row_as_monotonicity_053\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_7DfdBh28.lean:7:56: error: No goals to be solved]; ((supplied proof)) RAW[/tmp/oracle_lean_7DfdBh28.lean:8:56: error: No goals to be solved]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T07:23:26Z"
+}

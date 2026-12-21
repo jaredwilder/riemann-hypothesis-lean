@@ -1,0 +1,13 @@
+   CROWDING: zeros spaced s apart, ENCLOSED COUNT held at 8 and printed (SC35/K811)
+      spacing s     enclosed   clearance   min NP    total evals
+      1e-0           8          0.5         25        100
+      1e-1           8          0.05        25        100
+      1e-2           8          0.005       25        100
+      1e-3           8          0.0005      25        100
+      1e-4           8          5.0e-5      25        100
+
+   READING: the box SCALES with s here, so the clearance-to-scale ratio is fixed and a
+   constant NP is scale invariance, NOT crowding resistance. The crowding test needs the
+   box FIXED while the spacing shrinks -- next round.
+
+DONE

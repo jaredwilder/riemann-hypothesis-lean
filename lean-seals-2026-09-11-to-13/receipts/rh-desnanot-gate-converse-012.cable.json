@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-desnanot-gate-converse-012",
+ "spec": {
+  "id": "rh-desnanot-gate-converse-012",
+  "imports": "none",
+  "hypotheses": [
+   "(c p dnext dprev : Nat)",
+   "(hdj : dnext * dprev + p = c * c)",
+   "(hp : c * c \u2264 p)",
+   "(hprev : 0 < dprev)"
+  ],
+  "conclusion": "dnext = 0",
+  "proof": "by\n  have h : dnext * dprev = 0 := by omega\n  rcases Nat.mul_eq_zero.mp h with h1 | h2\n  \u00b7 exact h1\n  \u00b7 omega"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 48.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-desnanot-gate-converse-012.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 48.3,
+  "declarations": [
+   {
+    "declaration": "msl_rh_desnanot_gate_converse_012",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-desnanot-gate-converse-012\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-desnanot-gate-converse-012.lean\n  THEOREMS msl_rh_desnanot_gate_converse_012\n  BACKEND windows\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T17:56:22Z"
+}

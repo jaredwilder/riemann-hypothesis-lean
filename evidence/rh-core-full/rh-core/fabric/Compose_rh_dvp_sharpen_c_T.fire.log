@@ -1,0 +1,5 @@
+ERRORS
+f.lean:40:5: error: linarith failed to find a contradiction
+⊢ False
+failed
+f.lean:42:0: info: 'compose_rh_dvp_sharpen_c_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

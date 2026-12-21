@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "q.symm (add_sub_cancel (dbH lam z) (dbH lam (-z)))\nf.lean:11:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:13:0: info: 'mg_node_EVEN_ea_sub_neg_zero_3202df5df3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/dbn-ladder/machinegun-20261028T182000.results.jsonl"
+}

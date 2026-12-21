@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1623:0: info: 'r2_offS_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1624:0: info: 'r2_offS_im_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1625:0: info: 'r3_rh_iff_nat_above_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

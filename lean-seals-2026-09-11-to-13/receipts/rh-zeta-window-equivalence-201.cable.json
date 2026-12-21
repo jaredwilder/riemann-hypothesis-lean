@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-zeta-window-equivalence-201",
+ "spec": {
+  "id": "rh-zeta-window-equivalence-201",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(T : \u211d) (s : Finset \u2102)",
+   "(hs : \u2200 z, z \u2208 s \u2194 (riemannZeta z = 0 \u2227 |z.im| \u2264 T \u2227 0 < z.re \u2227 z.re < 1))"
+  ],
+  "conclusion": "(\u2211 w \u2208 s, (w.re - 1/2)^2 = 0) \u2194 (\u2200 z : \u2102, riemannZeta z = 0 \u2192 |z.im| \u2264 T \u2192 0 < z.re \u2192 z.re < 1 \u2192 z.re = 1/2)",
+  "proof": "by\n  constructor\n  \u00b7 intro hzero z h0 hT h2 h3\n    have hmem : z \u2208 s := (hs z).mpr \u27e8h0, hT, h2, h3\u27e9\n    have hnn : \u2200 w \u2208 s, (0:\u211d) \u2264 (w.re - 1/2)^2 := fun w _ => sq_nonneg _\n    have := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hzero z hmem\n    have hsq : z.re - 1/2 = 0 := by\n      exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this\n    linarith\n  \u00b7 intro hline\n    refine Finset.sum_eq_zero ?_\n    intro w hw\n    obtain \u27e8h0, hT, h2, h3\u27e9 := (hs w).mp hw\n    rw [hline w h0 hT h2 h3]\n    norm_num"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 99.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-zeta-window-equivalence-201.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 87.4,
+  "declarations": [
+   {
+    "declaration": "msl_rh_zeta_window_equivalence_201",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-zeta-window-equivalence-201\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-zeta-window-equivalence-201.lean\n  THEOREMS msl_rh_zeta_window_equivalence_201\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T21:46:23Z"
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-constant-increment-is-log-125",
+ "spec": {
+  "id": "rh-constant-increment-is-log-125",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(f : Nat \u2192 Nat)",
+   "(c k : Nat)",
+   "(hrec : \u2200 m : Nat, f (m+1) = f m + c)",
+   "(hbase : f 0 = k)"
+  ],
+  "conclusion": "\u2200 m : Nat, f m = k + c * m",
+  "proof": "by\n  intro m\n  induction m with\n  | zero => simpa using hbase\n  | succ p ih => rw [hrec p, ih]; ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 60.6,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-constant-increment-is-log-125.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 50.0,
+  "declarations": [
+   {
+    "declaration": "msl_rh_constant_increment_is_log_125",
+    "clean": true,
+    "axioms": [
+     "propext"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-constant-increment-is-log-125\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-constant-increment-is-log-125.lean\n  THEOREMS msl_rh_constant_increment_is_log_125\n  BACKEND wsl\n  AXIOMS propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T14:19:33Z"
+}

@@ -1,0 +1,18 @@
+   MODEL: property P(n) = 'n^2 mod 4 != 2', action g(n) = n+4 (orbits are residue classes)
+      representative   P(rep)   P on 6 orbit members   all agree?
+      0                True     [True, True, True, Tr  True
+      1                True     [True, True, True, Tr  True
+      2                True     [True, True, True, Tr  True
+      3                True     [True, True, True, Tr  True
+
+   so verifying P on FOUR representatives settles it on ALL integers -- an unbounded set
+   from a bounded verification, because P is INVARIANT under the action.
+
+   CONTROL: a NON-invariant property must fail this
+      Q, rep 0           True     [True, True, True, Fa  False
+      Q, rep 1           True     [True, True, True, Fa  False
+
+   READING: the wall's separating predicate exists among ARBITRARY properties. Among
+   INVARIANT ones it cannot, because it would have to differ on one orbit.
+
+DONE

@@ -1,0 +1,62 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-row-clean-form-logconcave-051",
+ "spec": {
+  "id": "rh-row-clean-form-logconcave-051",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(P S k : Real)",
+   "(hP : 0 < P)",
+   "(hS : 0 < S)",
+   "(hk : 0 < k)"
+  ],
+  "conclusion": "(k + 1) * P <= k * (P + S) <-> P <= k * S",
+  "proof": "by\n  constructor <;> intro h <;> nlinarith [h, hS, hP, hk]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 71.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-row-clean-form-logconcave-051.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 60.1,
+  "declarations": [
+   {
+    "declaration": "msl_rh_row_clean_form_logconcave_051",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-row-clean-form-logconcave-051\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-row-clean-form-logconcave-051.lean\n  THEOREMS msl_rh_row_clean_form_logconcave_051\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T07:14:23Z"
+}

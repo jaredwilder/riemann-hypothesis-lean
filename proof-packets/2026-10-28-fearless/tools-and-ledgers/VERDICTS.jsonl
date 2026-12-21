@@ -1,0 +1,55 @@
+{"shot":"r1_c_div_log_le.lean","verdict":"NO-VERDICT","first_error":"kernel lane 8773 returned out='' errors=[] cached=True; kcheck printed ERRORS from an empty reply, not a Lean error"}
+{"shot":"r1_region_nonempty.lean","verdict":"NO-VERDICT","first_error":"kernel lane 8773 returned out='' errors=[] cached=True; kcheck printed ERRORS from an empty reply, not a Lean error"}
+{"shot":"r1_zero_free_re_gt_one.lean","verdict":"NO-VERDICT","first_error":"kernel lane 8773 returned out='' errors=[] cached=True; kcheck printed ERRORS from an empty reply, not a Lean error"}
+{"shot": "r2_sigma12.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r2_lagarias_of_bounds.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r2_lagarias_of_bounds.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r2_zero_sign_change.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r2_zero_sign_change.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r1_c_div_log_le.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r1_region_nonempty.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r1_zero_free_re_gt_one.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r3_sigma5040.lean", "verdict": "ERRORS", "first_error": "f.lean:2:64: error: maximum recursion depth has been reached", "by": "kcheck"}
+{"shot": "r3_sigma5040.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r4_lagarias_n1.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r4_lagarias_n2_bounds.lean", "verdict": "ERRORS", "first_error": "f.lean:4:80: error: unsolved goals", "by": "kcheck"}
+{"shot": "r5_sign_change_instance.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r5_lagarias_n3.lean", "verdict": "ERRORS", "first_error": "f.lean:4:50: error: Type mismatch", "by": "kcheck"}
+{"shot":"r1_c_div_log_le.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r1_region_nonempty.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r1_zero_free_re_gt_one.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r2_sigma12.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r2_lagarias_of_bounds.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r2_zero_sign_change.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r2_robin_superabundant_sigma12.lean","verdict":"ERRORS","first_error":"f.lean:3:116 unsolved goals: Robin stated for n=12, which is false (sigma(12)=28 > e^gamma*12*loglog12 ~ 19.5); Robin only for n>5040"}
+{"shot":"r3_sigma5040.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r4_lagarias_n1.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r4_lagarias_n2_bounds.lean","verdict":"ERRORS","first_error":"hl: Real.one_sub_inv_le_log_of_pos given no explicit x (metavariable); bounds too weak anyway"}
+{"shot":"r5_sign_change_instance.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r5_lagarias_n3.lean","verdict":"ERRORS","first_error":"Type mismatch on 1-1/x vs (x)⁻¹; and linarith fails: bounds give 3.88 < 4 for n=3"}
+{"shot": "r6_log_32.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r6_lagarias_n2.lean", "verdict": "ERRORS", "first_error": "f.lean:3:49: error: unsolved goals", "by": "kcheck"}
+{"shot": "r6_lagarias_n3.lean", "verdict": "ERRORS", "first_error": "f.lean:3:49: error: unsolved goals", "by": "kcheck"}
+{"shot": "r6_lagarias_n2.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r6_lagarias_n3.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r6_lagarias_n12.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot":"r6_log_32.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r6_lagarias_n2.lean","verdict":"ERRORS","first_error":"divisor sum: norm_num [Nat.divisors] left Finset.Ico goal; fixed with rw Nat.divisors 2 = {1,2}"}
+{"shot":"r6_lagarias_n2.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r6_lagarias_n3.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r6_lagarias_n12.lean","verdict":"CLEAN","first_error":""}
+{"shot": "r7_lagarias_n60.lean", "verdict": "ERRORS", "first_error": "f.lean:23:36: error: Invalid field `trans_le`: The environment does not contain `Real.le.trans_le`, so it is not possible to project the field `trans_le` from an expression", "by": "kcheck"}
+{"shot": "r7_lagarias_n120.lean", "verdict": "ERRORS", "first_error": "f.lean:23:36: error: Invalid field `trans_le`: The environment does not contain `Real.le.trans_le`, so it is not possible to project the field `trans_le` from an expression", "by": "kcheck"}
+{"shot": "r7_lagarias_n60.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r7_lagarias_n120.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r7_lagarias_n360.lean", "verdict": "CLEAN", "first_error": "", "by": "kcheck"}
+{"shot": "r7_lagarias_n2520.lean", "verdict": "ERRORS", "first_error": "f.lean:5:244: error: maximum recursion depth has been reached", "by": "kcheck"}
+{"shot": "r7_lagarias_n2520.lean", "verdict": "ERRORS", "first_error": "f.lean:27:2: error: linarith failed to find a contradiction", "by": "kcheck"}
+{"shot": "r7_lagarias_n2520.lean", "verdict": "ERRORS", "first_error": "f.lean:27:2: error: linarith failed to find a contradiction", "by": "kcheck"}
+{"shot": "r7_lagarias_n2520.lean", "verdict": "ERRORS", "first_error": "f.lean:26:2266: error: unsolved goals", "by": "kcheck"}
+{"shot": "r7_lagarias_n2520.lean", "verdict": "ERRORS", "first_error": "f.lean:27:2266: error: unsolved goals", "by": "kcheck"}
+{"shot":"r7_lagarias_n60.lean","verdict":"ERRORS","first_error":"hE: trans_le projection invalid (fixed in generator)"}
+{"shot":"r7_lagarias_n60.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r7_lagarias_n120.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r7_lagarias_n360.lean","verdict":"CLEAN","first_error":""}
+{"shot":"r7_lagarias_n2520.lean","verdict":"ERRORS","first_error":"maxRecDepth in divisors decide (fixed) then m=64 bound too weak: 9339.8 < 9360; m=512 numeric 9543 >= 9360 but norm_num on the final numeric hfin fails (unsolved goals, 2 retries)"}

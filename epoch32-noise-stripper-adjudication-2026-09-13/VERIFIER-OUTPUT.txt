@@ -1,0 +1,7 @@
+isolated lambda_min = -1.482480813094e+04
+32 near-line partner locations in [-0.05,0.05], displacement 1e-6
+multiplicity_per_partner=    1 total_partner_quartets=     32 lambda_min=-1.372611157163e+04 relative=9.258879744269e-01
+multiplicity_per_partner=   10 total_partner_quartets=    320 lambda_min=-7.221309307176e+03 relative=4.871097988852e-01
+multiplicity_per_partner=  100 total_partner_quartets=   3200 lambda_min=-3.303131581807e+03 relative=2.228110848135e-01
+multiplicity_per_partner= 1000 total_partner_quartets=  32000 lambda_min=-2.760233643752e+02 relative=1.861901765859e-02
+multiplicity_per_partner=10000 total_partner_quartets= 320000 lambda_min=-1.081195958913e+02 relative=7.293153134684e-03

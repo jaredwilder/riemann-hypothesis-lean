@@ -1,0 +1,11 @@
+   candidate finite invariants on the zero family; BOTH arms controlled
+      invariant                  #classes on 4 on-line   separates off-line?   presupposes target?
+      real part == 1/2           1 ['on']             YES                   YES
+      sign of imag part          1 ['pos']            no                    no
+      parity of floor(imag)      2 ['0', '1']         no                    no
+      fixed by functional eq     1 ['self']           YES                   YES
+
+   READING: an invariant that separates ONLY by reading the real part presupposes the
+   target; one that does not read it fails to separate. That is the question, asked.
+
+DONE

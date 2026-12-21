@@ -1,0 +1,14 @@
+   FIXED: contour center 0 radius 1, precision 8 digits, samples 400  (K811: shown)
+   VARIED: n only
+      n        spacing      expected    got            err          ok?    time
+      128      0.0155       128         127.99614      0.0038594    yes    0.2s
+      256      0.007782     256         255.9119       0.0881       yes    0.5s
+      512      0.003899     512         511.54715      0.452848     BREAK  0.9s
+      1024     0.001951     1024        1022.6964      1.30363      BREAK  1.9s
+      2048     0.0009761    2048        2044.9436      3.05643      BREAK  4.1s
+      4096     0.0004882    4096        4089.4133      6.58667      BREAK  8.6s
+
+   READING: the n where 'BREAK' first appears is the breaking point. Its ABSENCE across
+   a 32x extension of the range is evidence of a true bound, not proof of one.
+
+DONE

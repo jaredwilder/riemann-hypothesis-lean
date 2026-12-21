@@ -1,0 +1,15 @@
+   TEST A: does the count change when Re(z) of an enclosed zero changes, pairing kept?
+      d        Re of the pair      count
+      0.02     0.52                2.0
+      0.08     0.58                2.0
+      0.2      0.7                 2.0
+
+   TEST B: does the count change when a PAIR is added with no existing Re changed?
+      config                              count
+      one on-line zero at height 4        1.0
+      plus one off-line pair nearby       3.0
+
+   READING: constant in TEST A and changing in TEST B means the count is a property of
+   the SET, not a function of any point's real part -- the first such quantity.
+
+DONE

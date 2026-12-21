@@ -1,0 +1,41 @@
+ERRORS
+f.lean:91:6: error: Tactic `apply` failed: could not unify the type of `div_le_div_of_nonneg_left (Real.rpow_nonneg (LT.lt.le hn1) ?m.667)
+  hn1 ?m.668`
+  (↑n + 1) ^ ?m.667 / ?m.660 ≤ (↑n + 1) ^ ?m.667 / (↑n + 1)
+with the goal
+  (↑n + 1) ^ θ / (↑n + 1) / (↑n + 2) ≤ (↑n + 1) ^ (θ - 1 - 1)
+
+θ : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hsum : Summable fun n => θ * (↑n + 1) ^ (θ - 2)
+n : ℕ
+s : ℂ
+hs : θ < s.re
+hx : 2 ≤ ↑n + 2
+hlo : (↑n + 2 - 1) ^ θ ≤ (↑n + 2) ^ θ - θ * (↑n + 2) ^ (θ - 1)
+hup : (↑n + 2) ^ θ - (↑n + 2 - 1) ^ θ - θ * (↑n + 2) ^ (θ - 1) ≤ θ * (↑n + 2 - 1) ^ (θ - 1) / (↑n + 2)
+hD0 : 0 ≤ (↑n + 2) ^ θ - (↑n + 2 - 1) ^ θ - θ * (↑n + 2) ^ (θ - 1)
+hpos : 0 < n + 2
+hw : ↑(n + 2) ^ (-s).re ≤ 1
+hn1 : 0 < ↑n + 1
+⊢ (↑n + 1) ^ θ / (↑n + 1) / (↑n + 2) ≤ (↑n + 1) ^ (θ - 1 - 1)
+f.lean:91:74: error: linarith failed to find a contradiction
+θ : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hsum : Summable fun n => θ * (↑n + 1) ^ (θ - 2)
+n : ℕ
+s : ℂ
+hs : θ < s.re
+hx : 2 ≤ ↑n + 2
+hlo : (↑n + 2 - 1) ^ θ ≤ (↑n + 2) ^ θ - θ * (↑n + 2) ^ (θ - 1)
+hup : (↑n + 2) ^ θ - (↑n + 2 - 1) ^ θ - θ * (↑n + 2) ^ (θ - 1) ≤ θ * (↑n + 2 - 1) ^ (θ - 1) / (↑n + 2)
+hD0 : 0 ≤ (↑n + 2) ^ θ - (↑n + 2 - 1) ^ θ - θ * (↑n + 2) ^ (θ - 1)
+hpos : 0 < n + 2
+hw : ↑(n + 2) ^ (-s).re ≤ 1
+hn1 : 0 < ↑n + 1
+a✝ : ?m.660 < ↑n + 1
+⊢ False
+failed
+f.lean:98:0: info: 'RM09_T_leftover_differentiable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

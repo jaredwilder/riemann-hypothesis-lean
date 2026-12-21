@@ -1,0 +1,63 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-two-directions-cannot-both-hold-113",
+ "spec": {
+  "id": "rh-two-directions-cannot-both-hold-113",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(f : Real \u2192 Real)",
+   "(a b : Real)",
+   "(hab : a < b)",
+   "(hup : f a < f b)",
+   "(hdn : f b < f a)"
+  ],
+  "conclusion": "False",
+  "proof": "by\n  exact absurd hup (not_lt.mpr (le_of_lt hdn))"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 66.7,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-two-directions-cannot-both-hold-113.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 52.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_two_directions_cannot_both_hold_113",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-two-directions-cannot-both-hold-113\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-two-directions-cannot-both-hold-113.lean\n  THEOREMS msl_rh_two_directions_cannot_both_hold_113\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T13:16:41Z"
+}

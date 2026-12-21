@@ -1,0 +1,9 @@
+   right edge computed once, reused for every abscissa; T = 30
+      sigma      count            nearest int   |count - int|   RH says
+      --- control (true 3) ---
+      0.4        3.0              3             3.018e-15       3
+      0.45       3.000000044      3             4.379e-8        3
+      --- readings right of the line (true 0 under RH) ---
+      0.501      0.5741905695     1             0.4258          0
+      0.51       -0.01314998543   0             0.01315         0
+      0.55       -4.379229683e-8  0             4.379e-8        0

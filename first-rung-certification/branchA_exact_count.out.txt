@@ -1,0 +1,14 @@
+   Hermite form: complex pairs = (rank - signature)/2   -- an EXACT COUNT
+      #cplx pairs   n    rank   signature   (r-s)/2   correct?
+      0             8    8      8           0         YES
+      1             8    8      6           1         YES
+      2             8    8      4           2         YES
+      3             8    8      2           3         YES
+
+   and at SMALL imaginary part -- the margin the other detectors lost
+      imag 0.5       rank 8    signature 4     count 2    correct
+      imag 0.1       rank 8    signature 4     count 2    correct
+      imag 0.01      rank 8    signature 4     count 2    correct
+      imag 0.001     rank 8    signature 4     count 2    correct
+
+DONE

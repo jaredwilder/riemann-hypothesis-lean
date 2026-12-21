@@ -1,0 +1,59 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-probe-isolation-names-189",
+ "spec": {
+  "id": "rh-probe-isolation-names-189",
+  "imports": "Mathlib",
+  "definitions": "\nexample : True := by\n  have h1 := @AnalyticOnNhd.finite_setOf_eq_zero\n  have h2 := @AnalyticAt.eventually_eq_zero_or_eventually_ne_zero\n  have h3 := @AnalyticOnNhd.eqOn_zero_of_preconnected_of_frequently_eq_zero\n  have h4 := @AnalyticOnNhd.codiscreteWithin\n  have h5 := @Set.Finite.ofFinset\n  have h6 := @IsCompact.finite_of_discrete\n  trivial\n",
+  "hypotheses": [],
+  "conclusion": "True",
+  "proof": "by trivial"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL NEED[AnalyticOnNhd.finite_setOf_eq_zero]",
+  "((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_OOMrFMoF.lean:5:18: error: unsolved goals]"
+ ],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 43.2,
+   "errors": [
+    "/tmp/oracle_lean_OOMrFMoF.lean:6:14: error(lean.unknownIdentifier): Unknown constant `AnalyticOnNhd.finite_setOf_eq_zero`",
+    "/tmp/oracle_lean_OOMrFMoF.lean:5:18: error: unsolved goals"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-probe-isolation-names-189.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 33.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_probe_isolation_names_189",
+    "clean": true,
+    "axioms": []
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_OOMrFMoF.lean:6:14: error(lean.unknownIdentifier): Unknown constant `AnalyticOnNhd.finite_setOf_eq_zero`",
+   "/tmp/oracle_lean_OOMrFMoF.lean:5:18: error: unsolved goals"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-probe-isolation-names-189\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-probe-isolation-names-189.lean\n  THEOREMS msl_rh_probe_isolation_names_189\n  BACKEND wsl\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[AnalyticOnNhd.finite_setOf_eq_zero]; ((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_OOMrFMoF.lean:5:18: error: unsolved goals]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T20:44:59Z"
+}

@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "h `set_option linter.unusedTactic false`\nf.lean:8:185: warning: '(aesop; done)' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_box_family_a_above_half_T14_8c83a0fa13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "first | (intros; grind) | (intros; nlinarith) | (intros; positivity) | (decide; done) | (norm_num; done) | (simp; done) | (omega; done) | (intros; omega) | (intros; simp_all; done) | (aesop; done)",
+ "found_in": "oracle/sequitur/campaigns/robin-rh-implies-bound/machinegun-20261028T082901.results.jsonl"
+}

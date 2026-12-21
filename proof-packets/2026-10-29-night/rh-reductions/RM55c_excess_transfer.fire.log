@@ -1,0 +1,3 @@
+CLEAN
+f.lean:6160:0: info: 'RM55c_notRH_theta_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:6161:0: info: 'RM55c_transfer_of_excessLink' depends on axioms: [propext, Classical.choice, Quot.sound]

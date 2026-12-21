@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "f.lean:8:10: info: Try this:\n  [apply] exact ArithmeticFunction.vonMangoldt_le_log\nf.lean:10:0: info: 'mg_node_T_vm_le_log_all_c7b6108f30' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T084849.results.jsonl"
+}

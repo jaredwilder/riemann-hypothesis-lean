@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:41:0: info: 'nt_Gamma_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:42:0: info: 'nt_norm_Gamma_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

@@ -1,0 +1,10 @@
+ERRORS
+f.lean:108:45: error: Type mismatch: After simplification, term
+  hc
+ has type
+  Summable fun n => ↑(a n) * (↑z0 + ↑h / 2) ^ n
+but is expected to have type
+  Summable fun x => a x * (z0 + h / 2) ^ x
+f.lean:116:10: error: `simp` made no progress
+f.lean:137:0: info: 'RM02_ball_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:138:0: info: 'RM02_pringsheim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

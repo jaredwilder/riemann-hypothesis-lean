@@ -1,0 +1,12 @@
+   geometric mean witness: |D|^(1/28)  (compresses a product of 28 pair factors)
+      im         min G(complex)       max G(complex)       spread(orders)   min G(all-real)
+      0.3        0.67650076           10.128529            1.1753           1.3001417
+      0.1        0.59167567           9.3370187            1.1981           1.3001417
+      0.03       0.53396626           8.5647705            1.2052           1.3001417
+      0.01       0.49287276           7.9181363            1.2059           1.3001417
+      0.003      0.45217451           7.2656262            1.206            1.3001417
+
+   READING: spread in ORDERS should drop by a factor of 28. Separation holds only if
+   max G(complex) < min G(all-real).
+
+DONE

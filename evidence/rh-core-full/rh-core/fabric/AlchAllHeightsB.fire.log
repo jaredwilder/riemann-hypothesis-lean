@@ -1,0 +1,2 @@
+CLEAN
+f.lean:4150:0: info: 'alch_zero_free_all_heights' depends on axioms: [propext, Classical.choice, Quot.sound]

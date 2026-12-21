@@ -1,0 +1,3 @@
+ERRORS
+f.lean:19:4: error: `push Not` made no progress at `hnot`
+f.lean:22:0: info: 'RM36_part2_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+CLEAN
+f.lean:5653:0: info: 'RM53c_transfer_of_deficitLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:5654:0: info: 'RM53c_deficitLink_of_link' depends on axioms: [propext, Classical.choice, Quot.sound]

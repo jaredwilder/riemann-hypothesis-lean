@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-symmetrization-integrand-041",
+ "spec": {
+  "id": "rh-symmetrization-integrand-041",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(x y : Real)",
+   "(m : Nat)"
+  ],
+  "conclusion": "x^m * y^m * (y^2 - x^2)^2 = x^m * y^(m+4) + x^(m+4) * y^m - 2 * (x^(m+2) * y^(m+2))",
+  "proof": "by\n  have h : (y^2 - x^2)^2 = y^4 - 2*(x^2*y^2) + x^4 := by ring\n  rw [h]\n  ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 58.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-symmetrization-integrand-041.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 47.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_symmetrization_integrand_041",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-symmetrization-integrand-041\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-symmetrization-integrand-041.lean\n  THEOREMS msl_rh_symmetrization_integrand_041\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T04:56:22Z"
+}

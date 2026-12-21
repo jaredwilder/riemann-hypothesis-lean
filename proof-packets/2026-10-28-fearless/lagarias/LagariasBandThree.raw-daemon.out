@@ -1,0 +1,4 @@
+== LagariasBandThree keys ['out', 'errors', 'blocked', 'backend', 'daemon_s'] len 1611
+f.lean:287:0: info: 'lagarias_bandthree' depends on axioms: [propext, Classical.choice, Quot.sound]
+== LagariasBandFour keys ['needsMathlib', 'unresolvedImports', 'searchedProject', 'extraDirs', 'blocked', 'timedOut'] len 66
+bash: line 1:  2508 Killed                  timeout 240 lean "$f"

@@ -1,0 +1,54 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-prefix-agreement-not-extension-140",
+ "spec": {
+  "id": "rh-prefix-agreement-not-extension-140",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(f g : Nat \u2192 Nat)",
+   "(n : Nat)",
+   "(hpre : \u2200 k : Nat, k \u2264 n \u2192 f k = g k)",
+   "(hbreak : f (n+1) \u2260 g (n+1))"
+  ],
+  "conclusion": "(\u2200 k : Nat, k \u2264 n \u2192 f k = g k) \u2227 f \u2260 g",
+  "proof": "by\n  refine \u27e8hpre, ?_\u27e9\n  intro h\n  exact hbreak (congrFun h (n+1))"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 53.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-prefix-agreement-not-extension-140.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 42.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_prefix_agreement_not_extension_140",
+    "clean": true,
+    "axioms": []
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-prefix-agreement-not-extension-140\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-prefix-agreement-not-extension-140.lean\n  THEOREMS msl_rh_prefix_agreement_not_extension_140\n  BACKEND wsl\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T15:37:01Z"
+}

@@ -1,0 +1,6 @@
+CLEAN
+f.lean:90:0: info: 'zeta_ofReal_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:91:0: info: 'zeta_real_im_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:92:0: info: 'term_le_tele' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:93:0: info: 'termTSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:94:0: info: 'zeta_real_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

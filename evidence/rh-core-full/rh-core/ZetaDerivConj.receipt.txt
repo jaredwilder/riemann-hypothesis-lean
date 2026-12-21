@@ -1,0 +1,4 @@
+f.lean:84:0: info: 'riemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:101:0: info: 'deriv_riemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:109:0: info: 'riemannZeta_conj_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+re-checked independently on the 36-kernel Vast pool (Mathlib 919544d4, Lean v4.31.0-rc1), 2026-10-26; verdict CLEAN

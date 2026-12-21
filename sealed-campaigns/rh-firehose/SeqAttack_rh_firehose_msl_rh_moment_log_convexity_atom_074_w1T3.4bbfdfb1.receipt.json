@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "9673110ff58490ae26730d16ad18faa02e144a25a3a5a6f128c26b9627eb6cdd",
+ "backend": "box:local-w1-c0",
+ "box_file": "SeqAttack_rh_firehose_msl_rh_moment_log_convexity_atom_074_w1T3",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w1-c0.lean.msl_rh_moment_log_convexity_atom_074.local-w1-c0.json"
+}

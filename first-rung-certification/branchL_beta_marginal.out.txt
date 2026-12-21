@@ -1,0 +1,75 @@
+
+branch L, round fifteen -- THE HORIZONTAL MARGINAL IS A BOUNDARY OBSERVABLE.
+
+L(a,T) = 2*pi * sum_{beta > a, gamma < T} (beta - a) is, as a function of its own left edge a:
+  * continuous, convex, nonincreasing on [1/2, b],
+  * piecewise LINEAR, with slope -2*pi * #{beta > a},
+  * identically zero for a beyond the largest real part.
+
+So its distributional second derivative in a is 2*pi times the COUNTING MEASURE of the real
+parts of the zeros below T:
+
+        d^2/da^2  L(a,T)  =  2*pi * sum_{gamma < T} delta(a - beta).
+
+The second moment of round five is one functional of that measure. The measure ITSELF is the
+boundary observable, and the target is the statement that it is a single atom at one half of
+mass N(T). This file recovers the measure from second differences of L on a grid and checks it
+against the planted truth.
+
+
+=== ON-LINE   four zeros, all on the line
+    planted real parts right of the line : {}
+    recovered atoms (mass > 1e-6), a and mass in units of one zero:
+       a =  0.52917   mass = -inf
+       a =  0.55833   mass = -0.406733
+       a =  0.58750   mass = -0.070336
+       a =  0.61667   mass = -0.013428
+       a =  0.64583   mass = -0.002688
+       a =  0.67500   mass = -0.000555
+       a =  0.70417   mass = -0.000118
+       a =  0.73333   mass = -0.000025
+       a =  0.76250   mass = -0.000006
+       a =  0.79167   mass = -0.000001
+    total recovered mass right of the line : -inf
+
+=== VIOLATION one pair pushed to d = 0.20
+    planted real parts right of the line : {0.7: 1}
+    recovered atoms (mass > 1e-6), a and mass in units of one zero:
+       a =  0.52917   mass = -0.460148
+       a =  0.55833   mass = -0.190698
+       a =  0.58750   mass = -0.033823
+       a =  0.61667   mass = -0.030601
+       a =  0.64583   mass = -0.141882
+       a =  0.67500   mass = -0.568796
+       a =  0.70417   mass =  2.714260
+       a =  0.73333   mass = -0.864374
+       a =  0.76250   mass = -0.084517
+       a =  0.79167   mass = -0.016928
+       a =  0.82083   mass = -0.003712
+       a =  0.85000   mass = -0.000829
+       a =  0.87917   mass = -0.000186
+       a =  0.90833   mass = -0.000042
+       a =  0.93750   mass = -0.000009
+       a =  0.96667   mass = -0.000002
+    total recovered mass right of the line :  0.317711
+
+=== VIOLATION two pairs, d = 0.20 and d = 0.10
+    planted real parts right of the line : {0.6: 1, 0.7: 1}
+    recovered atoms (mass > 1e-6), a and mass in units of one zero:
+       a =  0.52917   mass = -0.253205
+       a =  0.55833   mass = -0.231727
+       a =  0.58750   mass =  0.753915
+       a =  0.61667   mass =  0.482978
+       a =  0.64583   mass = -0.247867
+       a =  0.67500   mass = -0.584623
+       a =  0.70417   mass =  2.711889
+       a =  0.73333   mass = -0.864731
+       a =  0.76250   mass = -0.084570
+       a =  0.79167   mass = -0.016936
+       a =  0.82083   mass = -0.003713
+       a =  0.85000   mass = -0.000830
+       a =  0.87917   mass = -0.000186
+       a =  0.90833   mass = -0.000042
+       a =  0.93750   mass = -0.000009
+       a =  0.96667   mass = -0.000002
+    total recovered mass right of the line :  1.660339

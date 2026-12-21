@@ -1,0 +1,2 @@
+CLEAN
+f.lean:4829:0: info: 'RM11_psi_omega_plus' depends on axioms: [propext, Classical.choice, Quot.sound]

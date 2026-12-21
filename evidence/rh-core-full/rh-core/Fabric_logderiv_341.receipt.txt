@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:63:0: info: 'logderiv_341' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

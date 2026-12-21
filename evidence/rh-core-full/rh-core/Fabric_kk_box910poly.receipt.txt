@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:47:0: info: 'box910_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

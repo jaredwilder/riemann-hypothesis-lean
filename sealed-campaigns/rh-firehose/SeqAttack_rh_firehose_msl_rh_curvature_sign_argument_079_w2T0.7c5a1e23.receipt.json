@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "cde24a9c73a27cceaffd2f1a6687ce2a038c581c73a2b78489e472a46a0c1582",
+ "backend": "box:local-w2-c0",
+ "box_file": "oracle/sequitur/campaigns/rh-firehose/bundles/local-w2-c0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w2-c0.lean.msl_rh_curvature_sign_argument_079.local-w2-c0.json"
+}

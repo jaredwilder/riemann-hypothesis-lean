@@ -1,0 +1,109 @@
+CLEAN
+f.lean:163:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+f.lean:326:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+f.lean:332:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+f.lean:337:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+f.lean:366:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+f.lean:744:32: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+f.lean:1157:93: warning: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I, map_div₀, map_ofNat,̵ ̵m̵a̵p̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+f.lean:1236:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+f.lean:1600:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+f.lean:1670:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1670:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1670:16: warning: '(push_cast; ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1670:36: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1709:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1710:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1711:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1712:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1713:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1714:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1715:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:1709:4: warning: 'linear_combination J * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1710:4: warning: 'linear_combination (-2 * (Real.pi : ℂ) * J) * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1711:4: warning: 'linear_combination (2 * (Real.pi : ℂ) * J) * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1712:4: warning: 'linear_combination (-4 * (Real.pi : ℂ) * J) * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1713:4: warning: 'linear_combination (4 * (Real.pi : ℂ) * J) * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1714:4: warning: 'linear_combination (-2 * J) * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1715:4: warning: 'linear_combination (2 * J) * hE' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:1717:0: info: 'hy_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]

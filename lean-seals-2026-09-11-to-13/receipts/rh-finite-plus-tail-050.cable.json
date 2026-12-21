@@ -1,0 +1,58 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-finite-plus-tail-050",
+ "spec": {
+  "id": "rh-finite-plus-tail-050",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(P : Nat -> Prop)",
+   "(R : Nat)"
+  ],
+  "conclusion": "((\u2200 r, r <= R -> P r) \u2227 (\u2200 r, R < r -> P r)) <-> (\u2200 r, P r)",
+  "proof": "by\n  constructor\n  \u00b7 intro h\n    intro r\n    by_cases hr : r <= R\n    \u00b7 exact h.1 r hr\n    \u00b7 exact h.2 r (by omega)\n  \u00b7 intro h\n    exact \u27e8fun r _ => h r, fun r _ => h r\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 66.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-finite-plus-tail-050.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 55.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_finite_plus_tail_050",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-finite-plus-tail-050\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-finite-plus-tail-050.lean\n  THEOREMS msl_rh_finite_plus_tail_050\n  BACKEND wsl\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T07:05:11Z"
+}

@@ -1,0 +1,203 @@
+ERRORS
+f.lean:75:115: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b + c - d ≥ 1
+  a ≥ 1
+where
+ a := ↑k
+ b := ↑(k + 1) * ↑(2 * k * (2 * k - 1))
+ c := ↑(4 * k) * ↑(k + 1)
+ d := ↑k * ↑((2 * k + 1) * (2 * k + 2))
+f.lean:147:147: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  a ≥ 1
+where
+ a := ↑m
+ b := ↑(m - 1) * ↑(m + 2)
+ c := ↑m * ↑(m + 1)
+f.lean:162:2: error: Expected type must not contain free variables
+  localOK = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:165:2: error: Expected type must not contain free variables
+  ¬check = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:167:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:170:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  7
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:173:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  3
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:177:2: error: Expected type must not contain free variables
+  ¬witnessK1 = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:180:2: error: Expected type must not contain free variables
+  ¬L1check = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:183:2: error: Expected type must not contain free variables
+  ¬lemmaL1check = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:185:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  2
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:188:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  5
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:192:2: error: Expected type must not contain free variables
+  ¬checkL1 = true
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+f.lean:194:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  4
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:197:22: error: Function expected at
+  check_k1
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  40
+
+Hint: The identifier `check_k1` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:200:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  6
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:203:22: error: Function expected at
+  checkRange
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1
+
+Hint: The identifier `checkRange` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:22: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:33: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  2
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:44: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  3
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:55: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  4
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:66: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  5
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:77: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  6
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:206:88: error: Function expected at
+  f3
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  7
+
+Hint: The identifier `f3` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:209:22: error: Function expected at
+  checkL1
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  12
+
+Hint: The identifier `checkL1` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:923:51: error: Unknown identifier `hN`
+f.lean:932:38: error: Unknown identifier `hN`
+f.lean:1153:0: info: 'compose_cable_core_244_r55_leverage' depends on axioms: [propext]

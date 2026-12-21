@@ -1,0 +1,5 @@
+f.lean:160:0: info: 'Gammaℝ_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:161:0: info: 'cc_xi_conj_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:162:0: info: 'cc_xi0_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:163:0: info: 'completedRiemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+re-checked independently by main session on lean_daemon 2026-10-26; no sorry/admit/axiom/native_decide

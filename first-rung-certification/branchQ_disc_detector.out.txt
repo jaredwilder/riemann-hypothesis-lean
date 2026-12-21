@@ -1,0 +1,45 @@
+
+branch Q, round seventy six -- THE DISC DETECTOR, MEASURED.
+
+K975, kernel-checked from the library's own mean-value theorem: if the circle average of
+log|f| differs from log|f(centre)|, then f has a zero in the closed ball.
+
+No ordinate list. No comparison world. No null configuration. The comparison value is the
+function's own value at the centre.
+
+On a disc lying strictly right of the critical line the target FORBIDS a zero, so a nonzero
+excess there would exhibit one.
+
+The integrand on a zero-free disc is analytic and periodic, so the trapezoid rule converges
+geometrically -- the instrument is cheap exactly where it must be sharp.
+
+ARMS
+  CLEAN   discs strictly right of the line, where the target predicts exact equality
+  POISON  a disc deliberately placed to swallow the first zero, where the detector must fire
+
+=== CLEAN ARM: discs strictly right of the line, radius 0.2, centre abscissa 0.75
+ centre ordinate     N                 excess
+        5.000000    32     -1.97215226305e-31
+        5.000000    64     -1.97215226305e-31
+       12.000000    32                    0.0
+       12.000000    64     -7.88860905221e-31
+       14.134725    32      -2.47686139407e-5
+       14.134725    64      -9.80797453982e-9
+       20.000000    32      -4.6485206562e-26
+       20.000000    64                    0.0
+       33.000000    32       2.39483316766e-6
+       33.000000    64       1.03050009988e-9
+       50.000000    32      5.10710373071e-11
+       50.000000    64      4.79234622554e-17
+
+=== POISON ARM: a disc placed to swallow the first zero
+  centre (0.6 + 14.13472514j)  radius 0.2   excess 0.6931471806
+  centre (0.55 + 14.13472514j)  radius 0.1   excess 0.6931471806
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  largest clean excess at N = 64 : 9.80797e-9
+
+  FALSIFIER  MEASURE the clean arm against the poison arm.
+             DEAD IF the clean excesses are not far smaller than the poison one,
+             since the detector would then be unable to tell a zero-free disc from
+             one containing a zero.

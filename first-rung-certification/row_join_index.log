@@ -1,0 +1,23 @@
+        m     BL/target ratio     verdict
+         2   2.210758728         lossy      
+         4   1.325812194         lossy      falling
+         6   1.113860843         lossy      falling
+         8   1.009004057         lossy      falling
+        10   0.9426247092        USABLE     falling
+        12   0.8952323729        USABLE     falling
+        14   0.8589214675        USABLE     falling
+        16   0.8297848641        USABLE     falling
+        18   0.8056313853        USABLE     falling
+        20   0.7851192794        USABLE     falling
+        22   0.767372047         USABLE     falling
+        24   0.7517880193        USABLE     falling
+        26   0.7379376739        USABLE     falling
+        28   0.7255044829        USABLE     falling
+        30   0.7142489772        USABLE     falling
+
+   first index from which the classical bound holds and keeps holding: 10
+
+   the head the enclosures must certify is therefore the row's shifts k with 2k < 10,
+   i.e. k = 1 .. 4.  The campaign has certified k = 1..4.
+
+DONE

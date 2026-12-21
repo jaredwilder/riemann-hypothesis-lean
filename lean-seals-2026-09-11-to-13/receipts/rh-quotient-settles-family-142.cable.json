@@ -1,0 +1,55 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-quotient-settles-family-142",
+ "spec": {
+  "id": "rh-quotient-settles-family-142",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(U C : Type)",
+   "(q : U \u2192 C)",
+   "(P : U \u2192 Prop)",
+   "(hclass : \u2200 c : C, \u2200 u : U, q u = c \u2192 P u)",
+   "(x : U)"
+  ],
+  "conclusion": "P x",
+  "proof": "by\n  exact hclass (q x) x rfl"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 59.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-quotient-settles-family-142.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 48.7,
+  "declarations": [
+   {
+    "declaration": "msl_rh_quotient_settles_family_142",
+    "clean": true,
+    "axioms": []
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-quotient-settles-family-142\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-quotient-settles-family-142.lean\n  THEOREMS msl_rh_quotient_settles_family_142\n  BACKEND wsl\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T15:46:52Z"
+}

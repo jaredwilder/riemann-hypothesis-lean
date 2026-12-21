@@ -1,0 +1,59 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-order-one-normalization-identity-022",
+ "spec": {
+  "id": "rh-order-one-normalization-identity-022",
+  "imports": "none",
+  "hypotheses": [
+   "(f : Nat -> Nat)",
+   "(hf : forall n, f (n + 1) = (n + 1) * f n)",
+   "(n : Nat)"
+  ],
+  "conclusion": "(n + 2) * (f (n + 1) * f (n + 1)) = (n + 1) * (f n * f (n + 2))",
+  "proof": "by\n  have h1 : f (n + 1) = (n + 1) * f n := hf n\n  have h2 : f (n + 2) = (n + 2) * f (n + 1) := hf (n + 1)\n  rw [h2, h1]\n  ac_rfl"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 1.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-order-one-normalization-identity-022.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 1.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_order_one_normalization_identity_022",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-order-one-normalization-identity-022\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-order-one-normalization-identity-022.lean\n  THEOREMS msl_rh_order_one_normalization_identity_022\n  BACKEND windows\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T18:52:57Z"
+}

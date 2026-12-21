@@ -1,0 +1,11 @@
+a=0.4 sigma=0.25; tau(c)=0.8 log log c; Q(c)=2(tau+sigma)+0.2
+c      tau       X         M rank   projection       distance         row-smin
+400    1.432269  35.323109  18 18    0.4285517534    0.9035172354    0.00476412
+800    1.519847  42.085068  20 20    0.3471044017    0.9378264948    0.11992961
+1200   1.566957  46.243175  21 21    0.2736534855    0.9618283474    0.04656045
+1600   1.598776  49.281654  23 23    0.1597837620    0.9871520397    0.00281482
+2400   1.641577  53.686042  24 24    0.0798811006    0.9968043990    0.00893440
+
+The arithmetic sector grows with c in this receipt, while the forbidden optimal-center pole mode moves farther from the full active-prime row span.
+
+This is numerical evidence only.  The exact coherence reduction is in CHRISTOFFEL-DARBOUX-PRIME-GRAM-REDUCTION.md; a fully uniform polylogarithmic-sector asymptotic theorem still requires explicit constants in the Laguerre/Airy estimates.

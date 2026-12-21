@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "f.lean:11:10: info: Try this:\n  [apply] (expose_names; exact sq_nonneg z.im)\nf.lean:13:0: info: 'mg_node_H0STRIP_h0_im_sq_nonneg_54a7c09cf2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/dbn-ladder/machinegun-20261028T170803.results.jsonl"
+}

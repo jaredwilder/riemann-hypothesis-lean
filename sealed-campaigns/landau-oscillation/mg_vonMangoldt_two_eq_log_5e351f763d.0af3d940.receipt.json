@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "e disabled with `set_option linter.unusedTactic false`\nf.lean:8:193: warning: 'done' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_vonMangoldt_two_eq_log_5e351f763d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "first | (intros; grind) | (intros; nlinarith) | (intros; positivity) | (decide; done) | (norm_num; done) | (simp; done) | (omega; done) | (intros; omega) | (intros; simp_all; done) | (aesop; done)",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T084109.results.jsonl"
+}

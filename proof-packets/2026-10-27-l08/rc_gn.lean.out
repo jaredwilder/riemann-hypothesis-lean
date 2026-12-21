@@ -1,0 +1,6 @@
+CLEAN
+f.lean:1391:0: info: 'EM.zeta_ne_zero_projN' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1392:0: info: 'EM.tproj_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1393:0: info: 'EM.K_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1394:0: info: 'EM.log2_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1395:0: info: 'EM.rpowN_encl' depends on axioms: [propext, Classical.choice, Quot.sound]

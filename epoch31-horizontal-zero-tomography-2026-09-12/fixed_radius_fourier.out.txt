@@ -1,0 +1,6 @@
+FIXED-RADIUS JENSEN FOURIER VERIFIER
+mp.dps = 70
+max Fourier-transform discrepancy = 3.622271632e-71
+dense positive-multiplier grid     = PASS
+smallest multiplier on grid        = 0.00061576105062 at xi = 100.0
+RESULT                             = PASS

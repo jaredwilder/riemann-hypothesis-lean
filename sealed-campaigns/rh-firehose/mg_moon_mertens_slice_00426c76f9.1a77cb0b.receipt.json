@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "be disabled with `set_option linter.unusedTactic false`\nf.lean:589:144: warning: 'simp' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:591:0: info: 'mg_moon_mertens_slice_00426c76f9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "",
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/machinegun-recovered-fbb1af858ab9.results.jsonl"
+}

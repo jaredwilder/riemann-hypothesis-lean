@@ -1,0 +1,2 @@
+CLEAN
+f.lean:1009:0: info: 'rh_iff_finite_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]

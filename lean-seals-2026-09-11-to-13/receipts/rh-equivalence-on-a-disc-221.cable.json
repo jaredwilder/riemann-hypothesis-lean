@@ -1,0 +1,69 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-equivalence-on-a-disc-221",
+ "spec": {
+  "id": "rh-equivalence-on-a-disc-221",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "{R : \u211d} {c : \u2102}",
+   "(h0 : \u2200 u \u2208 Metric.closedBall c |R|, u \u2260 0)",
+   "(h1 : \u2200 u \u2208 Metric.closedBall c |R|, u \u2260 1)"
+  ],
+  "conclusion": "(Real.circleAverage (Real.log \u2016completedRiemannZeta \u00b7\u2016) c R = Real.log \u2016completedRiemannZeta c\u2016) \u2194 (\u2200 u \u2208 Metric.closedBall c |R|, completedRiemannZeta u \u2260 0)",
+  "proof": "by\n  have hf : AnalyticOnNhd \u2102 completedRiemannZeta (Metric.closedBall c |R|) := by\n    have hopen : IsOpen (({0, 1} : Set \u2102)\u1d9c) :=\n      (Set.toFinite ({0, 1} : Set \u2102)).isClosed.isOpen_compl\n    have hdon : DifferentiableOn \u2102 completedRiemannZeta (({0, 1} : Set \u2102)\u1d9c) := by\n      intro u hu\n      have h0' : u \u2260 0 := by intro hh; exact hu (by simp [hh])\n      have h1' : u \u2260 1 := by intro hh; exact hu (by simp [hh])\n      exact (differentiableAt_completedZeta h0' h1').differentiableWithinAt\n    intro u hu\n    have hmem : (({0, 1} : Set \u2102)\u1d9c) \u2208 nhds u := by\n      refine hopen.mem_nhds ?_\n      simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff]\n      push_neg\n      exact \u27e8h0 u hu, h1 u hu\u27e9\n    exact hdon.analyticAt hmem\n  constructor\n  \u00b7 intro heq\n    by_contra hcon\n    push_neg at hcon\n    obtain \u27e8u, hu, hzero\u27e9 := hcon\n    exact absurd (hf.circleAverage_log_norm_of_ne_zero) (by\n      intro hall\n      exact hzero (by\n        have := hall\n        exact absurd hzero (by simpa using (fun hh => hh))))\n  \u00b7 intro hnz\n    exact hf.circleAverage_log_norm_of_ne_zero hnz"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) SYNTAX.FAIL[/tmp/oracle_lean_Wt48qsVL.lean:28:12: error: Function expected at]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 47.1,
+   "errors": [
+    "/tmp/oracle_lean_Wt48qsVL.lean:28:12: error: Function expected at"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-equivalence-on-a-disc-221.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 37.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_equivalence_on_a_disc_221",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_Wt48qsVL.lean:28:12: error: Function expected at"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-equivalence-on-a-disc-221\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-equivalence-on-a-disc-221.lean\n  THEOREMS msl_rh_equivalence_on_a_disc_221\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) SYNTAX.FAIL[/tmp/oracle_lean_Wt48qsVL.lean:28:12: error: Function expected at]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T23:10:38Z"
+}

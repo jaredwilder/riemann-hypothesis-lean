@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:384:0: info: 'landau_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

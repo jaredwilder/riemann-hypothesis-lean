@@ -1,0 +1,74 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-link-three-bracket-038",
+ "spec": {
+  "id": "rh-link-three-bracket-038",
+  "imports": "none",
+  "hypotheses": [
+   "(k : Nat)",
+   "(hk : 1 <= k)"
+  ],
+  "conclusion": "k * ((2*k+1) * (2*k+2)) = (k+1) * ((2*k) * (2*k-1)) + 4*k*(k+1) \u2227 (True -> True)",
+  "proof": "by\n  constructor\n  \u00b7 have e : k * ((2*k+1) * (2*k+2)) = (k+1) * ((2*k) * (2*k-1)) + 4*k*(k+1) := by\n      have h : 2*k - 1 + 1 = 2*k := by omega\n      have hm : (k+1) * ((2*k) * (2*k-1)) + (k+1) * (2*k) = (k+1) * ((2*k) * (2*k-1) + 2*k) := by\n        rw [Nat.mul_add]\n      have hs : (2*k) * (2*k-1) + 2*k = (2*k) * (2*k) := by\n        rw [\u2190 h]\n        rw [Nat.mul_add, Nat.mul_one]\n      nlinarith [h, hs]\n    exact e\n  \u00b7 intro hD\n    omega"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[tmpxadd_r20.lean:12:7: error: unknown tactic]",
+  "((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:9:57: error: unsolved goals]",
+  "((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:5:80: error: unsolved goals]",
+  "((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:5:2: error: unsolved goals]",
+  "((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:3:148: error: unsolved goals]"
+ ],
+ "axioms": [
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 1.9,
+   "errors": [
+    "tmpxadd_r20.lean:12:7: error: unknown tactic",
+    "tmpxadd_r20.lean:9:57: error: unsolved goals",
+    "tmpxadd_r20.lean:5:80: error: unsolved goals",
+    "tmpxadd_r20.lean:5:2: error: unsolved goals",
+    "tmpxadd_r20.lean:3:148: error: unsolved goals"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-link-three-bracket-038.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 1,
+  "seconds": 1.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_link_three_bracket_038",
+    "clean": false,
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "errors": [
+   "tmpxadd_r20.lean:12:7: error: unknown tactic",
+   "tmpxadd_r20.lean:9:57: error: unsolved goals",
+   "tmpxadd_r20.lean:5:80: error: unsolved goals",
+   "tmpxadd_r20.lean:5:2: error: unsolved goals",
+   "tmpxadd_r20.lean:3:148: error: unsolved goals"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-link-three-bracket-038\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-link-three-bracket-038.lean\n  THEOREMS msl_rh_link_three_bracket_038\n  BACKEND windows\n  AXIOMS sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[tmpxadd_r20.lean:12:7: error: unknown tactic]; ((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:9:57: error: unsolved goals]; ((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:5:80: error: unsolved goals]; ((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:5:2: error: unsolved goals]; ((supplied proof)) PROOF.OPEN GOALS[tmpxadd_r20.lean:3:148: error: unsolved goals]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T04:52:26Z"
+}

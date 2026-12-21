@@ -1,0 +1,18 @@
+ERRORS
+f.lean:20:28: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ a ≤ 5040
+where
+ a := ↑(Nat.lcm 1 ⌊x⌋₊)
+f.lean:20:35: error: unsolved goals
+c : ℝ
+hc : 0 < c
+hosc : Osc c
+x : ℝ
+hx : 5041 ≤ x
+h :
+  Real.exp Real.eulerMascheroniConstant * Real.log (∑ p ∈ Finset.range (⌊x⌋₊ + 1) with Nat.Prime p, Real.log ↑p) *
+      (1 + c / Real.log x) ≤
+    (∏ x ∈ Finset.range (⌊x⌋₊ + 1) with Nat.Prime x, ↑x) / ∏ x ∈ Finset.range (⌊x⌋₊ + 1) with Nat.Prime x, (↑x - 1)
+⊢ Real.exp Real.eulerMascheroniConstant * ↑⌊x⌋₊ * Real.log (Real.log ↑⌊x⌋₊) ≤ ∑ x ∈ ⌊x⌋₊.divisors, ↑x
+f.lean:22:0: info: 'RM36_part3_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

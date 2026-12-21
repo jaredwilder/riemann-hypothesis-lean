@@ -1,0 +1,14 @@
+   MEASURED roots in the interval:
+      7005.0628661749205814
+      7005.1005646726467216
+   MEASURED minimum separation: 0.03769849773
+
+   now scan at steps around the MEASURED separation
+      step / sep     step            sign changes found
+      5              0.18849249      0   <-- MISSED BOTH
+      2              0.075396995     2
+      1              0.037698498     2
+      0.5            0.018849249     2
+      0.2            0.0075396995    2
+
+DONE

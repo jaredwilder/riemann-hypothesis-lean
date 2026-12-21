@@ -1,0 +1,13 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1300:0: info: 'k1_strip_zeros_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1301:0: info: 'k2_offS_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1302:0: info: 'k3_rh_iff_offS_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1303:0: info: 'k4_offS_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1304:0: info: 'k5_offS_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1305:0: info: 'k6_offS_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1306:0: info: 'k7_rh_iff_no_core_offS' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1307:0: info: 'k8_offS_right_parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1308:0: info: 'k9_offS_hourglass' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1309:0: info: 'k10_rh_iff_hourglass_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

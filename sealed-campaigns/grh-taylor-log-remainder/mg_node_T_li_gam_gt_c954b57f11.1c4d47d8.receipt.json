@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "\n  [apply] exact Real.one_half_lt_eulerMascheroniConstant\nf.lean:162:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:164:0: info: 'mg_node_T_li_gam_gt_c954b57f11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/grh-taylor-log-remainder/machinegun-20261028T182031.results.jsonl"
+}

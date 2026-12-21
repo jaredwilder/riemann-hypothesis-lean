@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1172:0: info: 'rh_iff_none_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1173:0: info: 'zeta_real_axis_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

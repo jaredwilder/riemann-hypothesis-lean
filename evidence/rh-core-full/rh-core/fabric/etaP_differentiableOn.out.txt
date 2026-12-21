@@ -1,0 +1,4 @@
+CLEAN
+f.lean:80:0: info: 'etaT_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:81:0: info: 'etaT_summable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:82:0: info: 'etaP_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]

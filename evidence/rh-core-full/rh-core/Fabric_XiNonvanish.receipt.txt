@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:403:0: info: 'Xi_not_zero_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:404:0: info: 'Xi_tail_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

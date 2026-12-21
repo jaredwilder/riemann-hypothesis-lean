@@ -1,0 +1,15 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:84:0: info: 'riemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:101:0: info: 'zeta_zero_iff_completed_zero_of_re_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:111:0: info: 'completedRiemannZeta_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:171:0: info: 'riemannHypothesis_iff_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:216:0: info: 'rh_iff_upper_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:222:0: info: 'rh_imp_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:239:0: info: 'rh_iff_quarter_of_real_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:284:0: info: 'zeta_zero_free_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:303:0: info: 'rh_iff_quarter_outside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:530:0: info: 'riemannZeta_neg_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:549:0: info: 'rh_iff_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:550:0: info: 'rh_iff_quarter_outside_band_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

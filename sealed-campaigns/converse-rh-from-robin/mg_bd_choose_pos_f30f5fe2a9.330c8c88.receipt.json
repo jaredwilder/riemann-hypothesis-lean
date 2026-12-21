@@ -1,0 +1,11 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "kernel_tail": "f.lean:8:10: info: Try this:\n  [apply] exact Nat.choose_pos hj\nf.lean:8:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_bd_choose_pos_f30f5fe2a9' depends on axioms: [propext]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/converse-rh-from-robin/machinegun-20261028T080133.results.jsonl"
+}

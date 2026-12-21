@@ -1,0 +1,54 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-row-weight-normalization-032",
+ "spec": {
+  "id": "rh-row-weight-normalization-032",
+  "imports": "none",
+  "hypotheses": [
+   "(f : Nat -> Nat)",
+   "(hf : forall n, f (n + 1) = (n + 1) * f n)",
+   "(k : Nat)",
+   "(hk : 1 <= k)"
+  ],
+  "conclusion": "f (2 * k + 2) = (2 * k + 2) * ((2 * k + 1) * f (2 * k))",
+  "proof": "by\n  have h1 : f (2 * k + 2) = (2 * k + 2) * f (2 * k + 1) := hf (2 * k + 1)\n  have h2 : f (2 * k + 1) = (2 * k + 1) * f (2 * k) := hf (2 * k)\n  rw [h1, h2]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 1.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-row-weight-normalization-032.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 1.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_row_weight_normalization_032",
+    "clean": true,
+    "axioms": []
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-row-weight-normalization-032\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-row-weight-normalization-032.lean\n  THEOREMS msl_rh_row_weight_normalization_032\n  BACKEND windows\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T04:17:38Z"
+}

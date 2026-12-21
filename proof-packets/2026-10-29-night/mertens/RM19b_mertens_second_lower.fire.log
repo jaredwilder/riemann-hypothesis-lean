@@ -1,0 +1,2 @@
+CLEAN
+f.lean:374:0: info: 'RM19b_mertens_second_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

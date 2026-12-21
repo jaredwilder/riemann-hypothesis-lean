@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 680" role="img" aria-labelledby="title desc">
+<title id="title">RH-L09: exact proof frontier and open assembly</title>
+<desc id="desc">Hardy's infinitely many critical-line zeros is an archived CLEAN Lean theorem. Direct zero-free rectangle height 2.77 includes the critical line; an analytic but not compiled corollary reaches 3.412. Higher 13.1 and 14 certificate graphs are not fully compiled or closed.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111d35"/><stop offset="1" stop-color="#080e1c"/></linearGradient>
+<linearGradient id="solid" x1="0" x2="1"><stop stop-color="#20d5a1"/><stop offset="1" stop-color="#7ef5c9"/></linearGradient>
+<linearGradient id="derived" x1="0" x2="1"><stop stop-color="#1b9ed5"/><stop offset="1" stop-color="#71d8ff"/></linearGradient>
+<linearGradient id="prob" x1="0" x2="1"><stop stop-color="#9b70fc"/><stop offset="1" stop-color="#ceb5ff"/></linearGradient>
+<style>
+.title { font: 700 42px ui-sans-serif,system-ui,Arial; fill: #f5f7fd; }
+.kicker { font: 700 15px ui-sans-serif,system-ui,Arial; fill: #70d6ff; letter-spacing: 3px; }
+.sub { font: 17px ui-sans-serif,system-ui,Arial; fill: #acbad1; }
+.rowtitle { font: 700 22px ui-sans-serif,system-ui,Arial; fill: #f5f7fd; }
+.detail { font: 16px ui-sans-serif,system-ui,Arial; fill: #b6c7dc; }
+.num { font: 700 20px ui-sans-serif,system-ui,Arial; fill: #f8fcff; }
+.axis { font: 15px ui-sans-serif,system-ui,Arial; fill: #9fb1cb; }
+.note { font: 600 15px ui-sans-serif,system-ui,Arial; fill: #dce2ef; }
+</style>
+</defs>
+<rect x="0" y="0" width="1380" height="680" rx="26" fill="url(#bg)"/>
+<rect x="35" y="33" width="1310" height="614" rx="20" fill="#101b30" fill-opacity=".74" stroke="#344761"/>
+<text x="73" y="90" class="kicker">JARED WILDER   /   RIEMANN HYPOTHESIS   /   L09</text>
+<text x="73" y="145" class="title">The verified. The derived. The unfinished.</text>
+<text x="73" y="180" class="sub">One archive. Separate mathematical claims, with their exact proof grades.</text>
+<rect x="71" y="218" rx="14" width="1235" height="91" fill="#37280f" stroke="#c79742"/>
+<text x="96" y="254" class="rowtitle" fill="#ffdf95">HARDY'S THEOREM  ·  CLEAN LEAN RECEIPT</text>
+<text x="96" y="287" class="detail" fill="#f6e1b9">Infinitely many ζ(½ + it) = 0  ·  proven on the critical line, not RH</text>
+<g transform="translate(72,348)">
+<text x="0" y="0" class="rowtitle">2.77</text><text x="88" y="0" class="detail">FULL INCLUSIVE RECTANGLE · CLEAN</text>
+<rect x="0" y="15" rx="9" width="218" height="31" fill="url(#solid)"/>
+<rect x="218" y="15" width="884" height="31" fill="#1b2944"/>
+<text x="230" y="37" class="axis">Lean theorem covers all real points in its domain</text>
+</g>
+<g transform="translate(72,427)">
+<text x="0" y="0" class="rowtitle">3.412</text><text x="88" y="0" class="detail">EXACT ANALYTIC DERIVATION · LEAN ASSEMBLY PENDING</text>
+<rect x="0" y="15" rx="9" width="268" height="31" fill="url(#derived)"/>
+<rect x="268" y="15" width="834" height="31" fill="#1b2944"/>
+<text x="280" y="37" class="axis">4th-order Euler–Maclaurin + exact rational inequality</text>
+</g>
+<g transform="translate(72,506)">
+<text x="0" y="0" class="rowtitle">13.1</text><text x="88" y="0" class="detail">25 CLEAN-LABELLED BOX SOURCES · NO TOP-LEVEL PROOF</text>
+<rect x="0" y="15" rx="9" width="1030" height="31" fill="#a584e9" opacity=".22" stroke="#bb92ff" stroke-dasharray="10 7" stroke-width="2"/>
+<text x="20" y="37" class="note">Bands 6–26 appear composable; independent replay and glue outstanding</text>
+</g>
+<g transform="translate(72,585)">
+<text x="0" y="0" class="rowtitle">14.0</text><text x="88" y="0" class="detail">CONDITIONAL GLUER ONLY · UNDISCHARGED PREMISES</text>
+<rect x="0" y="15" rx="9" width="1102" height="31" fill="#ffb454" opacity=".10" stroke="#efb15e" stroke-dasharray="5 8" stroke-width="2"/>
+<text x="20" y="37" class="note">21 missing box premises in bands 0–33; bands 34–35 not assembled</text>
+</g>
+<text x="1195" y="654" text-anchor="end" class="axis">PRIVATE RESEARCH  ·  RH OPEN</text>
+</svg>

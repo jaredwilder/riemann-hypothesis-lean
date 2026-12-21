@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-trace-blindness-k72",
+ "spec": {
+  "id": "rh-ns-trace-blindness-k72",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (b \u03be u : \u211d), Complex.normSq ((Real.cosh (b * u) : \u2102) * Complex.exp ((\u03be * u : \u211d) * Complex.I)) - Complex.normSq ((Real.sinh (b * u) : \u2102) * Complex.exp ((\u03be * u : \u211d) * Complex.I)) = 1",
+  "proof": "by\n  intro b \u03be u\n  have h : Complex.normSq (Complex.exp ((\u03be * u : \u211d) * Complex.I)) = 1 := by\n    rw [Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]; norm_num\n  rw [Complex.normSq_mul, Complex.normSq_mul, h, Complex.normSq_ofReal, Complex.normSq_ofReal]\n  have hc := Real.cosh_sq (b * u)\n  nlinarith [hc]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 46.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-trace-blindness-k72.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 36.4,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_trace_blindness_k72",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-trace-blindness-k72\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-trace-blindness-k72.lean\n  THEOREMS msl_rh_ns_trace_blindness_k72\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T14:13:15Z"
+}

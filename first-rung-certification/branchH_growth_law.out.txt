@@ -1,0 +1,14 @@
+   vertical roughness vs height; BOTH normalizations printed (no post hoc choice)
+      j      gamma      rough     rough/log(g)   rough/g^0.25
+      10     49.77383   4.85112   1.24149        1.82638
+      40     122.9468   5.19752   1.08017        1.56087
+      100    236.5242   5.75417   1.05271        1.46728
+      200    396.3819   6.05777   1.0126         1.35764
+      400    679.7422   6.5594    1.00578        1.28463
+      800    1183.713   7.34828   1.03842        1.25278
+   15.0s
+
+   READING: the column that settles names the law; if neither settles, five points cannot
+   determine it and the campaign says so.
+
+DONE

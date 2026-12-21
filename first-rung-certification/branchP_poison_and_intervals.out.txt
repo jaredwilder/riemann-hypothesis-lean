@@ -1,0 +1,39 @@
+
+branch P, round fifty seven -- THE POISON ARM, AND INTERVAL INPUTS.
+
+Two obligations this branch owes before its enclosure may be used.
+
+ONE, THE POISON. The campaign's law: an arm that only ever accepts proves nothing. The
+containment check must be shown capable of FAILING. It is run again with the remainder bound
+deleted and the expansion truncated hard, where the true remainder is large and a claim of zero
+remainder is a lie the check must catch.
+
+TWO, INTERVAL INPUTS. The enclosure so far takes a POINT. A rigorous integral needs the
+integrand enclosed over a whole panel, which means feeding the expansion an interval in the
+height variable and accepting whatever dependency blow-up it produces. That width is the thing
+that decides whether a certified quadrature is affordable, and it is measured here rather than
+assumed.
+
+=== ARM ONE: the poison. remainder bound deleted, expansion truncated to N=3, M=1
+                   s   contains zeta?   claimed radius
+  0.5+14.1347251417j               NO              0.0
+          0.75+14.0j               NO              0.0
+           0.6+50.0j               NO              0.0
+  the check REFUSED 3 of 3 poisoned enclosures
+
+=== ARM TWO: interval inputs. the height variable given a genuine width
+  sigma    t width      enclosure width         radius
+   0.75      1e-03      6.488830879e-03      5.629e-27
+   0.75      1e-02      6.488637045e-02       1.66e-26
+   0.75      1e-01      6.482942869e-01      1.516e-25
+   0.75      1e+00            UNBOUNDED     ValueError
+
+DISCRIMINATING QUANTITY (law SA18):
+  arm one: how many poisoned enclosures the check refused, of three
+  arm two: how the enclosure width scales with the panel width
+
+  FALSIFIER  MEASURE both arms.
+             DEAD IF the poison passes, since a check that never fails checks nothing,
+             or if the enclosure width does not shrink with the panel width, since a
+             certified quadrature would then be unaffordable at any resolution.
+  FALSIFIER_VERDICT SURVIVED

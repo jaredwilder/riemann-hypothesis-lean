@@ -1,0 +1,14 @@
+   FIXED: one complex pair at imag 0.5, position 2   VARIED: n only   (K811)
+      n      pivots until failure     n (a count would need)   time
+      6      3                        6                        0.0s
+      10     5                        10                       0.0s
+      16     9                        16                       0.0s
+      24     10                       24                       0.0s
+      32     10                       32                       0.0s
+
+   CONTROL: all-real configurations must show NO failure
+      n=6     all real -> no failure (correct)
+      n=16    all real -> no failure (correct)
+      n=32    all real -> FALSE ALARM at 28
+
+DONE

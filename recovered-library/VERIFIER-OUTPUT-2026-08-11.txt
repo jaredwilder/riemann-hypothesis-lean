@@ -1,0 +1,8 @@
+PASS check_reciprocal_map
+PASS check_round8_factorization
+PASS check_condensation_r3
+PASS check_terminal_r2_symmetrized_integrand
+PASS check_positive_mixture_counterexample
+PASS check_tilted_ratio_identity_symbolic
+PASS 6/6 algebraic checks
+NOTE: These checks verify identities only; they do not prove the Riemann Hypothesis.

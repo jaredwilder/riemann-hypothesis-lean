@@ -1,0 +1,2 @@
+CLEAN
+f.lean:68:0: info: 'RM05_reexpand_complex' depends on axioms: [propext, Classical.choice, Quot.sound]

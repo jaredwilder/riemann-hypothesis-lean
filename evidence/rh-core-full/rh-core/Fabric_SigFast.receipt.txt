@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:36:0: info: 'tfast' depends on axioms: [propext, Classical.choice, Quot.sound]

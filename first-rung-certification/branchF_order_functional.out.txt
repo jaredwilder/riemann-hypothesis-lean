@@ -1,0 +1,16 @@
+   SYMBOLIC SCREEN (SA15): predicted real-part difference = (w'-w)*s = 1.0 * s
+      s            real F          complex F       |diff real part|   predicted (w'-w)s
+      0.1          9.1             9.0             0.1                0.1
+      0.01         9.01            9.0             0.01               0.01
+      0.001        9.001           9.0             0.001              0.001
+      0.0001       9.0001          9.0             0.0001             0.0001
+      0.00001      9.00001         9.0             1.0e-5             1.0e-5
+
+   CONTROL: equal weights must give ZERO difference (the symmetric case)
+      w=w'=1.0  s=0.1        |diff| = 0.0
+      w=w'=1.0  s=0.001      |diff| = 0.0
+
+   READING: first-order difference with unequal weights and exactly zero with equal ones
+   confirms the escape is the ORDERING, not the weight values.
+
+DONE

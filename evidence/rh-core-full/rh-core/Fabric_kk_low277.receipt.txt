@@ -1,0 +1,9 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1174:0: info: 'P2_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1175:0: info: 'emD_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1341:0: info: 'emR_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1342:0: info: 'zeta_second_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1343:0: info: 'P277' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1344:0: info: 'zeta_ne_zero_low_277' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

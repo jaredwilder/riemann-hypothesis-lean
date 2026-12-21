@@ -1,0 +1,7 @@
+CLEAN
+f.lean:3423:0: info: 'rc_rh_iff_core_above_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3470:0: info: 'alch_core_upper_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3471:0: info: 'alch_core_abs_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3472:0: info: 'alch_rh_verified_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3508:0: info: 'alch_rh_of_right_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3509:0: info: 'alch_rh_iff_right_core_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]

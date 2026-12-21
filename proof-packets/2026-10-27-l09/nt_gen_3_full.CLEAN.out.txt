@@ -1,0 +1,4 @@
+CLEAN
+f.lean:2351:0: info: 'nt_gen_3_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2352:0: info: 'L_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2353:0: info: 'nt_gen_3_full' depends on axioms: [propext, Classical.choice, Quot.sound]

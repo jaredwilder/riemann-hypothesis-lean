@@ -1,0 +1,37 @@
+   STEP 0  verify the pair-moment formulas against direct summation
+      g=1      p2 direct -1.5               formula -1.5               | p4 direct -0.875               formula -0.875
+      g=3.7    p2 direct -26.88             formula -26.88             | p4 direct 333.8872             formula 333.8872
+      g=13.5   p2 direct -364.0             formula -364.0             | p4 direct 65883.5              formula 65883.5
+
+   STEP 1  solve u+v and uv from the two matched moments, then the discriminant
+      d      t        u+v              uv               DISC = (u+v)^2-4uv   admissible?
+      0.01   5        49.9998          625.005          -0.04                no
+      0.01   13.5     364.4998         33215.09895      -0.2916              no
+      0.01   40       3199.9998        2560000.32       -2.56                no
+      0.3    5        49.82            629.5081         -36.0                no
+      0.3    13.5     364.32           33247.8756       -262.44              no
+      0.3    40       3199.82          2560288.008      -2304.0              no
+      1.0    5        48.0             676.0            -400.0               no
+      1.0    13.5     362.5            33580.5625       -2916.0              no
+      1.0    40       3198.0           2563201.0        -25600.0             no
+      3.0    5        32.0             1156.0           -3600.0              no
+      3.0    13.5     346.5            36576.5625       -26244.0             no
+      3.0    40       3182.0           2588881.0        -230400.0            no
+
+   STEP 2  the discriminant in closed form: compare DISC against -16 d^2 t^2 ... and against
+      other candidate closed forms, printing the ratio so a match is visible not asserted
+      d      t        DISC                 DISC / (d^2 t^2)      DISC / (d t)^2 *(-16)?
+      0.01   5        -0.04                -16.0                 1.0
+      0.01   13.5     -0.2916              -16.0                 1.0
+      0.01   40       -2.56                -16.0                 1.0
+      0.3    5        -36.0                -16.0                 1.0
+      0.3    13.5     -262.44              -16.0                 1.0
+      0.3    40       -2304.0              -16.0                 1.0
+      1.0    5        -400.0               -16.0                 1.0
+      1.0    13.5     -2916.0              -16.0                 1.0
+      1.0    40       -25600.0             -16.0                 1.0
+      3.0    5        -3600.0              -16.0                 1.0
+      3.0    13.5     -26244.0             -16.0                 1.0
+      3.0    40       -230400.0            -16.0                 1.0
+
+DONE

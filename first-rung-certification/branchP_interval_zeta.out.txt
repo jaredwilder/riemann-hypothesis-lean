@@ -1,0 +1,36 @@
+
+branch P, round fifty six -- A RIGOROUS ENCLOSURE OF THE ZETA FUNCTION.
+
+BN218 is a missing tool, not an argument: both sealed decision theorems take a BOUND as a
+hypothesis, and this machine can produce floats and not bounds. The arithmetic library's
+interval context refuses the zeta function but supports complex intervals, logarithms,
+exponentials and powers -- everything an Euler-Maclaurin enclosure needs.
+
+    zeta(s) = sum_{n<N} n^-s + N^-s/2 + N^(1-s)/(s-1)
+              + sum_{k=1..M} B_2k/(2k)! * (s)_{2k-1} * N^(-s-2k+1) + E_M
+
+with the standard remainder bound
+
+    |E_M| <= |(s + 2M+1)/(Re s + 2M+1)| * |T_{M+1}|,     T_j = the j-th correction term.
+
+Every Bernoulli number is taken as an EXACT rational and divided in interval arithmetic, so no
+constant is hand-typed and no rounding is trusted.
+
+CALIBRATION FIRST, as the campaign's own law requires: the enclosure is checked to CONTAIN the
+library's own value of zeta at every probe point before it is used for anything.
+
+                     s             enclosure real  contains zeta?       radius
+          (2.0 + 0.0j)              1.64493406685             YES    1.869e-34
+         (1.2 + 10.0j)              1.34109697317             YES    1.768e-29
+        (0.75 + 14.0j)             0.192576246408             YES    4.625e-27
+  (0.5 + 14.13472514j)          4.32550602007e-12             YES    1.047e-26
+         (0.5 + 30.0j)             -0.12064228759             YES    1.136e-20
+         (0.6 + 50.0j)            0.0651558883053             YES    9.469e-16
+
+DISCRIMINATING QUANTITY (law SA18): whether the enclosure CONTAINS the library value
+at every probe, and the width of the certified radius.
+
+  FALSIFIER  MEASURE containment at every probe point.
+             DEAD IF the library's value falls outside any enclosure, which would
+             mean the remainder bound is wrong and the tool is worse than useless.
+  FALSIFIER_VERDICT SURVIVED

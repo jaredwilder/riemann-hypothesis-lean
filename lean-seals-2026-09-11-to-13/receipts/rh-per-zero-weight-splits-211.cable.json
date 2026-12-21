@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-per-zero-weight-splits-211",
+ "spec": {
+  "id": "rh-per-zero-weight-splits-211",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(r : \u211d)",
+   "(hr : 0 < r)"
+  ],
+  "conclusion": "\u2200 \u03c1 : \u211d, 0 < \u03c1 \u2192 \u03c1 \u2264 r \u2192 (Real.log (r / \u03c1) = Real.log r - Real.log \u03c1 \u2227 0 \u2264 \u03c1 * Real.log (r / \u03c1))",
+  "proof": "by\n  intro \u03c1 h\u03c10 h\u03c1r\n  have h1 : Real.log (r / \u03c1) = Real.log r - Real.log \u03c1 :=\n    Real.log_div (ne_of_gt hr) (ne_of_gt h\u03c10)\n  have h2 : 0 \u2264 Real.log (r / \u03c1) := by\n    refine Real.log_nonneg ?_\n    rw [le_div_iff\u2080 h\u03c10]\n    linarith\n  constructor\n  \u00b7 exact h1\n  \u00b7 exact mul_nonneg (le_of_lt h\u03c10) h2"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 73.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-per-zero-weight-splits-211.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 62.7,
+  "declarations": [
+   {
+    "declaration": "msl_rh_per_zero_weight_splits_211",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-per-zero-weight-splits-211\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-per-zero-weight-splits-211.lean\n  THEOREMS msl_rh_per_zero_weight_splits_211\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T22:32:18Z"
+}

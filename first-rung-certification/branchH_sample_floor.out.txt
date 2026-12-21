@@ -1,0 +1,13 @@
+   the per-piece FLOOR against region height; ladder from 1, truth computed
+      height   true count   minimum NP per side
+      1        1            2
+      2        2            2
+      4        4            2
+      8        8            2
+      16       16           2
+      32       32           2
+
+   READING: a floor CONSTANT in height leaves K1043 binding. A floor that GROWS means
+   decomposition is even worse than linear. A floor that FALLS is the escape.
+
+DONE

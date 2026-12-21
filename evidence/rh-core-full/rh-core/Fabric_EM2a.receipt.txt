@@ -1,0 +1,3 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:871:0: info: 'EM.zeta_ne_zero_low2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:934:0: info: 'EM.emR_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "65f00530c5d4c861b8e7edbc1786ed32fd67580aedf268ab6d80e6ea0b33dcb7",
+ "backend": "box:local-w1-c0",
+ "box_file": "SeqAttack_rh_firehose_msl_rh_square_free_entry_068_w1B0",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w1-c0.lean.msl_rh_square_free_entry_068.local-w1-c0.json"
+}

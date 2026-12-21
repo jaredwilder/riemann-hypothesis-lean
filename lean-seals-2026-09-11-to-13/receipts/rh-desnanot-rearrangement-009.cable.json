@@ -1,0 +1,58 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-desnanot-rearrangement-009",
+ "spec": {
+  "id": "rh-desnanot-rearrangement-009",
+  "imports": "none",
+  "hypotheses": [
+   "(c p s : Nat)",
+   "(hdj : s + p = c * c)"
+  ],
+  "conclusion": "c * c - p = s \u2227 p \u2264 c * c \u2227 s \u2264 c * c",
+  "proof": "by\n  refine \u27e8by omega, by omega, by omega\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 92.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-desnanot-rearrangement-009.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 92.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_desnanot_rearrangement_009",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-desnanot-rearrangement-009\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-desnanot-rearrangement-009.lean\n  THEOREMS msl_rh_desnanot_rearrangement_009\n  BACKEND windows\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T17:33:53Z"
+}

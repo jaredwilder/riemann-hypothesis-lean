@@ -1,0 +1,11 @@
+   ADDITIVITY of the separator over stacked regions
+      [0.5,3.5]  = 3.0000001
+      [3.5,6.5]  = 4.0000006
+      [0.5,6.5]  = 7.0000017
+      a + b = 7.0000007   vs   c = 7.0000017   additive? True
+
+   READING: additivity means a verdict on [0,2T] is DETERMINED by verdicts on its parts,
+   so the wall's arbitrary separating predicate must also be additive -- and an additive
+   predicate on counts is a linear functional, not an arbitrary one.
+
+DONE

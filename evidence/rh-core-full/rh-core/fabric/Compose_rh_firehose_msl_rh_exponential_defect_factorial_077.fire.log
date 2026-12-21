@@ -1,0 +1,10 @@
+ERRORS
+f.lean:73:5: error: linarith failed to find a contradiction
+case h1
+j : ℕ
+a✝ :
+  (j + 2) * (j.factorial * (j + 2).factorial) <
+    (j + 2) * ((j + 1).factorial * (j + 1).factorial) + j.factorial * (j + 2).factorial
+⊢ False
+failed
+f.lean:75:0: info: 'compose_rh_firehose_msl_rh_exponential_defect_factorial_077' depends on axioms: [sorryAx]

@@ -1,0 +1,17 @@
+   S2: peak power times |rho|^2 should be CONSTANT (prediction from the explicit formula)
+      gamma        power           |rho|^2        power*|rho|^2     ratio to first
+      14.134725    4.517165e-03    200.04         9.036157e-01      1.000
+      21.022040    2.012095e-03    442.18         8.897003e-01      0.985
+      25.010858    1.579937e-03    625.79         9.887137e-01      1.094
+      30.424876    1.087683e-03    925.92         1.007110e+00      1.115
+      32.935062    1.118325e-03    1084.97        1.213347e+00      1.343
+      37.586178    5.762578e-04    1412.97        8.142355e-01      0.901
+      40.918719    6.588384e-04    1674.59        1.103285e+00      1.221
+      43.327073    4.658932e-04    1877.49        8.747077e-01      0.968
+
+   spread of power*|rho|^2 across eight ordinates: 1.490
+   READING: a spread near 1 confirms the explicit formula's amplitude law from primes
+   alone; a large spread means the window or the range dominates and the test is not yet
+   measuring the amplitudes.
+
+DONE

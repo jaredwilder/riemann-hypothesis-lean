@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\jared\Local Sites\woocommerce-enterprise\oracle\evidence\rh-core\fabric\kcheck.py", line 13, in <module>
+    src = open(path, encoding="utf-8").read()
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'LagariasUpTo20000.lean'

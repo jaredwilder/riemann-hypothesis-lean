@@ -1,0 +1,66 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-row-weight-normalization-031",
+ "spec": {
+  "id": "rh-row-weight-normalization-031",
+  "imports": "none",
+  "hypotheses": [
+   "(f : Nat -> Nat)",
+   "(hf : forall n, f (n + 1) = (n + 1) * f n)",
+   "(k : Nat)",
+   "(hk : 1 <= k)"
+  ],
+  "conclusion": "f (2 * k + 2) = (2 * k + 2) * ((2 * k + 1) * f (2 * k))",
+  "proof": "by\n  have h1 : f (2 * k + 2) = (2 * k + 2) * f (2 * k + 1) := hf (2 * k + 1)\n  have h2 : f (2 * k + 1) = (2 * k + 1) * f (2 * k) := hf (2 * k)\n  have h3 : f (2 * k) = (2 * k) * f (2 * k - 1) := by\n    have : 2 * k - 1 + 1 = 2 * k := by omega\n    rw [\u2190 this]; exact hf (2 * k - 1)\n  rw [h1, h2]\n  ac_rfl"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[tmpkvos36fl.lean:10:2: error: No goals to be solved]"
+ ],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 6.2,
+   "errors": [
+    "tmpkvos36fl.lean:10:2: error: No goals to be solved"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-row-weight-normalization-031.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 1,
+  "seconds": 6.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_row_weight_normalization_031",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "tmpkvos36fl.lean:10:2: error: No goals to be solved"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-row-weight-normalization-031\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-row-weight-normalization-031.lean\n  THEOREMS msl_rh_row_weight_normalization_031\n  BACKEND windows\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[tmpkvos36fl.lean:10:2: error: No goals to be solved]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T04:17:27Z"
+}

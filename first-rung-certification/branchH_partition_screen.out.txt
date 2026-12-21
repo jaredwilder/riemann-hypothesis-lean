@@ -1,0 +1,11 @@
+   finite partitions: is any class PURE (no on-line and off-line together)?
+      partition                 #classes   mixed classes   pure?   reads Re?
+      height band mod 4         4          1               no      no
+      parity of floor(Im)       2          1               no      no
+      height / gap mod 3        3          1               no      no
+      distance to the line      2          0               YES     YES
+
+   READING: a PURE finite partition that does NOT read Re(z) is the quotient escape.
+   A pure one that reads Re(z) presupposes the target, as always.
+
+DONE

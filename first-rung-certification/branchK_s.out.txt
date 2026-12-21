@@ -1,0 +1,21 @@
+   CONTROL FIRST: predicted mean spacing 2pi/log(t/2pi) vs the measured local gaps
+      around t    predicted spacing   measured mean gap   ratio
+      50          3.029288            2.9744487           0.981897
+      150         1.9803543           2.0154213           1.01771
+      300         1.6252817           1.6122925           0.992008
+      600         1.3781779           1.3839977           1.00422
+
+   THE UNFOLDED DISPLACEMENT, d = 0.1 fixed
+      t            raw strength (t^-4, normalized)   unfolded displacement D(t)
+      25           1.0                               0.021979278
+      100          0.00390625                        0.044042838
+      1000         3.90625e-7                        0.080689618
+      10000        3.90625e-11                       0.1173364
+      1000000      3.90625e-19                       0.19062996
+      1000000000   3.90625e-31                       0.3005703
+
+   READING: the unfolded displacement GROWS like log t while every raw instrument decays
+   like t^-4. If an instrument can be built in the unfolded coordinate, the campaign's
+   isolated obstruction is a property of the COORDINATE, not of the object.
+
+DONE

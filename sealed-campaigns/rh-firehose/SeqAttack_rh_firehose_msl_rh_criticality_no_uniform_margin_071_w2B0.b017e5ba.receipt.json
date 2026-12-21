@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "12234d391f8c81cad63be56ccc4a2be05eecdcca1ae1f10a2f055a1cf81594bb",
+ "backend": "box:local-w2-c0",
+ "box_file": "oracle/sequitur/campaigns/rh-firehose/bundles/local-w2-c0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w2-c0.lean.msl_rh_criticality_no_uniform_margin_071.local-w2-c0.json"
+}

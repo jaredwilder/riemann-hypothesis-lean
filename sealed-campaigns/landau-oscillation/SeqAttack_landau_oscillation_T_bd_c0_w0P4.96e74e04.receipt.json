@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "1e9d5c412af695e7544b75dced9ac9e31292970288115d355c2a3f6f0922fb94",
+ "backend": "box:local-w0-c12",
+ "box_file": "oracle/sequitur/campaigns/landau-oscillation/bundles/local-w0-c12.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/box-receipts/local-w0-c12.lean.T_bd_c0.local-w0-c12.json"
+}

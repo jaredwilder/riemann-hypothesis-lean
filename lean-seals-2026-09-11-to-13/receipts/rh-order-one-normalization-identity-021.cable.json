@@ -1,0 +1,66 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-order-one-normalization-identity-021",
+ "spec": {
+  "id": "rh-order-one-normalization-identity-021",
+  "imports": "none",
+  "hypotheses": [
+   "(f : Nat -> Nat)",
+   "(hf : forall n, f (n + 1) = (n + 1) * f n)",
+   "(n : Nat)"
+  ],
+  "conclusion": "(n + 2) * (f (n + 1) * f (n + 1)) = (n + 1) * (f n * f (n + 2))",
+  "proof": "by\n  have h1 : f (n + 1) = (n + 1) * f n := hf n\n  have h2 : f (n + 2) = (n + 2) * f (n + 1) := hf (n + 1)\n  rw [h2, h1]\n  ring"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[tmpeypqyam1.lean:7:3: error: unknown tactic]",
+  "((supplied proof)) PROOF.OPEN GOALS[tmpeypqyam1.lean:3:191: error: unsolved goals]"
+ ],
+ "axioms": [
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 1.8,
+   "errors": [
+    "tmpeypqyam1.lean:7:3: error: unknown tactic",
+    "tmpeypqyam1.lean:3:191: error: unsolved goals"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-order-one-normalization-identity-021.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 1,
+  "seconds": 1.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_order_one_normalization_identity_021",
+    "clean": false,
+    "axioms": [
+     "sorryAx"
+    ]
+   }
+  ],
+  "errors": [
+   "tmpeypqyam1.lean:7:3: error: unknown tactic",
+   "tmpeypqyam1.lean:3:191: error: unsolved goals"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-order-one-normalization-identity-021\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-order-one-normalization-identity-021.lean\n  THEOREMS msl_rh_order_one_normalization_identity_021\n  BACKEND windows\n  AXIOMS sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[tmpeypqyam1.lean:7:3: error: unknown tactic]; ((supplied proof)) PROOF.OPEN GOALS[tmpeypqyam1.lean:3:191: error: unsolved goals]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-11T18:52:45Z"
+}

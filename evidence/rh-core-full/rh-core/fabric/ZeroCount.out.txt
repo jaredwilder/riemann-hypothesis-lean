@@ -1,0 +1,9 @@
+CLEAN
+f.lean:163:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+f.lean:309:0: info: 'Xi_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:310:0: info: 'Xi_zero_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:311:0: info: 'zeta_zero_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:312:0: info: 'Xi_zero_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:313:0: info: 'Xi_sign_changes_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]

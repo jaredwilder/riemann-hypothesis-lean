@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:12:0: info: 'r1_c_div_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]

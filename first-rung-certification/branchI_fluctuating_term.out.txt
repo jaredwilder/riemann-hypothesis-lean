@@ -1,0 +1,13 @@
+   S(T) sampled densely between consecutive zeros (midpoints), 600 zeros
+      samples                : 599
+      max |S(T)|             : 0.44535826   at T = 727.73094
+      |S| > 1                : 0  (0.00%)
+      |S| > 1.5              : 0  (0.00%)
+      highest zero used      : 939.0243009
+
+   THE GAP, EXACTLY: a single violating quadruple raises the regional count by 2.
+   For the smooth part alone to miss it, S would have to differ by 2 between worlds.
+   max |S| here = 0.445358, so on THIS range a single quadruple is NOT absorbable.
+   S(T) is unbounded in the limit, so this is a statement about the tested range only.
+
+DONE

@@ -1,0 +1,12 @@
+   does the signature count REAL roots without knowing their separations?
+      config                              #real  signature   match?
+      0 complex pairs                     6      6           YES
+      1 complex pairs                     4      4           YES
+      2 complex pairs                     2      2           YES
+      6 real, two 1e-9 apart              6      6           YES
+      6 real, two 1e-15 apart             6      5           NO
+
+   READING: correct signature on CLOSE real roots means the count needs no separation
+   bound -- which is exactly what branch E lacked.
+
+DONE

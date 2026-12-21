@@ -1,0 +1,58 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-multiplicative-telescope-010",
+ "spec": {
+  "id": "rh-multiplicative-telescope-010",
+  "imports": "none",
+  "definitions": "def prodTo (g : Nat \u2192 Nat) : Nat \u2192 Nat\n  | 0 => 1\n  | (n+1) => prodTo g n * g n",
+  "hypotheses": [
+   "(f g : Nat \u2192 Nat)",
+   "(h : \u2200 n, f (n+1) = f n * g n)",
+   "(n : Nat)"
+  ],
+  "conclusion": "f n = f 0 * prodTo g n",
+  "proof": "by\n  induction n with\n  | zero => simp [prodTo]\n  | succ n ih =>\n    rw [h n, ih, prodTo, Nat.mul_assoc]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 68.6,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-multiplicative-telescope-010.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 68.6,
+  "declarations": [
+   {
+    "declaration": "msl_rh_multiplicative_telescope_010",
+    "clean": true,
+    "axioms": [
+     "propext"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-multiplicative-telescope-010\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-multiplicative-telescope-010.lean\n  THEOREMS msl_rh_multiplicative_telescope_010\n  BACKEND windows\n  AXIOMS propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T17:44:24Z"
+}

@@ -1,0 +1,10 @@
+   STEP 0 (K958): verification to index 12, PAST the degree 4
+      recursion: ['4', '10', '30', '100', '354', '1300', '4890', '18700', '72354']
+      true     : ['4', '10', '30', '100', '354', '1300', '4890', '18700', '72354']
+      MATCH to index 12: True
+
+   CONTROL: all-real vs complex-pair, POWER SUM Hankel leading minors
+      ALL REAL 1,2,3,4       minors ['4', '20', '80', '144']  negative at NONE
+      TWO real + conj pair   minors ['4', '43', '-1412', '-115600']  negative at [3, 4]
+
+DONE

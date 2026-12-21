@@ -1,0 +1,10 @@
+   minimum samples PER SIDE for a correct box count, vs box height  (K811)
+      n     true    min NP     NP/n     time-ish
+      4     6       25         6.25     0.0s
+      8     10      25         3.125    0.0s
+      16    18      25         1.5625   0.0s
+      32    34      25         0.78125  0.0s
+
+   READING: a CONSTANT NP/n is linear cost in the height; a constant NP is bounded cost.
+
+DONE

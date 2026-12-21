@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "60f7aceadeb77ad9c383b51ced8550fd5275bf70151590f60fbc9c40d6343222",
+ "backend": "box:gpu-20261028T163340Z",
+ "box_file": "oracle/evidence/msl-machine/campaigns/wilder-sequitur-attack/obligations/SeqAttack_landau_oscillation_T_psi_partial_nonneg_w1B0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/box-receipts/SeqAttack_landau_oscillation_T_psi_partial_nonneg_w1B0.lean.T.gpu-20261028T163340Z.json"
+}

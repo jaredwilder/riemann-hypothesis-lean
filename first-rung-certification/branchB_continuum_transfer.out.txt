@@ -1,0 +1,13 @@
+   dense scan of the extreme-ray profile, step 0.25, c in [0,40], 161 points
+      minimum value        -7.770510e-12  at c = 7.00
+      max |slope| between neighbours (empirical Lipschitz): 2.4263e-01
+      guaranteed lower bound between grid points: min - lip*step/2 = -3.032911e-02
+
+      grid points with negative value: 2
+         c=6.75  -2.740803e-12
+         c=7.00  -7.770510e-12
+
+   READING: a positive guaranteed lower bound would prove nonnegativity on the whole
+   interval from a finite scan; a negative one means the scan cannot conclude.
+
+DONE

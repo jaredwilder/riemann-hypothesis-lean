@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-cone-reduction-sylvester-k60b",
+ "spec": {
+  "id": "rh-ns-cone-reduction-sylvester-k60b",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (m n : \u2115) (V : Matrix (Fin n) (Fin m) \u2102) (J : Matrix (Fin m) (Fin m) \u2102) (t : \u2102), Matrix.det (1 + t \u2022 (V * J * V.conjTranspose)) = Matrix.det (1 + t \u2022 (V.conjTranspose * V * J))",
+  "proof": "by\n  intro m n V J t\n  have h := Matrix.det_one_add_mul_comm (t \u2022 (V * J)) V.conjTranspose\n  have e1 : t \u2022 (V * J * V.conjTranspose) = (t \u2022 (V * J)) * V.conjTranspose := by rw [Matrix.smul_mul]\n  have e2 : t \u2022 (V.conjTranspose * V * J) = V.conjTranspose * (t \u2022 (V * J)) := by rw [Matrix.mul_smul, Matrix.mul_assoc]\n  rw [e1, e2]\n  exact h"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 7.8,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-cone-reduction-sylvester-k60b.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 4.1,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_cone_reduction_sylvester_k60b",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-cone-reduction-sylvester-k60b\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-cone-reduction-sylvester-k60b.lean\n  THEOREMS msl_rh_ns_cone_reduction_sylvester_k60b\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T13:44:44Z"
+}

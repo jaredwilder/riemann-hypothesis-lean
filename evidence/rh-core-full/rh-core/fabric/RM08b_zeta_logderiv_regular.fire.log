@@ -1,0 +1,26 @@
+ERRORS
+f.lean:27:15: error: Invalid field `dslope`: The environment does not contain `Exists.dslope`, so it is not possible to project the field `dslope` from an expression
+  hfa
+of type `∃ p, HasFPowerSeriesAt f p 1`
+f.lean:28:8: error: No goals to be solved
+f.lean:40:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun y => id y - 1) * riemannZeta) s
+in the target expression
+  deriv (fun s => (s - 1) * riemannZeta s) s = riemannZeta s + (s - 1) * deriv riemannZeta s
+
+f : ℂ → ℂ := Function.update (fun s => (s - 1) * riemannZeta s) 1 1
+hfdef : f = Function.update (fun s => (s - 1) * riemannZeta s) 1 1
+hloc : ∀ (z : ℂ), z ≠ 1 → f =ᶠ[𝓝 z] fun s => (s - 1) * riemannZeta s
+hfd : ∀ᶠ (z : ℂ) in 𝓝[≠] 1, DifferentiableAt ℂ f z
+hfc : ContinuousAt f 1
+hfa : AnalyticAt ℂ f 1
+hf1 : f 1 = 1
+hne : ∀ᶠ (s : ℂ) in 𝓝[≠] 1, f s ≠ 0
+s : ℂ
+hs : f s ≠ 0
+hs1 : s ∈ {1}ᶜ
+hfs : f s = (s - 1) * riemannZeta s
+hz : riemannZeta s ≠ 0
+hsub : s - 1 ≠ 0
+⊢ deriv (fun s => (s - 1) * riemannZeta s) s = riemannZeta s + (s - 1) * deriv riemannZeta s
+f.lean:48:0: info: 'RM08_zeta_logderiv_regular' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

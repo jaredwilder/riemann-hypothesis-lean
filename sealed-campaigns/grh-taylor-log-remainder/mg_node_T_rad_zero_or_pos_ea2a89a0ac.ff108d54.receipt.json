@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "isabled with `set_option linter.unusedTactic false`\nf.lean:163:372: warning: 'done' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:165:0: info: 'mg_node_T_rad_zero_or_pos_ea2a89a0ac' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "refine ⟨?_, ?_⟩\n  all_goals (first | (omega; done) | (decide; done) | (trivial; done) | ((constructor <;> intro <;> omega); done) | (ring; done) | (linarith; done) | (nlinarith; done) | (norm_num; done) | (simp; done) | ((intros; nlinarith [sq_nonneg x, sq_nonneg (x - 1), sq_nonneg (x + 1)]); done) | ((intros; nlinarith [sq_nonneg x, mul_self_nonneg x]); done) | ((intros; positivity); done))",
+ "found_in": "oracle/sequitur/campaigns/grh-taylor-log-remainder/machinegun-20261028T182111.results.jsonl"
+}

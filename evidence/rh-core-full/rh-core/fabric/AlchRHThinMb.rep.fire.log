@@ -1,0 +1,4 @@
+ERRORS
+f.lean:3453:10: error: Unknown identifier `rc_full_shot_2`
+f.lean:3488:0: info: 'alch_rh_iff_thin_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+f.lean:3489:0: info: 'alch_rh_of_thin_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

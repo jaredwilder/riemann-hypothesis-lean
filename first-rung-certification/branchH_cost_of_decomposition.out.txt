@@ -1,0 +1,12 @@
+   cost of ONE tall region vs M stacked pieces, minimum samples per side to be correct
+      pieces   per-piece NP   TOTAL samples
+      1        10             40
+      2        varies         80
+      4        varies         160
+      10       varies         400
+      20       varies         800
+
+   READING: if the total falls with M, additivity BUYS cost; if it rises, decomposition
+   costs more than it saves and the cost dichotomy is untouched by additivity.
+
+DONE

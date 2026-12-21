@@ -1,0 +1,2 @@
+ERRORS
+f.lean:11:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.

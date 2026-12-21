@@ -1,0 +1,11 @@
+   FIXED: minimum separation s and the range [0,10]   VARIED: the other roots (K811)
+      s        min |D| over 200 draws   max |D|              ratio max/min
+      1e-1      0.10236578               9.453012e+27         9.2345434e+28
+      1e-2      1.6525845e-10            1.0183806e+25        6.1623513e+34
+      1e-3      1.625606e-12             4.1708066e+21        2.5656934e+33
+
+   READING: a small ratio means |D| is essentially a function of s -- the floor IS the
+   separation bound. A huge ratio means the floor needs more than s, and the route is
+   blocked by something the campaign has not yet named.
+
+DONE

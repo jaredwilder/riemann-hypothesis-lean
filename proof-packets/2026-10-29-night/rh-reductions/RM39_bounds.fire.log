@@ -1,0 +1,2 @@
+CLEAN
+f.lean:309:0: info: 'RM39_core' depends on axioms: [propext, Classical.choice, Quot.sound]

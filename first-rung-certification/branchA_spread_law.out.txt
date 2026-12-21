@@ -1,0 +1,20 @@
+   dS/dt exactly: S = sum (z_k-z_j)^2, under the repulsive drift
+      cfg   n    S(0)          dS/dt (numeric)   dS/dt = 2n(n-1)*? 
+      0     6    151.33361     360.0             6.0
+      1     6    231.62767     360.0             6.0
+      2     6    529.40305     360.0             6.0
+      3     6    151.19462     360.0             6.0
+
+   READING: if dS/dt is a CONSTANT depending only on n, S is exactly linear in t and
+   the spread is an exactly known function of time -- a bound in BOTH directions.
+
+   check across sizes:
+      n     dS/dt          dS/dt / (2n(n-1))
+      3     36.0           3.0
+      4     96.0           4.0
+      5     200.0          5.0
+      6     360.0          6.0
+      8     896.0          8.0
+      10    1800.0         10.0
+
+DONE

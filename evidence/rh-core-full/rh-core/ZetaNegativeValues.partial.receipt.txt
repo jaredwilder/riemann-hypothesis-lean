@@ -1,0 +1,7 @@
+f.lean:10:0: info: 't1_zeta_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:19:0: info: 't2_zeta_neg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:59:0: info: 't4_zeta_neg_odd_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:66:4: error: Tactic `simp` failed with a nested error:
+f.lean:67:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+f.lean:69:0: info: 't5_zeta_six' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+re-checked independently on the 36-kernel Vast pool (Mathlib 919544d4, Lean v4.31.0-rc1), 2026-10-26; verdict ERRORS - ONLY the lines with standard axioms count (t5_zeta_six failed)

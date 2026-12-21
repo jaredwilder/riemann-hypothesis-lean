@@ -1,0 +1,30 @@
+    int_{1/2}^b L(a,T) da
+        = int_0^T [ int_{1/2}^b log|f(a+it)| da ] dt
+          - (b - 1/2) * I(b)
+          + int_{1/2}^b (sigma - 1/2) * ( arg f(sigma+iT) - arg f(sigma) ) d sigma
+
+and Q = (2/pi) times that. The singular direction is now the INNER variable and the
+singularity is an integrable endpoint one, met only where a zero ordinate equals the outer
+variable -- a set of measure zero. The left edge can therefore start at exactly 1/2.
+
+case                                             Q(exchanged)           truth        error
+NULL       on-line at gamma = 5, 10, 15, 20     -0.0000000000    0.0000000000    -1.20e-15
+NULL_REARR on-line at gamma = 3, 8, 12, 18      -0.0000000000    0.0000000000    -4.37e-15
+VIOLATION  pair d = 0.20 at gamma = 10           0.0799994504    0.0800000000    -5.50e-07
+VIOLATION  pair d = 0.20 at gamma = 17           0.0799994504    0.0800000000    -5.50e-07
+VIOLATION  pair d = 0.05 at gamma = 10           0.0050003304    0.0050000000     3.30e-07
+VIOLATION  pair d = 0.01 at gamma = 10           0.0002000111    0.0002000000     1.11e-08
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  null spread over the two on-line worlds :  3.172e-15
+  previous implementation's null spread   :  3.716e-02
+  d=0.20 above null :  0.0799994504   truth 0.0800000000
+  d=0.05 above null :  0.0050003304   truth 0.0050000000
+  d=0.01 above null :  0.0002000111   truth 0.0002000000
+  height spread of the d=0.20 reading :  4.260e-13
+  SELECTIVITY at d = 0.01 : 6.306e+10
+  BN211 threshold to beat: 1.5
+
+  FALSIFIER  MEASURE the null spread against the d=0.01 signal.
+             DEAD IF the ratio is at or below 1.5.
+  FALSIFIER_VERDICT SURVIVED

@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-finite-support-not-strict-066",
+ "spec": {
+  "id": "rh-finite-support-not-strict-066",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(x y : Real)",
+   "(hA : x = 0)",
+   "(hB : y = 0)"
+  ],
+  "conclusion": "x * y - x * y = 0 \u2227 x * x - y * y = 0",
+  "proof": "by\n  subst hA; subst hB\n  constructor <;> ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 59.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-finite-support-not-strict-066.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 48.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_finite_support_not_strict_066",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-finite-support-not-strict-066\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-finite-support-not-strict-066.lean\n  THEOREMS msl_rh_finite_support_not_strict_066\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T07:57:36Z"
+}

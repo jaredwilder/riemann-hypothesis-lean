@@ -1,0 +1,4 @@
+ERRORS
+f.lean:227:17: error: unexpected token; expected '_' or identifier
+f.lean:887:141: error: Unknown identifier `bank_74`
+f.lean:889:0: info: 'compose_converse_part2_oscillation_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

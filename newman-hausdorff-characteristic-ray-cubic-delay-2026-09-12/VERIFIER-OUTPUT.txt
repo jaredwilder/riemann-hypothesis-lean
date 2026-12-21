@@ -1,0 +1,8 @@
+PASS exact logarithmic derivative
+PASS characteristic-ray cancellation
+PASS first-order full-lattice phase coefficient
+PASS characteristic-ray second/third derivatives
+PASS double-collision second-order root drift
+PASS explicit cubic phase coefficient
+PASS 6/6 algebraic checks
+NOTE: external Newman/Hermite collision facts are assumptions here.

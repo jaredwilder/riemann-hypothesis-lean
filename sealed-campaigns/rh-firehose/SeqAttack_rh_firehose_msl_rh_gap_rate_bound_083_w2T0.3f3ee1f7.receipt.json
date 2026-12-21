@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "83f2674dc30c32a55c6a7074e80186ec19af3c6acd080db2284587b55f960d27",
+ "backend": "box:local-w2-c0",
+ "box_file": "oracle/sequitur/campaigns/rh-firehose/bundles/local-w2-c0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w2-c0.lean.msl_rh_gap_rate_bound_083.local-w2-c0.json"
+}

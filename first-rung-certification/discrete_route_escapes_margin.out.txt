@@ -1,0 +1,13 @@
+      t          true real roots   Sturm count in (-1,1]   min Hermite minor   sign usable?
+      0.9         4                 4                      0.0095              yes
+      0.999       4                 4                      9.995e-7            no, |minor| tiny
+      0.99999     4                 4                      9.99995e-11         no, |minor| tiny
+      0.9999999   4                 4                      9.9999995e-15       no, |minor| tiny
+      1.0000001   0                 0                      -4.0e-7             no, |minor| tiny
+      1.00001     0                 0                      -4.0e-5             yes
+      1.001       0                 0                      -0.004              yes
+
+   READING: if the Sturm count stays EXACT where the minor's sign is unusable, the count
+   route ESCAPES the marginal blindness -- an integer needs only tolerance < 1/2.
+
+DONE
