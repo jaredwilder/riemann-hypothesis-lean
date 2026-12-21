@@ -1,7 +1,67 @@
-# Riemann Hypothesis research program: Lean 4 sources
+# Toward the Riemann Hypothesis in Lean 4: a zero-free region and five routes to RH
 
-Lean 4 sources of a formal research program around the Riemann Hypothesis: the Nicolas route, Mertens theorems, zero-free regions, Lagarias integer checks and certified boxes. RH remains open; no off-critical zero has been produced.
+**Jared Wilder**
 
-This repository holds the 5525 Lean 4 source files of the program, at the paths they have in the working repository. Receipts, logs and notes stay in the working repository.
+The Riemann Hypothesis says that every nontrivial zero of the zeta function lies on one vertical line. It controls how evenly the prime numbers are spread. The hypothesis is open. This repository holds theorems about it that the Lean 4 kernel has checked, written so that other people can build on them.
 
-Author: Jared Wilder. Contact: github.com/jaredwilder
+Every theorem in the tables below depends only on Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`. Each file imports only Mathlib, so you can check any one of them on its own.
+
+## Main results
+
+### The classical zero-free region, with no hypotheses
+
+De la Vallée-Poussin proved in 1899 that zeta has no zeros in a thin region beside the line Re(s) = 1. That region is what gives the prime number theorem its classical error term. Here it is in Lean:
+
+```lean
+theorem zeta_zero_free_region :
+    ∃ c : ℝ, 0 < c ∧ ∀ σ t : ℝ, 2 ≤ |t| → 1 - c / Real.log |t| < σ →
+      riemannZeta ((σ:ℂ) + (t:ℂ) * Complex.I) ≠ 0
+```
+
+Proof: [ZetaZeroFreeRegion_DVP.CLEAN.lean](proof-packets/2026-10-27-dvp/ZetaZeroFreeRegion_DVP.CLEAN.lean)
+
+### Five routes to RH in one theorem
+
+`RMA_rh_master` proves that any one of these five statements implies Mathlib's own `RiemannHypothesis`:
+
+1. The prime-counting function ψ(x) never exceeds x by more than about √x.
+2. ψ(x) never falls below x by more than about √x.
+3. Chebyshev's function θ(x) never falls below x by more than about √x.
+4. Nicolas' inequality holds for every x ≥ 3, and it would fail somewhere if RH were false.
+5. Robin's inequality holds, and a stated product over primes would swing far enough if RH were false.
+
+The same theorem says what the primes would do if RH were false: ψ(x) would stray from x, in both directions, by more than any constant times x^(1/2+ε), for some ε > 0.
+
+Proof: [RM54a_rh_master.CLEAN.lean](proof-packets/2026-10-29-night/rh-reductions/RM54a_rh_master.CLEAN.lean)
+
+## Theorems you can build on
+
+| Result | What it says | Source |
+|---|---|---|
+| Mertens' first theorem | log N − 1 ≤ Σ Λ(d)/d ≤ log N + log 4 + 4 | [RM26](proof-packets/2026-10-29-night/mertens/RM26_mertens_first_sharp.CLEAN.lean) |
+| Mertens' second constant | The constant in Σ 1/p = log log x + M + … exists | [RM47](proof-packets/2026-10-29-night/mertens/RM47_mertens2_constant.CLEAN.lean) |
+| The same constant with a rate | An explicit speed of convergence and an interval containing M | [RM54a](proof-packets/2026-10-29-night/mertens/RM54a_mertens_two_constant.CLEAN.lean) |
+| The Nicolas route | RH follows from Nicolas' inequality for every x ≥ 3, given that it fails somewhere if RH is false | [RM43](proof-packets/2026-10-29-night/rh-reductions/RM43_nicolas_split.CLEAN.lean) |
+| Robin's inequality, converse step | For every c ≥ 20, a large enough swing in the prime product breaks Robin's bound | [RM40](proof-packets/2026-10-29-night/rh-reductions/RM40_part3_large_c.CLEAN.lean) |
+| Zeta and Euler's constant | Pieces linking the Euler product to γ, including the logarithm of zeta as a Dirichlet series | [gamma-link](proof-packets/2026-10-29-night/gamma-link) |
+
+## Where the work stands
+
+RH remains open, and no zero off the line has been found. On the Nicolas route, the main missing step for the second input is named `MertensExcessSign` in [RM55c](proof-packets/2026-10-29-night/rh-reductions/RM55c_mertens_excess.CLEAN.lean). It needs Mertens' third theorem with the exact constant γ, and control of the error at well-chosen points. If you work on explicit prime estimates, that is the place to push.
+
+## Finding your way around
+
+| Folder | Contents |
+|---|---|
+| [`proof-packets/`](proof-packets) | The main results, grouped by night of work. Start here. |
+| [`lean-seals-2026-09-11-to-13/`](lean-seals-2026-09-11-to-13) | Earlier theorems, sorted into `kernel-verified` and `not-verified` |
+| [`sealed-campaigns/`](sealed-campaigns) | The program's wider theorem bank |
+| [`evidence/`](evidence) | Working files, including attempts that did not finish |
+
+There are 5,525 Lean files in all, at the paths they have in the working repository. In `proof-packets`, a name ending in `.CLEAN.lean` marks a file recorded as accepted by the kernel.
+
+## Credits
+
+Jared Wilder directs the program. The proofs were written with AI agents and checked by Lean on top of Mathlib.
+
+Contact: [github.com/jaredwilder](https://github.com/jaredwilder)
