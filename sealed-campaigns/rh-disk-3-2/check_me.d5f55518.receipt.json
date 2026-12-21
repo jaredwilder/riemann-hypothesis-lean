@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "642e605f9dc106b259d1486b19038ea9430eab074054b06c99162b92d8f92fbd",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-disk-3-2/box-receipts/live.T_re_pos_of_disc.1793143754.json"
+}

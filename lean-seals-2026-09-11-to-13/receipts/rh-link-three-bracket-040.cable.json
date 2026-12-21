@@ -1,0 +1,55 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-link-three-bracket-040",
+ "spec": {
+  "id": "rh-link-three-bracket-040",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(n : Nat)"
+  ],
+  "conclusion": "(n + 1) * ((2*n + 3) * (2*n + 4)) = (n + 2) * ((2*n + 2) * (2*n + 1)) + 4 * (n + 1) * (n + 2)",
+  "proof": "by ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 97.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-link-three-bracket-040.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 85.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_link_three_bracket_040",
+    "clean": true,
+    "axioms": [
+     "propext"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-link-three-bracket-040\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-link-three-bracket-040.lean\n  THEOREMS msl_rh_link_three_bracket_040\n  BACKEND wsl\n  AXIOMS propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T04:54:33Z"
+}

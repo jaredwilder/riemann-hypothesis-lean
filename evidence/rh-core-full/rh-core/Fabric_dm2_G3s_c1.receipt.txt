@@ -1,0 +1,10 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:871:0: info: 'EM.zeta_ne_zero_low2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1051:0: info: 'EM.zeta_em2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1146:0: info: 'EM.RB2_T0.tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1227:0: info: 'EM.bridge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1296:0: info: 'EM.crit2_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1841:0: info: 'EM.RB2_G3s_c1.tile0' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1842:0: info: 'EM.RB2_G3s_c1.tile1' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1843:0: info: 'EM.RB2_G3s_c1.tile2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1844:0: info: 'EM.RB2_G3s_c1.tile3' depends on axioms: [propext, Classical.choice, Quot.sound]

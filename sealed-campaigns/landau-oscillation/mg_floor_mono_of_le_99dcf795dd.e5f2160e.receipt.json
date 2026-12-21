@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "8:10: info: Try this:\n  [apply] exact Nat.floor_le_floor hxy\nf.lean:8:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_floor_mono_of_le_99dcf795dd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T084109.results.jsonl"
+}

@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "a6646199b1c19e2b7e5463448048f1b8436ce746e26707d3725620d3bfa4e089",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/box-receipts/live.T_weil_cross_bound_neg.1793211108.json"
+}

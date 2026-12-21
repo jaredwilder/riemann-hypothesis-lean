@@ -1,0 +1,62 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-local-ceiling-suffices-114d",
+ "spec": {
+  "id": "rh-local-ceiling-suffices-114d",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(B d : Real)",
+   "(hB : 0 < B)",
+   "(hd : 0 < d)",
+   "(hterm : 1/(d*d) \u2264 B)"
+  ],
+  "conclusion": "1 \u2264 B * (d*d)",
+  "proof": "by\n  have hdd : 0 < d*d := mul_pos hd hd\n  rw [div_le_iff\u2080 hdd] at hterm\n  linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 52.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-local-ceiling-suffices-114d.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 42.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_local_ceiling_suffices_114d",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-local-ceiling-suffices-114d\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-local-ceiling-suffices-114d.lean\n  THEOREMS msl_rh_local_ceiling_suffices_114d\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T13:23:24Z"
+}

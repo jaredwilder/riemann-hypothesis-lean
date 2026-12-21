@@ -1,0 +1,7 @@
+ERRORS
+f.lean:73:5: error: linarith failed to find a contradiction
+P S C r k : ℝ
+hDJ : C = P + S
+⊢ False
+failed
+f.lean:75:0: info: 'compose_rh_firehose_msl_rh_square_free_entry_068' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

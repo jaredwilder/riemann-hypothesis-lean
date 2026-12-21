@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:2426:0: info: 'hyK_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2427:0: info: 'hyT_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2428:0: info: 'hyT_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

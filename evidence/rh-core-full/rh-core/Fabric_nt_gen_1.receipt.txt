@@ -1,0 +1,7 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:3427:0: info: 'landau_core_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3428:0: info: 'dvp_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3429:0: info: 'L_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3430:0: info: 'nt_gen_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

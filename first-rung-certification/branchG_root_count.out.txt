@@ -1,0 +1,12 @@
+   ROOT COUNT is the only variable (K811). pair at mid-configuration. m swept to find min.
+      n      min m detecting   control all-real clean?
+      6      4                 yes
+      10     6                 yes
+      14     9                 yes
+      18     11                yes
+      22     >12               yes
+
+   READING: a CONSTANT min-m as n grows is a criterion whose cost does not grow with the
+   configuration -- the shape the sealed dichotomy does not touch.
+
+DONE

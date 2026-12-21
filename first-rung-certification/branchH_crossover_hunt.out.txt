@@ -1,0 +1,10 @@
+   crossover hunt: w FIXED at 0.3, height varies  (K811)
+      first index   gamma      spacing    vertical   horizontal   vert>horz?
+      10            49.77383   3.19649    4.84338    1.353657     yes
+      40            122.9468   1.30999    5.228439   2.797054     yes
+      100           236.5242   1.24559    5.703421   3.24655      yes
+      200           396.3819   1.53688    6.012155   3.255487     yes
+      400           679.7422   2.15279    6.573365   3.130244     yes
+   21.2s
+
+DONE

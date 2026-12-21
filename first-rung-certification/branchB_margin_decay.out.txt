@@ -1,0 +1,15 @@
+   RECALIBRATED at half-width 250, primes to 200000; calibration residual 3.146e-11
+   how the margin dies: the gap between ordinates 14.135 and 21.022 is 6.89 wide
+      atom width 1/t   centred at 17.5 (mid-gap)   W_norm        nearest ordinate distance
+      20.000                                       1.268442e-01  3.365
+      10.000                                       1.548926e-01  3.365
+      5.000                                        1.253947e-01  3.365
+      2.857                                        3.078766e-02  3.365
+      2.000                                        2.193502e-03  3.365
+      1.250                                        4.042879e-07  3.365
+      0.667                                        1.259553e-04  3.365
+
+   the value falls as the atom narrows because it sees fewer zeros; the margin is
+   exactly the mass the atom places on the nearest ordinates.
+
+DONE

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="690" viewBox="0 0 1280 690" role="img" aria-labelledby="title desc">
+<title id="title">Jared Wilder RH-L08 certified and derived zero-free regions</title>
+<desc id="desc">For one-half through one on the real axis, a blue region indicates the recorded Lean-checked zero-free theorem for strictly greater than one-half real part and imaginary height zero through two. A gold region extends to seventeen-fifths including the one-half boundary by a mathematical derivation not yet separately Lean-compiled. A separate numerical target of fourteen is explicitly not a theorem.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071325"/><stop offset="1" stop-color="#0f2240"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f4cb7b" stop-opacity=".38"/><stop offset="1" stop-color="#eab65c" stop-opacity=".07"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#46b5e7" stop-opacity=".52"/><stop offset="1" stop-color="#46b5e7" stop-opacity=".14"/></linearGradient>
+</defs>
+<rect width="1280" height="690" rx="28" fill="url(#bg)"/>
+<path d="M0 3H1280" stroke="#47658f" opacity=".4"/>
+<text x="60" y="63" font-family="Inter,Segoe UI,sans-serif" font-size="18" letter-spacing="3" fill="#87accf">JARED WILDER  /  RH-L08  /  27 OCT 2026</text>
+<text x="60" y="112" font-family="Inter,Segoe UI,sans-serif" font-size="37" font-weight="750" fill="#f2f7ff">The zero-free frontier</text>
+<text x="61" y="145" font-family="Inter,Segoe UI,sans-serif" font-size="19" fill="#9fb8d4">Exact mathematics and evidence states, deliberately separated</text>
+<rect x="228" y="172" width="738" height="367" rx="8" fill="#0a182c" stroke="#2c4363"/>
+<g stroke="#30506b" stroke-dasharray="4 7" opacity=".65">
+<line x1="228" x2="966" y1="539" y2="539"/><line x1="228" x2="966" y1="448" y2="448"/><line x1="228" x2="966" y1="356" y2="356"/><line x1="228" x2="966" y1="264" y2="264"/><line x1="228" x2="966" y1="172" y2="172"/>
+</g>
+<g font-family="Inter,Segoe UI,sans-serif" font-size="17" fill="#c0d2e8" text-anchor="end">
+<text x="209" y="545">0</text><text x="209" y="454">1</text><text x="209" y="362">2</text><text x="209" y="270">3</text><text x="209" y="178">4</text>
+</g>
+<rect x="228" y="227.1" width="738" height="311.9" fill="url(#gold)"/>
+<rect x="229.6" y="355.5" width="736.4" height="183.5" fill="url(#blue)"/>
+<line x1="228" x2="966" y1="227.1" y2="227.1" stroke="#ffd587" stroke-width="4"/>
+<line x1="229.6" x2="966" y1="355.5" y2="355.5" stroke="#64d5ff" stroke-width="4"/>
+<line x1="228" x2="228" y1="227.1" y2="539" stroke="#ffd587" stroke-width="4"/>
+<line x1="230" x2="230" y1="355.5" y2="539" stroke="#64d5ff" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="595" y="283" font-family="Inter,Segoe UI,sans-serif" text-anchor="middle" font-size="26" font-weight="800" fill="#ffe7a5">HEIGHT 17/5 = 3.4</text>
+<text x="595" y="314" font-family="Inter,Segoe UI,sans-serif" text-anchor="middle" font-size="17" fill="#ffdda0">fourth-order N=1 analytic consequence · Lean assembly pending</text>
+<text x="595" y="419" font-family="Inter,Segoe UI,sans-serif" text-anchor="middle" font-size="26" font-weight="800" fill="#d4f4ff">HEIGHT 2 · CLEAN</text>
+<text x="595" y="452" font-family="Inter,Segoe UI,sans-serif" text-anchor="middle" font-size="17" fill="#c5e5f9">9 exact boxes · 7 trigonometric chains</text>
+<g font-family="Inter,Segoe UI,sans-serif" font-size="18" fill="#c0d2e8">
+<text x="210" y="201" text-anchor="end">|Im(s)|</text>
+<text x="225" y="572">½</text>
+<text x="598" y="572" text-anchor="middle">¾</text>
+<text x="966" y="572" text-anchor="end">1</text>
+<text x="598" y="603" text-anchor="middle" font-weight="600" fill="#e2edf9">Re(s) = σ</text>
+</g>
+<g font-family="Inter,Segoe UI,sans-serif">
+<rect x="993" y="178" width="250" height="123" rx="14" fill="#132e4d" stroke="#467999"/>
+<text x="1013" y="205" font-size="13" letter-spacing="1.4" fill="#85d7ff">RECORDED KERNEL</text>
+<text x="1013" y="249" font-size="32" font-weight="750" fill="#e6f8ff">2.00</text>
+<text x="1013" y="275" font-size="13" fill="#b5d3e8">σ &gt; ½; t &gt; 0 in source</text>
+<rect x="993" y="317" width="250" height="123" rx="14" fill="#463723" stroke="#a88246"/>
+<text x="1013" y="344" font-size="13" letter-spacing="1.4" fill="#f9d388">ANALYTIC DEDUCTION</text>
+<text x="1013" y="387" font-size="32" font-weight="750" fill="#ffe8b3">3.4</text>
+<text x="1013" y="416" font-size="13" fill="#f1d8b1">σ ≥ ½; composite Lean pending</text>
+<rect x="993" y="455" width="250" height="84" rx="14" fill="#20283b" stroke="#56637c" stroke-dasharray="5 5"/>
+<text x="1013" y="479" font-size="13" letter-spacing="1.3" fill="#c3cada">SCAN ONLY</text>
+<text x="1013" y="517" font-size="24" font-weight="750" fill="#d5dcea">≈14.13 <tspan font-size="12" font-weight="400">(no proof)</tspan></text>
+</g>
+<line x1="60" x2="1220" y1="636" y2="636" stroke="#3e5875"/>
+<text x="60" y="664" font-family="Inter,Segoe UI,sans-serif" font-size="15" fill="#9fb8d4">All shaded rectangles require Re(s) &lt; 1. Previous inclusive σ = ½ result reaches height 0.54 with a separate CLEAN receipt.</text>
+</svg>

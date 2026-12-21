@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "his:\n  [apply] exact Real.Gamma_nat_eq_factorial n\nf.lean:8:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_node_T_gamma_nat_factorial_e126d9d799' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/schoenfeld-from-rh/machinegun-20261028T075005.results.jsonl"
+}

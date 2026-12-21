@@ -1,0 +1,62 @@
+{
+  "archive": "C:\\Users\\jared\\Downloads\\session-export-9f0fc9bf-20260912-212207.zip",
+  "verified_at": "2026-09-13T04:22:11.351032+00:00",
+  "manifest_ok": true,
+  "hash_mismatches": [],
+  "missing_members": [],
+  "artifact_closure": {
+    "referenced": 4371,
+    "included": 291,
+    "missing": 0,
+    "unresolved_candidates": 3927,
+    "blobs_absent_from_archive": []
+  },
+  "snapshot_kind": "ACTIVE",
+  "active_tasks": [],
+  "runtime_contract_present": true,
+  "lineage_ok": null,
+  "archive_integrity_ok": true,
+  "artifact_closure_ok": true,
+  "semantic_state": {
+    "semantic_state_ok": false,
+    "reducer_replay_matches": true,
+    "conformance": {
+      "checks": {
+        "REGISTRY_PARITY": false,
+        "RETRACTION_MATERIALIZED": true,
+        "DIRECT_PROJECTION_AGREES": true,
+        "SUPERSESSION_MATERIALIZED": true,
+        "INSTRUMENT_STALENESS_MATERIALIZED": true,
+        "STATE_REDUCER_REPLAY": true,
+        "TERMINAL_REFERENCES_LIVE": true,
+        "SPEECH_INDEXED": true
+      },
+      "failures": [
+        {
+          "code": "STATE_FORM_UNPARSED",
+          "forms": {
+            "ASYMMETRY_LEDGER": 1,
+            "FALSIFIER": 1,
+            "DECISION_CRITERION": 1,
+            "RETRACT": 3,
+            "WHY_IT_DOES_NOT_MOVE_THE_TARGET": 1,
+            "VACUITY_AUDIT": 1
+          }
+        },
+        {
+          "code": "RETRACTION_TARGET_UNKNOWN",
+          "targets": [
+            {
+              "target": "DC903",
+              "at": "record[1972].block[0]"
+            }
+          ]
+        }
+      ],
+      "semantic_state_ok": false
+    },
+    "detail": null
+  },
+  "runtime_contract_ok": true,
+  "ok": false
+}

@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1057:0: info: 'strip_zero_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1058:0: info: 'rh_iff_none_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

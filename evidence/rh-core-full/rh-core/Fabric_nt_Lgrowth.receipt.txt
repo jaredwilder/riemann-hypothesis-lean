@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:522:0: info: 'EM.hurwitz_em' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:523:0: info: 'L_growth_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

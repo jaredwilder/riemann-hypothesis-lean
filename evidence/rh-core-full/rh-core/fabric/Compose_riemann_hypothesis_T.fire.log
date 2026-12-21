@@ -1,0 +1,46 @@
+ERRORS
+f.lean:34:32: error: Unknown identifier `π`
+f.lean:34:66: error: unsolved goals
+n : ℕ
+h0 : (-↑n).re ≤ 0
+hz : riemannZeta (-↑n) = 0
+j : ℕ
+hj : n = 2 * j + 1
+hpos : ∀ (m : ℕ), ↑n + 1 ≠ -↑m
+hs1 : ↑n + 1 ≠ 1
+hfe :
+  0 =
+    2 * (2 * ↑Real.pi) ^ (-(↑n + 1)) * Complex.Gamma (↑n + 1) * Complex.cos (↑Real.pi * (↑n + 1) / 2) *
+      riemannZeta (↑n + 1)
+hleft : 1 - (↑n + 1) = -↑n
+hzeta : riemannZeta (↑n + 1) ≠ 0
+hG : Complex.Gamma (↑n + 1) ≠ 0
+⊢ sorry () = 0 → -1 + -↑n = 0
+f.lean:37:29: error: Unknown identifier `π`
+f.lean:41:18: error: Unknown identifier `π`
+f.lean:42:54: error: Unknown identifier `π`
+f.lean:42:66: error: ring failed, ring expressions not equal
+n : ℕ
+h0 : (-↑n).re ≤ 0
+hz : riemannZeta (-↑n) = 0
+j : ℕ
+hj : n = 2 * j + 1
+hpos : ∀ (m : ℕ), ↑n + 1 ≠ -↑m
+hs1 : ↑n + 1 ≠ 1
+hfe :
+  0 =
+    2 * (2 * ↑Real.pi) ^ (-(↑n + 1)) * Complex.Gamma (↑n + 1) * Complex.cos (↑Real.pi * (↑n + 1) / 2) *
+      riemannZeta (↑n + 1)
+hleft : 1 - (↑n + 1) = -↑n
+hzeta : riemannZeta (↑n + 1) ≠ 0
+hG : Complex.Gamma (↑n + 1) ≠ 0
+h2 : 2 * (2 * sorry) ^ (-(↑n + 1)) ≠ 0
+hc : Complex.cos (sorry * (↑n + 1) / 2) = 0
+k : ℤ
+hk : sorry * (↑n + 1) / 2 = (2 * ↑k + 1) * ↑Real.pi / 2
+hpi : sorry ≠ 0
+⊢ -(↑k * sorry * 2) + ↑k * ↑Real.pi * 2 - sorry + ↑Real.pi = 0
+f.lean:136:5: error: linarith failed to find a contradiction
+⊢ False
+failed
+f.lean:138:0: info: 'compose_riemann_hypothesis_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

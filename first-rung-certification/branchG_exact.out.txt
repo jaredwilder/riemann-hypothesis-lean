@@ -1,0 +1,12 @@
+   EXACT rational arithmetic; true counts 3 (real) / 1 (complex)
+      s            got r/c     correct?   max coeff bits   time
+      1e-4          3/1         YES        11093            0.0s
+      1e-8          3/1         YES        17247            0.0s
+      1e-12         3/1         YES        23240            0.0s
+      1e-16         3/1         YES        28896            0.0s
+      1e-20         3/1         YES        34695            0.0s
+
+   READING: correctness at EVERY margin with coefficient bits as the only growing cost
+   is a reliable instrument whose price is bit growth, measurable and reportable.
+
+DONE

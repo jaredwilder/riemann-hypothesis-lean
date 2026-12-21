@@ -1,0 +1,13 @@
+   IDENTICAL configuration at every row: seed 4, n=32, ALL REAL (K811: shown fixed)
+   VARIED: working precision only
+      digits   first bad pivot     verdict
+      40       28                  FALSE ALARM
+      80       none                correct
+      160      none                correct
+      320      none                correct
+      640      none                correct
+
+   READING: a false alarm that VANISHES with precision was conditioning; one that
+   PERSISTS at 640 digits is a wrong criterion.
+
+DONE

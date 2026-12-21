@@ -1,0 +1,19 @@
+
+branch L, round three, second probe -- IS THE FLOOR THE INSTRUMENT OR THE MATHEMATICS?
+
+The floor grew from 7.3e-3 to 7.3e-2 as the left edge descended from 1/2 + 0.05 to
+1/2 + 0.001, which caps the reader's resolution at d_min about 1.2e-2. A growing floor is
+only interesting if it is intrinsic. Hold the edge fixed at the worst row and move ONLY the
+quadrature resolution. If the floor falls with N, the cap is the instrument and the
+resolution claim of the first probe is about Simpson, not about zeta.
+
+  a = 0.501, b = 3.0, T = 30.0; truth under RH is exactly 0
+
+   N = M     L(measured)    floor |L|   ratio to previous
+    1500     0.073036900    7.304e-02                 nan
+    3000     0.073036900    7.304e-02              1.0000
+    6000     0.073036900    7.304e-02              1.0000
+   12000     0.073036900    7.304e-02              1.0000
+
+DISCRIMINATING QUANTITY: the ratio column. A floor that is INTRINSIC does not move
+with N. A floor that is SIMPSON error on the argument legs falls like a power of N.

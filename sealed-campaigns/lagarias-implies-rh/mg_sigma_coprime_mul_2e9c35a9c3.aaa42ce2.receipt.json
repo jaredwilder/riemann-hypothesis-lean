@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": " Try this:\n  [apply] exact Nat.Coprime.sum_divisors_mul hmn\nf.lean:8:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_sigma_coprime_mul_2e9c35a9c3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/lagarias-implies-rh/machinegun-20261028T074046.results.jsonl"
+}

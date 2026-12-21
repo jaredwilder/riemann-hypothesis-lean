@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "eef0e16bb0b2939b2bf3ea8946d141d0060fae60644c61a9117ba86343e09d26",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-explicit-dlvp-c2/box-receipts/live.T_trig_341_cos.1793143197.json"
+}

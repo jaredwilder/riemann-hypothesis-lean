@@ -1,0 +1,14 @@
+ERRORS
+f.lean:19:52: error: Invalid argument name `𝕂` for function `NormedSpace.expSeries_div_hasSum_exp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `𝔸`: 𝕂̵𝔸̲
+  • `x`: 𝕂̵x̲
+  • `U`: 𝕂̵U̲
+f.lean:40:52: error: Invalid argument name `𝕂` for function `NormedSpace.expSeries_div_hasSum_exp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `𝔸`: 𝕂̵𝔸̲
+  • `x`: 𝕂̵x̲
+  • `U`: 𝕂̵U̲
+f.lean:60:0: info: 'RM06_exp_reexpand' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

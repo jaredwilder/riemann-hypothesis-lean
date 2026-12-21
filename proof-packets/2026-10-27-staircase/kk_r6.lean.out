@@ -1,0 +1,7 @@
+CLEAN
+f.lean:990:0: info: 'sumgen3' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:991:0: info: 'emTail_one_bound_gen3' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:992:0: info: 'zeta_ne_zero_of_disc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:993:0: info: 'two_rpow_910' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:994:0: info: 'three_rpow_910' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:995:0: info: 'core_zero_free_910_1110' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-sinh-square-integral-gap2b",
+ "spec": {
+  "id": "rh-ns-sinh-square-integral-gap2b",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (a L : \u211d), a \u2260 0 \u2192 \u222b v in (-L)..L, Real.sinh (a * v) ^ 2 = Real.sinh (2 * a * L) / (2 * a) - L",
+  "proof": "by\n  intro a L ha\n  have h1 : \u2200 v : \u211d, Real.sinh (a * v) ^ 2 = Real.cosh ((2 * a) * v) / 2 - 1 / 2 := by\n    intro v\n    have hc := Real.cosh_two_mul (a * v)\n    have hs := Real.cosh_sq (a * v)\n    rw [show (2 * a) * v = 2 * (a * v) by ring, hc]\n    linarith\n  have hI : \u2200 c e : \u211d, \u222b x in c..e, Real.cosh x = Real.sinh e - Real.sinh c := fun c e =>\n    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => Real.hasDerivAt_sinh x) (Real.continuous_cosh.intervalIntegrable _ _)\n  simp_rw [h1]\n  have h2a : (2 * a) \u2260 0 := mul_ne_zero two_ne_zero ha\n  rw [intervalIntegral.integral_sub, intervalIntegral.integral_div, intervalIntegral.integral_comp_mul_left (fun x => Real.cosh x) h2a, hI, intervalIntegral.integral_const]\n  \u00b7 simp only [smul_eq_mul, mul_neg, Real.sinh_neg]\n    field_simp\n    ring\n  \u00b7 exact (Real.continuous_cosh.comp (continuous_const.mul continuous_id)).div_const 2 |>.intervalIntegrable _ _\n  \u00b7 exact intervalIntegrable_const"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 6.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-sinh-square-integral-gap2b.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 3.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_sinh_square_integral_gap2b",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-sinh-square-integral-gap2b\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-sinh-square-integral-gap2b.lean\n  THEOREMS msl_rh_ns_sinh_square_integral_gap2b\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T12:32:02Z"
+}

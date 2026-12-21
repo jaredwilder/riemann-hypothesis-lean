@@ -1,0 +1,2 @@
+CLEAN
+f.lean:53:0: info: 'RM08_zeta_logderiv_regular' depends on axioms: [propext, Classical.choice, Quot.sound]

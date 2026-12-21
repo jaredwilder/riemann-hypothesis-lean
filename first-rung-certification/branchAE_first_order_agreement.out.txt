@@ -1,0 +1,15 @@
+   ISOLATED comparison: real pair a+-s vs complex pair a+-i*s (both -> double root)
+      s            real sum            complex sum         |diff|            predicted
+      0.1          2.02020202          1.98019802          0.040004          0.040004
+      0.01         2.00020002          1.99980002          0.0004            0.0004
+      0.001        2.000002            1.999998            4.0e-6            4.0e-6
+      0.0001       2.00000002          1.99999998          4.0e-8            4.0e-8
+
+   and the SAME for the discriminant's own factor, which is first order in s^2 both ways
+      s=0.1        real own (2s)^2 = 0.04             complex own (2is)^2 = -0.04
+      s=0.001      real own (2s)^2 = 4.0e-6           complex own (2is)^2 = -4.0e-6
+
+   READING: if |diff| matches the predicted second-order form, then ANY weight sees the
+   two configurations agreeing to first order, and second order is a FLOOR, not a choice.
+
+DONE

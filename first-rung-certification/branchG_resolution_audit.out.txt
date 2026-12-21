@@ -1,0 +1,12 @@
+   base roots: 2.37965, 3.69955, 5.44229, 6.0392
+   scan step = 0.003   (SA16: ratio to feature 2s printed per row)
+      s            2s            step/2s        real count   complex count
+      0.5          1.0           0.003          6            4
+      0.01         0.02          0.15           6            4
+      0.0001       0.0002        15.0           6            4
+      0.00001      2.0e-5        150.0          6            4
+        real-pair change locations: 2.381, 3.701, 5.0, 5.003, 5.444, 6.041
+        complex-pair change locations: 2.381, 3.701, 5.444, 6.041
+        base roots for comparison:  2.3796463, 3.6995517, 5.4422923, 6.0392004
+
+DONE

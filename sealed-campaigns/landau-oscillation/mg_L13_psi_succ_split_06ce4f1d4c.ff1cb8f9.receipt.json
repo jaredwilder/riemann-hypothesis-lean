@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "f.lean:8:10: info: Try this:\n  [apply] (expose_names; exact Finset.sum_range_succ (⇑ArithmeticFunction.vonMangoldt) N)\nf.lean:10:0: info: 'mg_L13_psi_succ_split_06ce4f1d4c' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/machinegun-20261028T101820.results.jsonl"
+}

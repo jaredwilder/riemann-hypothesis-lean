@@ -1,0 +1,7 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:381:0: info: 'zset_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:382:0: info: 'Nz_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:383:0: info: 'Nz_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:384:0: info: 'Nz_TlogT_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

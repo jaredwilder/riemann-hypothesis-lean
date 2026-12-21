@@ -1,0 +1,63 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-hinge-telescope-atom-080",
+ "spec": {
+  "id": "rh-hinge-telescope-atom-080",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(r1 r2 r3 r4 : Real)",
+   "(h1 : 0 < r4)",
+   "(h2 : r4 \u2264 r3)",
+   "(h3 : r3 \u2264 r2)",
+   "(h4 : r2 \u2264 r1)"
+  ],
+  "conclusion": "r3 * r4 \u2264 r1 * r2",
+  "proof": "by\n  have hr3 : 0 < r3 := lt_of_lt_of_le h1 h2\n  have hr2 : 0 < r2 := lt_of_lt_of_le hr3 h3\n  nlinarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 59.6,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-hinge-telescope-atom-080.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 49.3,
+  "declarations": [
+   {
+    "declaration": "msl_rh_hinge_telescope_atom_080",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-hinge-telescope-atom-080\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-hinge-telescope-atom-080.lean\n  THEOREMS msl_rh_hinge_telescope_atom_080\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T09:10:21Z"
+}

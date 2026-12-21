@@ -1,0 +1,5 @@
+CLEAN
+f.lean:753:0: info: 'EM.RB2_GY_c2.tile0' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:754:0: info: 'EM.RB2_GY_c2.tile1' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:755:0: info: 'EM.RB2_GY_c2.tile2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:756:0: info: 'EM.RB2_GY_c2.tile3' depends on axioms: [propext, Classical.choice, Quot.sound]

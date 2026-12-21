@@ -1,0 +1,12 @@
+JENSEN TOMOGRAPHY EXTENDED VERIFIER
+mp.dps = 70
+max 2D Fourier/Hankel error       = 7.24454326306e-71
+dense multiplier positivity       = PASS
+smallest sampled multiplier       = 0.0001547833014
+max tent finite-difference error  = 1.44890865261e-70
+max moment hierarchy error        = 5.96970103594e-38
+profile mass error                = 9.05567907883e-72
+constructive edge-peeling error   = 7.96899758937e-70
+edge asymptotic last ratio        = 1.0000000000005
+support-width displacement error  = 1.13195988485e-72
+RESULT                            = PASS

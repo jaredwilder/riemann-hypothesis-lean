@@ -1,0 +1,43 @@
+
+branch M, round forty -- THE ARITHMETIC SIDE OF THE READER.
+
+Everything this epoch built reads the zeros from ANALYTIC boundary data. The force the chain
+lacks cannot come from that side: the reader is exactly the zero mass, so bounding it is the
+target. Force has to come from a SECOND exact expression for the same quantity, arithmetic
+rather than analytic.
+
+The right edge of every rectangle this branch used carries one, exactly:
+
+    log zeta(s) = sum_{n >= 2} Lambda(n) / log n * n^{-s}        (Re s > 1)
+    => log|zeta(b+it)| = sum_n Lambda(n)/log n * n^{-b} * cos(t log n)
+    => int_0^T log|zeta(b+it)| dt = sum_{n >= 2} Lambda(n) * n^{-b} * sin(T log n) / (log n)^2
+
+That is the I2 term of the Littlewood functional, written as a PRIME SUM. It is the first
+object of this campaign whose value comes from arithmetic and not from quadrature, and it is
+an INDEPENDENT evaluation of a quantity the instrument already computes: a genuine crosscheck,
+distinct in algorithm, implementation, definition AND trust base.
+
+NOTE the quadrature side integrates log|(s-1)zeta(s)|; the arithmetic side is
+     log|zeta| alone, so the comparison carries the correction term
+     int_0^T log|b-1+it| dt, computed exactly below.
+
+     b      T       N         arithmetic   quadrature-corrected         diff
+  2.00   10.0     200     0.135049268557         0.135029852283     1.94e-05
+  2.00   10.0    2000     0.135029062723         0.135029852283    -7.90e-07
+  2.00   10.0   20000     0.135029855598         0.135029852283     3.31e-09
+
+  2.00   30.0     200     0.412174027864         0.412169506815     4.52e-06
+  2.00   30.0    2000     0.412169675462         0.412169506815     1.69e-07
+  2.00   30.0   20000     0.412169513216         0.412169506815     6.40e-09
+
+  1.50   30.0     200     0.608870134158         0.608808552931     6.16e-05
+  1.50   30.0    2000     0.608817844729         0.608808552931     9.29e-06
+  1.50   30.0   20000     0.608809625129         0.608808552931     1.07e-06
+
+  3.00   30.0     200     0.194820848830         0.194820826598     2.22e-08
+  3.00   30.0    2000     0.194820826659         0.194820826598     6.09e-11
+  3.00   30.0   20000     0.194820826598         0.194820826598     2.43e-13
+
+DISCRIMINATING QUANTITY (law SA18): the diff column, and whether it falls with N.
+  FALSIFIER  MEASURE the difference between the arithmetic sum and the corrected
+             quadrature. DEAD IF it does not fall as the sum is extended.

@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "stmt_hash": "2c6cf1b926d309e2e97a6b23a31c7c9a3edcb7d3e1f331771a01bb08627bfcb4",
+ "backend": "box:local-w2-c0",
+ "box_file": "oracle/sequitur/campaigns/rh-firehose/bundles/local-w2-c0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w2-c0.lean.msl_rh_benchmark_telescope_core_002.local-w2-c0.json"
+}

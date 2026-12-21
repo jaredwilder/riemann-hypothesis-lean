@@ -1,0 +1,18 @@
+   |H'(z_k)| at the closing pair, as the gap d shrinks (H = prod (x - z_j))
+      d            |H'| at z_k       |H'| / d         ratio stable?
+      0.1          14.4              144.0           
+      0.01         1.44              144.0              change 1.963e-29
+      0.001        0.144             144.0              change 7.889e-29
+      0.0001       0.0144            144.0              change 3.944e-28
+      1.0e-5       0.00144           144.0              change 3.944e-27
+      1.0e-6       0.000144          144.0              change 1.578e-25
+
+   READING: |H'| proportional to d means the lower bound on |H'| and the lower bound on
+   d are the SAME statement -- the circularity survives the change of representation.
+
+   and the OTHER factor: |H'|/d with the closing pair REMOVED from the product
+      d=0.1         product over FAR zeros only = 144.0
+      d=0.001       product over FAR zeros only = 144.0
+      d=1.0e-5      product over FAR zeros only = 144.0
+
+DONE

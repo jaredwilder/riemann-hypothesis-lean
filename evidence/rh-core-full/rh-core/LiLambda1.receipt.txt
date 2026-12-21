@@ -1,0 +1,5 @@
+LiLambda1.lean - Li's criterion, first coefficient: 0 < lambda_1 = 1 + gamma/2 - log(4 pi)/2
+kernel: CLEAN on Lean pool box 57996770 (lane 8769 cowboy2), 2026-10-27, re-checked by the main session
+axioms: [propext, Classical.choice, Quot.sound]
+route: gamma > 0.5456 from eulerMascheroniSeq 15 (H_15 = 1195757/360360, log 16 < 4*0.6931471808); log(4 pi) < 2.5456
+prover: Sonnet prover under agent_law brief (one agent, 28 tool calls, 44.7k tokens)

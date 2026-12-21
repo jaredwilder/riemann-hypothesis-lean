@@ -1,0 +1,56 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-ns-second-moment-spread-d21",
+ "spec": {
+  "id": "rh-ns-second-moment-spread-d21",
+  "imports": "Mathlib",
+  "conclusion": "\u2200 (n : \u2115) (x y : Fin n \u2192 \u211d) (A : \u211d), 0 < n \u2192 A \u2264 \u2211 i, y i ^ 2 \u2192 \u2211 i, y i ^ 2 \u2264 \u2211 i, x i ^ 2 \u2192 \u2203 i, A \u2264 (n : \u211d) * x i ^ 2",
+  "proof": "by\n  intro n x y A hn hA hxy\n  by_contra h\n  push_neg at h\n  have hne : (Finset.univ : Finset (Fin n)).Nonempty := Finset.univ_nonempty_iff.mpr \u27e8\u27e80, hn\u27e9\u27e9\n  have hlt : \u2211 i, (n : \u211d) * x i ^ 2 < \u2211 _i : Fin n, A := Finset.sum_lt_sum_of_nonempty hne (fun i _ => h i)\n  rw [\u2190 Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hlt\n  have hnpos : (0 : \u211d) < n := by exact_mod_cast hn\n  have : \u2211 i, x i ^ 2 < A := by\n    by_contra h2; push_neg at h2; nlinarith\n  linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 46.3,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-ns-second-moment-spread-d21.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 35.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_ns_second_moment_spread_d21",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-ns-second-moment-spread-d21\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-ns-second-moment-spread-d21.lean\n  THEOREMS msl_rh_ns_second_moment_spread_d21\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-13T13:19:03Z"
+}

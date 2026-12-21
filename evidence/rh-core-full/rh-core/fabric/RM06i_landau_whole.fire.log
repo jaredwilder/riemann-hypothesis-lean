@@ -1,0 +1,2 @@
+CLEAN
+f.lean:461:0: info: 'RM06_landau_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:19:0: info: 'r6_lagarias_n3' depends on axioms: [propext, Classical.choice, Quot.sound]

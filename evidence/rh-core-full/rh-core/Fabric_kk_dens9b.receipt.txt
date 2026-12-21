@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:766:0: info: 'DENS5.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:767:0: info: 'DENS5.sq_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:768:0: info: 'DENS5.zeta_line_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:769:0: info: 'DENS5.sum_rpow_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:770:0: info: 'DENS5.inv_sq_int' depends on axioms: [propext, Classical.choice, Quot.sound]

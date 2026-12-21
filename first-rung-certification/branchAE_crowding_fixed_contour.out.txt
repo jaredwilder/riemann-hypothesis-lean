@@ -1,0 +1,13 @@
+   FIXED contour: center 0, radius 1 at EVERY row (K811: the held variable, shown)
+   VARIED: n zeros crowded inside it -- spacing 2/n shrinks as n grows
+      n     spacing    clearance   expected   d=8      d=15     d=25     d=40    min ok
+      4     0.4        0.4         4          4.0      4.0      4.0      4.0     8
+      8     0.2222     0.2222      8          8.0      8.0      8.0      8.0     8
+      16    0.1176     0.1176      16         16.0     16.0     16.0     16.0    8
+      32    0.06061    0.06061     32         32.0     32.0     32.0     32.0    8
+      64    0.03077    0.03077     64         64.0     64.0     64.0     64.0    8
+      128   0.0155     0.0155      128        128.0    128.0    128.0    128.0   8
+
+   the contour is identical in every row; only the crowding changed.
+
+DONE

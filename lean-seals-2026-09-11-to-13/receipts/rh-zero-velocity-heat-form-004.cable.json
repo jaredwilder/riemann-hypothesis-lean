@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-zero-velocity-heat-form-004",
+ "spec": {
+  "id": "rh-zero-velocity-heat-form-004",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(dtH dxH dxxH v : Real)",
+   "(hne : dxH \u2260 0)",
+   "(hheat : dtH = -dxxH)",
+   "(hchain : dtH + dxH * v = 0)"
+  ],
+  "conclusion": "v = dxxH / dxH",
+  "proof": "by\n  subst hheat\n  rw [eq_div_iff hne]\n  ring_nf at hchain \u22a2\n  linarith"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "RAW[exit 1 with no captured error line]"
+ ],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 293.5,
+   "errors": [],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "UNDECIDED_RESOURCE[wall-clock timeout (exit 124)]"
+  },
+  {
+   "tier_seconds": 600.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-zero-velocity-heat-form-004.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 292.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_zero_velocity_heat_form_004",
+    "clean": false,
+    "axioms": []
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-zero-velocity-heat-form-004\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-zero-velocity-heat-form-004.lean\n  THEOREMS msl_rh_zero_velocity_heat_form_004\n  BACKEND wsl\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:UNDECIDED_RESOURCE[wall-clock timeout (exit 124)] -> 600s:KERNEL_FAILED\n  FAILURE RAW[exit 1 with no captured error line]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-11T15:37:48Z"
+}

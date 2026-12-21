@@ -1,0 +1,2 @@
+CLEAN
+f.lean:636:0: info: 'rh_from_schoenfeld' depends on axioms: [propext, Classical.choice, Quot.sound]

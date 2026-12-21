@@ -1,0 +1,12 @@
+   fourth moment of the true zero set vs the signal a violation injects
+      T       #zeros   |sum rho^4|            signal 24 d^2 T^2 (d=0.1)   ratio signal/total
+      100     58       1631192713.0           2400.0                      1.471316e-6
+      300     276      5.717401094e+11        21600.0                     3.7779403e-8
+      600     682      2.164580861e+13        86400.0                     3.9915349e-9
+      900     1138     1.794356732e+14        194400.0                    1.0833966e-9
+
+   READING: a ratio that GROWS with T means the violation becomes relatively louder and
+   the fourth moment is the instrument that improves with height; a ratio that SHRINKS
+   means the true set's own fourth moment drowns it and height does not help.
+
+DONE

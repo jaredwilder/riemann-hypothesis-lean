@@ -1,0 +1,3 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:507:0: info: 'EM.RB_T110_c20.zeta_ne_zero_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+

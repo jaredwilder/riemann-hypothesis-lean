@@ -1,0 +1,9 @@
+PASS case 1: kappa=0, single-site minimizer at its characteristic slope
+PASS case 2: exact weighted interval-intersection minimax certificate
+PASS case 3: exact asymmetric two-site minimax certificate
+PASS case 4: exact three-site minimax certificate
+PASS case 5: exact four-site weighted minimax certificate
+PASS two-site weighted-center formula
+PASS unique-site/multi-site dichotomy
+PASS all exact-rational minimax checks
+NOTE: these checks verify the interval/minimax algebra only; external Newman/Hermite collision facts are assumptions here.

@@ -1,0 +1,69 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-cost-finite-each-unbounded-all-119",
+ "spec": {
+  "id": "rh-cost-finite-each-unbounded-all-119",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(c : Real)",
+   "(hc : 0 < c)",
+   "(B : Real)"
+  ],
+  "conclusion": "\u2203 e : Real, 0 < e \u2227 B < c / e^2",
+  "proof": "by\n  rcases exists_gt (max B 0) with \u27e8M, hM\u27e9\n  have hM0 : 0 < M := lt_of_le_of_lt (le_max_right B 0) hM\n  refine \u27e8Real.sqrt (c / M), Real.sqrt_pos.mpr (div_pos hc hM0), ?_\u27e9\n  have h : Real.sqrt (c/M) ^ 2 = c / M := Real.sq_sqrt (le_of_lt (div_pos hc hM0))\n  rw [h, div_div_eq_mul_div, div_div, mul_comm]\n  field_simp\n  exact lt_of_le_of_lt (le_max_left B 0) hM"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_PKx73Jgr.lean:10:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 57.8,
+   "errors": [
+    "/tmp/oracle_lean_PKx73Jgr.lean:10:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-cost-finite-each-unbounded-all-119.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 46.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_cost_finite_each_unbounded_all_119",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_PKx73Jgr.lean:10:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-cost-finite-each-unbounded-all-119\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-cost-finite-each-unbounded-all-119.lean\n  THEOREMS msl_rh_cost_finite_each_unbounded_all_119\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_PKx73Jgr.lean:10:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T13:47:12Z"
+}

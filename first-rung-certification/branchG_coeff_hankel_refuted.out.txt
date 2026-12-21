@@ -1,0 +1,8 @@
+   CONTROL FIRST: all-real-root model vs complex-pair model, Hankel leading minors
+      ALL REAL roots 1,2,3,4   leading minors ['24', '-1660', '-11935', '1701']   negative at [2, 3]
+      TWO real + conj pair     leading minors ['52', '-6588', '-62704', '5015']   negative at [2, 3]
+
+   READING: if the all-real model has no negative minor and the complex one does, the
+   criterion is SINGLY infinite -- only the matrix size is unbounded.
+
+DONE

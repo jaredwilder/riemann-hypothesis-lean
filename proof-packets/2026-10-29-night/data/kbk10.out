@@ -1,0 +1,18 @@
+R1 instrument: primes<=1e7 = 664579 (0.4s)
+R2 psi: max (psi-x)/sqrt x = 0.7102 at 24137; max (x-psi)/sqrt x = 0.9241 at 2
+R2 psi-x sign changes up to 1e7: 18912
+R3 theta: (x-theta)/sqrt x in [0.4079, 2.0270]; theta<x at 100.0000% of x in [2,1e7]
+R4 Nicolas: f>1 at 664578/664578 primes in [3,1e7], min f = 1.0000395 at p=9999991
+R5 Mertens M(n): max |M(n)|/sqrt n = 1.0000 at n=1 (n<=1e7)
+R6 Robin: sigma(n)/(e^g n loglog n) max = 0.985819 at n=10080 over [5041,2e6]; violations 0
+R6 Lagarias: sigma/(H+e^H log H) max over n in [2,2e6] = 0.988636 at n=12; violations 0
+R7 pi vs li: li(x) - pi(x) > 0 at 388/388 sampled x <= 1e7; min (li-pi)/(sqrt x/log x) = 0.9168
+R8 zeros: first 60 nontrivial zeros, max |Re-1/2| = 0.00e+00, max |zeta(rho)| = 3.35e-19, gamma_60 = 163.0307
+R8 N(100) = 29 (count of zeros with 0<Im<=100, all on the line by Gram/Turing in mpmath)
+R9 exponent 0.4: max (psi-x)/x^theta = 3.0433, last-decade max = 3.0433
+R9 exponent 0.45: max (psi-x)/x^theta = 1.4338, last-decade max = 1.4338
+R9 exponent 0.49: max (psi-x)/x^theta = 0.7923, last-decade max = 0.7852
+R9 exponent 0.51: max (psi-x)/x^theta = 0.6420, last-decade max = 0.5811
+R9 exponent 0.55: max (psi-x)/x^theta = 0.4288, last-decade max = 0.3182
+R10 controls: psi(100) = 94.0453 (known 94.0453), pi(1e7) = 664579 (known 664579), M(1e6) = 212 (known 212), sigma(5040)/(e^g 5040 loglog 5040) = 1.005559 (known >1: 5040 violates Robin)
+done in 7.7s

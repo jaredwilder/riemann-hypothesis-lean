@@ -1,0 +1,18 @@
+CLEAN
+f.lean:17:10: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  simp [norm_d̵i̵v̵,̵ ̵n̵o̵r̵m̵_̵pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+f.lean:43:35: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵n̵o̵r̵m̵_̵m̵u̵l̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+f.lean:166:0: info: 'dirichlet_eta_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:167:0: info: 'dirichlet_eta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:168:0: info: 'dirichlet_eta_factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

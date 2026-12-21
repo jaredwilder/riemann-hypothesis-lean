@@ -1,0 +1,74 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-moment-log-convexity-atom-072",
+ "spec": {
+  "id": "rh-moment-log-convexity-atom-072",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(w1 w2 u1 u2 : Real)",
+   "(hw1 : 0 < w1)",
+   "(hw2 : 0 < w2)",
+   "(hu1 : 0 < u1)",
+   "(hu2 : 0 < u2)"
+  ],
+  "conclusion": "(w1 * u1 + w2 * u2) * (w1 / u1 + w2 / u2) \u2265 (w1 + w2) ^ 2",
+  "proof": "by\n  have h1 : u1 \u2260 0 := ne_of_gt hu1\n  have h2 : u2 \u2260 0 := ne_of_gt hu2\n  rw [ge_iff_le, div_add_div _ _ h1 h2, le_div_iff (by positivity)]\n  nlinarith [sq_nonneg (u1 - u2), sq_nonneg (w1 * u2 - w2 * u1), mul_pos hw1 hw2, mul_pos hu1 hu2]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL NEED[le_div_iff]",
+  "((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_xViMh4yp.lean:5:189: error: unsolved goals]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 50.1,
+   "errors": [
+    "/tmp/oracle_lean_xViMh4yp.lean:8:40: error(lean.unknownIdentifier): Unknown identifier `le_div_iff`",
+    "/tmp/oracle_lean_xViMh4yp.lean:5:189: error: unsolved goals"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-moment-log-convexity-atom-072.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 39.7,
+  "declarations": [
+   {
+    "declaration": "msl_rh_moment_log_convexity_atom_072",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_xViMh4yp.lean:8:40: error(lean.unknownIdentifier): Unknown identifier `le_div_iff`",
+   "/tmp/oracle_lean_xViMh4yp.lean:5:189: error: unsolved goals"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-moment-log-convexity-atom-072\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-moment-log-convexity-atom-072.lean\n  THEOREMS msl_rh_moment_log_convexity_atom_072\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[le_div_iff]; ((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_xViMh4yp.lean:5:189: error: unsolved goals]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T08:41:54Z"
+}

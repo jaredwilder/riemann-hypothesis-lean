@@ -1,0 +1,67 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-strip-hypothesis-is-discharged-by-geometry-218",
+ "spec": {
+  "id": "rh-strip-hypothesis-is-discharged-by-geometry-218",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "{R a : \u211d} {c : \u2102} (hR : 0 < R) (ha : R < a) (ha2 : a < 1/2) (hc : c.re = 1/2 + a)"
+  ],
+  "conclusion": "\u2200 u \u2208 Metric.closedBall c |R|, 0 < u.re \u2227 u.re < 1",
+  "proof": "by\n  intro u hu\n  have hdist : \u2016u - c\u2016 \u2264 |R| := by\n    simpa [Complex.dist_eq, dist_eq_norm] using hu\n  have hle : |(u - c).re| \u2264 R := by\n    rw [\u2190 abs_of_pos hR]\n    exact le_trans (Complex.abs_re_le_norm (u - c)) hdist\n  rw [Complex.sub_re, hc] at hle\n  have h2 := abs_le.mp hle\n  constructor\n  \u00b7 linarith [h2.1, h2.2]\n  \u00b7 linarith [h2.1, h2.2]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_3hYVsK08.lean:16:4: error: linarith failed to find a contradiction]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 45.0,
+   "errors": [
+    "/tmp/oracle_lean_3hYVsK08.lean:16:4: error: linarith failed to find a contradiction"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-strip-hypothesis-is-discharged-by-geometry-218.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 35.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_strip_hypothesis_is_discharged_by_geometry_218",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_3hYVsK08.lean:16:4: error: linarith failed to find a contradiction"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-strip-hypothesis-is-discharged-by-geometry-218\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-strip-hypothesis-is-discharged-by-geometry-218.lean\n  THEOREMS msl_rh_strip_hypothesis_is_discharged_by_geometry_218\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_3hYVsK08.lean:16:4: error: linarith failed to find a contradiction]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T23:01:49Z"
+}

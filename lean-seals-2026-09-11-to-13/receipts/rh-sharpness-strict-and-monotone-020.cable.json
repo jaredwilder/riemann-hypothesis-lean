@@ -1,0 +1,57 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-sharpness-strict-and-monotone-020",
+ "spec": {
+  "id": "rh-sharpness-strict-and-monotone-020",
+  "imports": "none",
+  "hypotheses": [
+   "(n : Nat)"
+  ],
+  "conclusion": "n * (n + 3) < (n + 1) * (n + 2) \u2227 n * 1 < 1 * (n + 2)",
+  "proof": "by\n  have h1 : (n + 1) * (n + 2) = n * n + n * 2 + (n + 2) := by\n    rw [Nat.add_mul, Nat.mul_add, Nat.one_mul]\n  have h2 : n * (n + 3) = n * n + n * 3 := by\n    rw [Nat.mul_add]\n  constructor\n  \u00b7 omega\n  \u00b7 omega"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 1.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-sharpness-strict-and-monotone-020.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 1.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_sharpness_strict_and_monotone_020",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-sharpness-strict-and-monotone-020\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-sharpness-strict-and-monotone-020.lean\n  THEOREMS msl_rh_sharpness_strict_and_monotone_020\n  BACKEND windows\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T18:47:15Z"
+}

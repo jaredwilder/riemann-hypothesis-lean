@@ -1,0 +1,62 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-jensen-weights-are-nonnegative-210",
+ "spec": {
+  "id": "rh-jensen-weights-are-nonnegative-210",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "{I : Type*} (s : Finset I) (w d : I \u2192 \u211d) (R : \u211d)",
+   "(hwnn : \u2200 i \u2208 s, 0 \u2264 w i)",
+   "(hdpos : \u2200 i \u2208 s, 0 < d i)",
+   "(hdle : \u2200 i \u2208 s, d i \u2264 R)"
+  ],
+  "conclusion": "0 \u2264 \u2211 i \u2208 s, w i * Real.log (R / d i)",
+  "proof": "by\n  refine Finset.sum_nonneg ?_\n  intro i hi\n  have hw : 0 \u2264 w i := hwnn i hi\n  have hd : 0 < d i := (hdpos i hi)\n  have hdR : d i \u2264 R := hdle i hi\n  have hlog : 0 \u2264 Real.log (R / d i) := by\n    refine Real.log_nonneg ?_\n    rw [le_div_iff\u2080 hd]\n    linarith\n  exact mul_nonneg hw hlog"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 69.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-jensen-weights-are-nonnegative-210.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 57.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_jensen_weights_are_nonnegative_210",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-jensen-weights-are-nonnegative-210\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-jensen-weights-are-nonnegative-210.lean\n  THEOREMS msl_rh_jensen_weights_are_nonnegative_210\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T22:24:30Z"
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-disc-detector-on-the-completed-zeta-214",
+ "spec": {
+  "id": "rh-disc-detector-on-the-completed-zeta-214",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "{R : \u211d} {c : \u2102}",
+   "(h0 : \u2200 u \u2208 Metric.closedBall c |R|, u \u2260 0)",
+   "(h1 : \u2200 u \u2208 Metric.closedBall c |R|, u \u2260 1)",
+   "(h : Real.circleAverage (Real.log \u2016completedRiemannZeta \u00b7\u2016) c R \u2260 Real.log \u2016completedRiemannZeta c\u2016)"
+  ],
+  "conclusion": "\u2203 u \u2208 Metric.closedBall c |R|, completedRiemannZeta u = 0",
+  "proof": "by\n  have hdiff : \u2200 u \u2208 Metric.closedBall c |R|, DifferentiableAt \u2102 completedRiemannZeta u := by\n    intro u hu\n    exact differentiableAt_completedZeta (h0 u hu) (h1 u hu)\n  have hf : AnalyticOnNhd \u2102 completedRiemannZeta (Metric.closedBall c |R|) := by\n    intro u hu\n    exact (hdiff u hu).analyticAt\n  by_contra hcon\n  push_neg at hcon\n  exact h (hf.circleAverage_log_norm_of_ne_zero hcon)"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) RAW[/tmp/oracle_lean_8Jbm2svH.lean:11:23: error(lean.invalidField): Invalid field `analyticAt`: The environment does not contain `Exists.analyticAt`, so it is not p]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 58.6,
+   "errors": [
+    "/tmp/oracle_lean_8Jbm2svH.lean:11:23: error(lean.invalidField): Invalid field `analyticAt`: The environment does not contain `Exists.analyticAt`, so it is not possible to project the field `analyticAt` from an expression"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-disc-detector-on-the-completed-zeta-214.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 48.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_disc_detector_on_the_completed_zeta_214",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_8Jbm2svH.lean:11:23: error(lean.invalidField): Invalid field `analyticAt`: The environment does not contain `Exists.analyticAt`, so it is not possible to project the field `analyticAt` from an expression"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-disc-detector-on-the-completed-zeta-214\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-disc-detector-on-the-completed-zeta-214.lean\n  THEOREMS msl_rh_disc_detector_on_the_completed_zeta_214\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) RAW[/tmp/oracle_lean_8Jbm2svH.lean:11:23: error(lean.invalidField): Invalid field `analyticAt`: The environment does not contain `Exists.analyticAt`, so it is not p]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T22:42:54Z"
+}

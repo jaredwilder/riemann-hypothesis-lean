@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-finite-support-kills-strictness-067",
+ "spec": {
+  "id": "rh-finite-support-kills-strictness-067",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(a : Nat -> Real)",
+   "(N : Nat)",
+   "(hzero : forall j, N < j -> a j = 0)"
+  ],
+  "conclusion": "a (N+1) * a (N+1) - a (N+2) * a N = 0 - a (N+2) * a N \u2227 a (N+1) = 0 \u2227 a (N+2) = 0",
+  "proof": "by\n  have h1 : a (N+1) = 0 := hzero (N+1) (by omega)\n  have h2 : a (N+2) = 0 := hzero (N+2) (by omega)\n  refine \u27e8by rw [h1]; ring, h1, h2\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 9.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-finite-support-kills-strictness-067.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 3.3,
+  "declarations": [
+   {
+    "declaration": "msl_rh_finite_support_kills_strictness_067",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-finite-support-kills-strictness-067\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-finite-support-kills-strictness-067.lean\n  THEOREMS msl_rh_finite_support_kills_strictness_067\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T07:57:46Z"
+}

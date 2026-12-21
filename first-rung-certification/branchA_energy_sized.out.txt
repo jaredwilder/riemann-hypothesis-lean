@@ -1,0 +1,10 @@
+   SIZED energy run: dps=70 K=80 zmax=85 (rule: 21.5 digits lost, 70 terms needed)
+      t       zeros   dom pair   E(6)         E(all)      inside?
+      +0.20       7    (4, 5)     0.09964308   0.1303700   INSIDE
+      +0.00       7    (4, 5)     0.10092331   0.1315939   INSIDE
+      -0.20       7    (4, 5)     0.10241583   0.1330190   INSIDE
+
+      E(6)      0.09964308    0.10092331    0.10241583   RISING monotone
+      E(all)    0.13036998    0.13159389    0.13301904   RISING monotone
+
+DONE

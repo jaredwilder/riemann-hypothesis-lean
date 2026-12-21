@@ -1,0 +1,22 @@
+
+branch L, round sixty five -- DOES THE BLIND REACH SURVIVE HEIGHT?
+
+Every blind reading so far sits at height thirty. The one remaining question about this
+instrument that is not already answered is how its blind error scales with the height, because
+that is what decides whether the reader could ever be pushed to a height where the target is
+not already known.
+
+Uniform panels of a FIXED width, placed in ignorance, at three heights.
+
+      T  panel width  panels           Q(T) blind      |error|
+   30.0         1.00      29      -0.000001056403    1.056e-06
+   60.0         1.00      59       0.000000388867    3.889e-07
+  100.0         1.00      99      -0.000042066562    4.207e-05
+
+DISCRIMINATING QUANTITY (law SA18): the error column against the height.
+  T 30 -> 60 : error ratio  0.37
+  T 60 -> 100 : error ratio  108.18
+
+  FALSIFIER  MEASURE the blind error at fixed panel width against the height.
+             DEAD IF it grows faster than linearly in the height, since the reader
+             would then lose reach faster than panels can be added.

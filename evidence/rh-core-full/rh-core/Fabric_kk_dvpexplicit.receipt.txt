@@ -1,0 +1,8 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+VERDICT CLEAN 1765 s
+f.lean:2780:0: info: 'zeta_zero_free_explicit_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2781:0: info: 'zetaHyp3_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2782:0: info: 'zeta_zero_free_region_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:2783:0: info: 'dvp_explicit_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

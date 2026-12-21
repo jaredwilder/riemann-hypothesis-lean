@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:921:0: info: 'DENS6.zeta_ms_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

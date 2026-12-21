@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:38:0: info: 'li_lambda1' depends on axioms: [propext, Classical.choice, Quot.sound]

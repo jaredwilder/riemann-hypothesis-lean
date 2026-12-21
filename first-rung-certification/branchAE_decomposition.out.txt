@@ -1,0 +1,12 @@
+   decompose the ratio into OWN factor and CROSS factors (K811: margin only)
+      im          ratio_total          ratio_own=(im/e)^2   ratio_cross         cross!=1?
+      (one fixed configuration; e = 0.33532937)
+      0.003       0.00010009473        8.003857e-5          1.2505812           yes
+      0.0003      1.00093e-6           8.003857e-7          1.2505595           yes
+      0.00003     1.0009298e-8         8.003857e-9          1.2505593           yes
+      0.000003    1.0009298e-10        8.003857e-11         1.2505593           yes
+
+   READING: ratio_cross == 1 means the WHOLE separation is the pair's own factor --
+   structural, trivial, and carrying nothing about the configuration.
+
+DONE

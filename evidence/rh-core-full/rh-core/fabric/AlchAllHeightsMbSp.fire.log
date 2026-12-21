@@ -1,0 +1,15 @@
+ERRORS
+f.lean:1341:12: error: Unknown identifier `EM.zeta_euler_maclaurin`
+f.lean:1340:54: error: unsolved goals
+s : ℂ
+h0 : 0 < s.re
+h1 : s ≠ 1
+⊢ ‖riemannZeta s‖ ≤ 1 + 1 / ‖s - 1‖ + ‖s‖ / s.re
+f.lean:1846:13: error: Unknown identifier `QL.zeta_quant_lower`
+f.lean:1845:68: error: unsolved goals
+γ : ℝ
+hγ : 2 ≤ |γ|
+⊢ 1 / (81 * |γ|) ≤ ‖riemannZeta (3 / 2 + ↑γ * I)‖
+f.lean:2040:16: error: Unknown identifier `QL.zeta_real_bounds`
+f.lean:2103:12: error: Unknown identifier `KK.core_zero_free_35_710`
+f.lean:2268:0: info: 'alch_zero_free_all_heights_sharp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

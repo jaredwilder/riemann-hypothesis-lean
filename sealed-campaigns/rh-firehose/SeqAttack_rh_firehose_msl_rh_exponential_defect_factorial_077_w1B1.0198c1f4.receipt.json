@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "stmt_hash": "d24192e0a09ea24c6ac80a1e4e448ea191e50447a49a4ef8bb2d6d601edb73e1",
+ "backend": "box:gpu-20261026T211011Z",
+ "box_file": "oracle/evidence/msl-machine/campaigns/wilder-sequitur-attack/obligations/SeqAttack_rh_firehose_msl_rh_exponential_defect_factorial_077_w1B1.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/SeqAttack_rh_firehose_msl_rh_exponential_defect_factorial_077_w1B1.lean.gpu-20261026T211011Z.json"
+}

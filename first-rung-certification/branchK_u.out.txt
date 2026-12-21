@@ -1,0 +1,10 @@
+   SIMILARITY rescaling (same divisor on both coordinates), centred on the adversary
+      T        |A|=|B|   rel sep k=2      k=3           k=4           k=5
+      25       44        0.0113766         0.0014459     0.00324148    0.264571
+      50       44        1.27155           0.651619      0.316274      0.529239
+      100      44        0.14379           0.19351       0.213341      0.0483824
+      200      44        0.1514            0.088         2.0367        1.06653
+
+   compare: RAW 2.60e-5 1.66e-6 1.05e-7 6.61e-9 | HEIGHT-ONLY 4.70e-3 7.30e-6 7.42e-8 1.48e-9
+
+DONE

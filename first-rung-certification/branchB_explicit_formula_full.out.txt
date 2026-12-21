@@ -1,0 +1,10 @@
+   all four pieces of the explicit formula, with poles and the log-pi term included
+      t     c      zero_sum     poles       -g0*logpi    arch        prime       identity residual
+      0.15  20.0   2.99573e+00  9.99060e-08 -3.04454e+00 6.08504e+00 4.47671e-02 +5.22318e-10
+      0.20  30.0   3.27168e+00  5.76565e-32 -2.28341e+00 5.39468e+00 -1.60399e-01 -2.50265e-10
+      0.12  10.0   1.28659e+00  4.43008e-01 -4.01931e+00 4.90584e+00 4.29473e-02 +5.52186e-10
+
+   READING: a small identity residual means all pieces are correct; a large one names
+   which piece is still wrong by its own magnitude.
+
+DONE

@@ -1,0 +1,13 @@
+   collision-free normalizer; ONLY the margin varies (K811)
+      im          #fail/200   worst ratio          min gap
+      0.003       3/200       19.141712            0.000406196
+      0.001       1/200       1.0772865            0.000406196
+      0.0003      0/200       0.088226484          0.000406196
+      0.0001      0/200       0.0097198625         0.000406196
+      0.00003     0/200       0.0008739391         0.000406196
+      0.00001     0/200       9.7096059e-5         0.000406196
+
+   READING: #fail -> 0 AND worst ratio < 1 means separation in the small-margin regime,
+   which is the only regime the target inhabits.
+
+DONE

@@ -1,0 +1,11 @@
+   NORMALISED witness: |D(pair at im)| / |D(same roots, pair real)|
+   FIXED: min separation s, pair imag = 0.01*range   VARIED: the other roots (K811)
+      s        min ratio            max ratio            spread
+      1e-1      2.6267955            20260.491            7713.0066
+      1e-2      2.7365625            16645.241            6082.5362
+      1e-3      2.6329491            16648.893            6323.2869
+
+   READING: a SMALL spread means the normalised witness has a floor set by the margin
+   alone -- which is exactly the decision rule the route needs.
+
+DONE

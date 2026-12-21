@@ -1,0 +1,7 @@
+ERRORS
+f.lean:6108:4: error: not a positivity goal
+f.lean:6109:26: error: Tactic `tauto` failed
+
+hnot : ¬RiemannHypothesis
+⊢ ¬¬RiemannHypothesis
+f.lean:6111:0: info: 'RMA_rh_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

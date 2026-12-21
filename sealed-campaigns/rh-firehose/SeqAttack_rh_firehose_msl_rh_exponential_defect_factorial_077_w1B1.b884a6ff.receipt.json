@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "stmt_hash": "d24192e0a09ea24c6ac80a1e4e448ea191e50447a49a4ef8bb2d6d601edb73e1",
+ "backend": "box:local-w1-c0",
+ "box_file": "SeqAttack_rh_firehose_msl_rh_exponential_defect_factorial_077_w1B1",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/local-w1-c0.lean.msl_rh_exponential_defect_factorial_077.local-w1-c0.json"
+}

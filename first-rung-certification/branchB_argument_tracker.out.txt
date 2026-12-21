@@ -1,0 +1,12 @@
+      T       theta/pi+1        S(T) tracked      N(T)=sum       nearest int   dist to int
+      35.0    4.871806418       0.1281935821      5.0               5          1.03398e-25
+      75.0    18.53664432       -0.5366443206     18.0             18          0.0
+      100.0   29.0024099        -0.002409902272   29.0             29          4.1359e-25
+      120.0   38.10995281       -0.1099528067     38.0             38          0.0
+      180.0   68.34310288       0.6568971248      69.0             69          0.0
+
+   CALIBRATION: the standard count below T=100 is 29 and below T=180 is 69.
+   A tracker that reproduces those, with distance to the integer well under 1/2, is
+   the route's missing piece.
+
+DONE

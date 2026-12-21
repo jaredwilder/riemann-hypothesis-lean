@@ -1,0 +1,3 @@
+CLEAN
+f.lean:871:0: info: 'EM.zeta_ne_zero_low2' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:974:0: info: 'EM.emR_bound_tele' depends on axioms: [propext, Classical.choice, Quot.sound]

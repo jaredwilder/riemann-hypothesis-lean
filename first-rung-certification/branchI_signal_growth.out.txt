@@ -1,0 +1,17 @@
+   signal size against HEIGHT, displacement fixed; count signal is 2 at every row
+      t          count signal   p2 signal (vs 2 pairs at t)   p4 signal
+      10         2              0.04                          23.9396
+      50         2              0.04                          599.9396
+      200        2              0.04                          9599.9396
+      1000       2              0.04                          239999.9396
+      5000       2              0.04                          5999999.94
+      20000      2              0.04                          95999999.94
+
+   ratio of consecutive p2 signals (to expose the growth law):
+      t 10       -> 50         signal ratio 1.0   height ratio 5.0
+      t 50       -> 200        signal ratio 1.0   height ratio 4.0
+      t 200      -> 1000       signal ratio 1.0   height ratio 5.0
+      t 1000     -> 5000       signal ratio 1.0   height ratio 5.0
+      t 5000     -> 20000      signal ratio 1.0   height ratio 4.0
+
+DONE

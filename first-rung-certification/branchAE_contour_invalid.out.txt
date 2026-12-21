@@ -1,0 +1,12 @@
+   contour count of interior roots; cost vs the INTERIOR separation
+      separation    NP=40       NP=80       NP=160      time
+      1e-2           -2.97939e-32 4.27597e-32 3.34032e-32 0.0s
+      1e-6           -1.01765e-31 -1.57552e-32 -3.82385e-33 0.0s
+      1e-10          -6.73121e-32 1.40387e-32 8.20404e-32 0.0s
+      1e-15          2.75869e-32 7.95116e-32 6.03924e-32 0.0s
+      1e-20          1.27513e-32 1.06332e-31 3.725e-32   0.0s
+
+   READING: the same NP giving 6 at EVERY separation means the cost is set by the
+   contour's distance from the zeros, not by the interior margin -- BN90 answered.
+
+DONE

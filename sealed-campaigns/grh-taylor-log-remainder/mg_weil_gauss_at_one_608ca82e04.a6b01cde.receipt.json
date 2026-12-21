@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "0: info: Try this:\n  [apply] exact Real.exp_pos (-1 ^ 4)\nf.lean:162:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:164:0: info: 'mg_weil_gauss_at_one_608ca82e04' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/grh-taylor-log-remainder/machinegun-20261028T182111.results.jsonl"
+}

@@ -1,0 +1,4 @@
+ERRORS
+f.lean:5311:0: error: unterminated comment
+f.lean:5312:0: error: unexpected identifier; expected command
+f.lean:5376:0: info: 'RM14_RH_of_psi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,82 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-transpose-reciprocal-law-007",
+ "spec": {
+  "id": "rh-transpose-reciprocal-law-007",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(p q u v rr kk : Real)",
+   "(hp : p \u2260 0)",
+   "(hq : q \u2260 0)",
+   "(hu : u \u2260 0)",
+   "(hv : v \u2260 0)",
+   "(hr : rr \u2260 0)",
+   "(hk : kk \u2260 0)"
+  ],
+  "conclusion": "((rr / kk) * ((p * q) / (u * v))) * ((kk / rr) * ((v * u) / (q * p))) = 1",
+  "proof": "by\n  field_simp"
+ },
+ "formal_status": "NO_KERNEL_BACKEND",
+ "events": [
+  "ENV.FAIL BACKEND[this source imports Mathlib and no reachable Lean project has Mathlib built \u2014 the proof was NOT checked, and is NOT refuted]"
+ ],
+ "axioms": [],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "NO_KERNEL_BACKEND",
+   "seconds": 60.3,
+   "errors": [],
+   "exitCode": null,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "NO_KERNEL_BACKEND"
+  }
+ ],
+ "kernel_result": {
+  "status": "NO_KERNEL_BACKEND",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-transpose-reciprocal-law-007.lean",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "unresolvedImports": [
+   "Mathlib"
+  ],
+  "backend": null,
+  "needsMathlib": true,
+  "reason": "this source imports Mathlib and no reachable Lean project has Mathlib built \u2014 the proof was NOT checked, and is NOT refuted",
+  "declarations": [
+   {
+    "declaration": "msl_rh_transpose_reciprocal_law_007",
+    "clean": false,
+    "axioms": []
+   }
+  ],
+  "next_steps": [
+   {
+    "stage": "verdict",
+    "realityGap": "`oracle/frontier_formalizer/cable/theorems/msl_rh-transpose-reciprocal-law-007.lean` imports Mathlib, and no reachable Lean project on this host has Mathlib BUILT. Configured project `C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal` has none; the WSL backend is unusable: cannot launch 'wsl.exe': TimeoutExpired: Command '['wsl.exe', '-e', 'bash', '-lc', 'test -f /root/erdosfire-bench/proofs/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean']' timed out after 60 seconds. The proof is NOT refuted \u2014 it was never checked.",
+    "action": "Point the lane at a project that has Mathlib built, then re-run the SAME query. Three routes, cheapest first: (1) restore the WSL backend \u2014 `wsl.exe -e bash -lc \"ls /root/erdosfire-bench/proofs/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean\"` should print the file; if WSL itself is down, start it. (2) override the project \u2014 set ORACLE_LEAN_PROJECT to a Windows project that has Mathlib built, or ORACLE_LEAN_WSL_PROJECT to a different WSL project. (3) build it \u2014 in that project run `lake exe cache get` then `lake build`; the cache download is minutes, a cold build is hours.",
+    "runner": "formal_verification",
+    "expectedReceipts": [
+     "oracle.run.v1:lean:verify,oracle/frontier_formalizer/cable/theorems/msl_rh-transpose-reciprocal-law-007.lean with status VERIFIED and a non-empty axioms list",
+     "the kernel's own `depends on axioms: [...]` line in the run output"
+    ],
+    "passCriteria": "the same query returns status=VERIFIED with every declaration's footprint a subset of {propext, Classical.choice, Quot.sound}.",
+    "failCriteria": "the kernel runs and reports a real compile error or a footprint containing sorryAx \u2014 THAT is a result about the proof. Anything that stops at 'unknown module prefix' is a result about this host and must never be recorded against the mathematics.",
+    "priority": 100,
+    "provenance": {
+     "sourceReceiptIds": [],
+     "derivedFrom": "lean_bridge.verify_file backend probe (measured, not inferred)"
+    },
+    "blocked": false,
+    "route": "ENVIRONMENT_REPAIR",
+    "invoke": "python oracle/run.py run \"lean:verify,oracle/frontier_formalizer/cable/theorems/msl_rh-transpose-reciprocal-law-007.lean\""
+   }
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-transpose-reciprocal-law-007\n  FORMAL_STATUS NO_KERNEL_BACKEND\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-transpose-reciprocal-law-007.lean\n  THEOREMS msl_rh_transpose_reciprocal_law_007\n  BACKEND None\n  AXIOMS -\n  TACTIC (supplied proof)\n  BUDGET 120s:NO_KERNEL_BACKEND\n  FAILURE ENV.FAIL BACKEND[this source imports Mathlib and no reachable Lean project has Mathlib built \u2014 the proof was NOT checked, and is NOT refuted]",
+ "timestamp": "2026-09-11T17:27:34Z"
+}

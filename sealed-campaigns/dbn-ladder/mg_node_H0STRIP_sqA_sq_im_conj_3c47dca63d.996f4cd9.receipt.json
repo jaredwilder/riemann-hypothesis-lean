@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "nter.unusedTactic false`\nf.lean:11:311: warning: '((intros; positivity); done)' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:13:0: info: 'mg_node_H0STRIP_sqA_sq_im_conj_3c47dca63d' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "all_goals (first | (omega; done) | (decide; done) | (trivial; done) | ((constructor <;> intro <;> omega); done) | (ring; done) | (linarith; done) | (nlinarith; done) | (norm_num; done) | (simp; done) | ((norm_num [dbPhi, dbH]); done) | ((simp [dbPhi, dbH]); done) | ((simp only [dbPhi, dbH]; decide); done) | ((intros; positivity); done))",
+ "found_in": "oracle/sequitur/campaigns/dbn-ladder/machinegun-20261028T170803.results.jsonl"
+}

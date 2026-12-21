@@ -1,0 +1,11 @@
+   BACKGROUND HELD FIXED at 20 on-line pairs (heights 1..20). only the adversary moves.
+      adversary T   |A|=|B|   rel sep k=2     k=3          k=4          k=5
+      25            44        2.60432e-5       1.02912e-5   3.50943e-5   4.32164e-5
+      50            44        1.65524e-6       6.69331e-7   2.27353e-6   2.8062e-6
+      100           44        1.0492e-7        4.26763e-8   1.44811e-7   1.78846e-7
+      200           44        6.61352e-9       2.69404e-9   9.13914e-9   1.12889e-8
+
+   READING: decay here = INTRINSIC (the instrument loses reach with height).
+   flat here = DILUTION was the whole cause, and dilution belongs to the object.
+
+DONE

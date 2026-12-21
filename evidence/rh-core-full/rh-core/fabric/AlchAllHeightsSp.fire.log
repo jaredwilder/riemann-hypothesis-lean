@@ -1,0 +1,4 @@
+ERRORS
+f.lean:3028:12: error: Unknown identifier `LW.zeta_ne_zero_low_277`
+f.lean:3029:6: error: No goals to be solved
+f.lean:3035:0: info: 'alch_zero_free_all_heights' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+   CLAIM:  g''(u) <= 4 g'(u)   for g = log Phi, on the relevant range
+      u        g'(u)          g''(u)         4g'(u)        g''-4g'      holds
+      0.05     -3.79280391    -77.7434106    -15.1712156   -62.572195   yes
+      0.1      -7.86497914    -86.0106673    -31.4599166   -54.5507507  yes
+      0.15     -12.4771343    -99.2851221    -49.908537    -49.3765851  yes
+      0.2      -17.8744241    -117.431647    -71.4976964   -45.9339506  yes
+      0.25     -24.306632     -140.771389    -97.226528    -43.5448614  yes
+      0.3      -32.0499615    -170.026106    -128.199846   -41.8262597  yes
+      0.4      -52.814911     -250.855583    -211.259644   -39.5959392  yes
+      0.5      -83.5772904    -372.596134    -334.309162   -38.2869727  yes
+      0.7      -197.529914    -827.090857    -790.119658   -36.9711993  yes
+      1.0      -677.065299    -2744.54475    -2708.2612    -36.2835565  yes
+      1.5      -5060.631      -20278.5619    -20242.524    -36.0379399  yes
+
+   holds at every point tested: True
+
+   equivalently  (Phi'/Phi)' <= 4 Phi'/Phi, i.e.  Phi''/Phi - (Phi'/Phi)^2 <= 4 Phi'/Phi.
+   check the single-term closed form: Phi1 = (2 pi^2 e^{9u} - 3 pi e^{5u}) e^{-pi e^{4u}}
+      log Phi1 = log(prefactor) - pi e^{4u};  its g' = B(u) - 4 pi e^{4u} with
+      B(u) = 9 + 12/(2 pi e^{4u} - 3);  g'' = B'(u) - 16 pi e^{4u}.
+      so  g'' - 4g' = B' - 16 pi E4 - 4B + 16 pi E4 = B'(u) - 4 B(u),  E4 = e^{4u}
+      B' = -96 pi e^{4u}/(2 pi e^{4u}-3)^2, so the claim is  B' <= 4B, i.e.
+      -96 pi E4/(2 pi E4 - 3)^2  <=  36 + 48/(2 pi E4 - 3)   -- LEFT is NEGATIVE,
+      RIGHT is POSITIVE whenever 2 pi E4 > 3, which holds for all u >= 0.  DONE.
+      u=0.0    B'=-27.97887929      4B=50.61994847     B'<=4B: True
+      u=0.3    B'=-3.138826614      4B=38.68743308     B'<=4B: True
+      u=1.0    B'=-0.1424008966     4B=36.14115559     B'<=4B: True
+
+DONE

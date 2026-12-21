@@ -1,0 +1,24 @@
+branch P, round seventy one -- THE CAMPAIGN'S FIRST CERTIFIED NUMBER.
+
+The enclosure of round fifty six bounds the INTEGRAND. The decision theorems take a bound on an
+INTEGRAL. This file closes that one step for the easiest piece of the reader -- the right-edge
+term, where the abscissa is far from the strip and the expansion converges fast -- by a crude
+rectangle enclosure over uniform panels:
+
+    int_0^T f  in  sum_panels [ width * enclosure of f over the panel ]
+
+Every quantity below is outward-rounded. The result is an enclosure, not a float, and the
+non-rigorous value is printed beside it ONLY as a containment check.
+
+     T  panels                          certified enclosure        width  contains quad?
+   5.0      50 [-0.324504237386, 0.00853852849828]                  0.333             YES
+   5.0     200 [-0.198204154666, -0.114898722861]                 0.08331             YES
+  10.0     100 [-0.16810546773, 0.433550878618]                    0.6017             YES
+  10.0     400 [0.0596332867309, 0.210148018621]                   0.1505             YES
+
+DISCRIMINATING QUANTITY (law SA18): the enclosure WIDTH, and whether the
+non-rigorous value lies inside it.
+
+  FALSIFIER  MEASURE containment and width.
+             DEAD IF the non-rigorous value falls outside a certified enclosure,
+             or if the width does not fall as panels are added.

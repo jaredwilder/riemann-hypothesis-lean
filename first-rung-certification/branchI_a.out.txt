@@ -1,0 +1,10 @@
+   EPOCH 30 R1 -- ADVERSARY FIRST. moments over the GLOBAL region, p=0 is the old count.
+      p    truth A (direct sum)        moment A            moment B            separates?
+      0    (28.0 + 0.0j)              (28.00000508 - 1.298499826e-25j) (28.00000503 + 1.393637437e-25j) no
+      1    (14.0 + 0.0j)              (14.00000254 - 3.368385686e-25j) (14.00000251 - 1.664651064e-24j) no
+      2    (-2231.0 + 0.0j)           (-2231.000786 + 5.279160321e-23j) (-2229.640772 + 1.119024008e-23j) no
+      3    (-3353.5 + 0.0j)           (-3353.50118 + 4.647240881e-23j) (-3351.461159 + 3.383402001e-23j) no
+
+   READING WITHHELD until the truth column is verified against the moment column above.
+
+DONE

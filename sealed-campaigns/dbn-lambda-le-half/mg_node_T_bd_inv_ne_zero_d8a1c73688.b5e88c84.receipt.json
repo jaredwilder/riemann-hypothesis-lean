@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": ": info: Try this:\n  [apply] exact one_div_ne_zero hz\nf.lean:162:2: warning: 'intros' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:164:0: info: 'mg_node_T_bd_inv_ne_zero_d8a1c73688' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/dbn-lambda-le-half/machinegun-20261028T180834.results.jsonl"
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-newton-general-161",
+ "spec": {
+  "id": "rh-newton-general-161",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(n : \u2115)",
+   "(A B : Multiset \u2102)",
+   "(hA : Multiset.card A = n)",
+   "(hB : Multiset.card B = n)",
+   "(he : \u2200 k : \u2115, k \u2264 n \u2192 (A.esymm k) = (B.esymm k))"
+  ],
+  "conclusion": "A = B",
+  "proof": "by\n  have hpA := Multiset.prod_X_sub_C_eq_sum_esymm A\n  have hpB := Multiset.prod_X_sub_C_eq_sum_esymm B\n  have hprod : (A.map (fun a => Polynomial.X - Polynomial.C a)).prod = (B.map (fun b => Polynomial.X - Polynomial.C b)).prod := by\n    rw [hpA, hpB, hA, hB]\n    refine Finset.sum_congr rfl ?_\n    intro i hi\n    rw [he i (Nat.le_of_lt_succ (Finset.mem_range.mp hi))]\n  have rA := Polynomial.roots_multiset_prod_X_sub_C A\n  have rB := Polynomial.roots_multiset_prod_X_sub_C B\n  rw [\u2190 rA, \u2190 rB, hprod]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL NEED[Multiset.prod_X_sub_C_eq_sum_esymm]",
+  "((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_IFBUOl7u.lean:5:176: error: unsolved goals]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 46.0,
+   "errors": [
+    "/tmp/oracle_lean_IFBUOl7u.lean:6:14: error(lean.unknownIdentifier): Unknown constant `Multiset.prod_X_sub_C_eq_sum_esymm`",
+    "/tmp/oracle_lean_IFBUOl7u.lean:5:176: error: unsolved goals"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-newton-general-161.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 35.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_newton_general_161",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_IFBUOl7u.lean:6:14: error(lean.unknownIdentifier): Unknown constant `Multiset.prod_X_sub_C_eq_sum_esymm`",
+   "/tmp/oracle_lean_IFBUOl7u.lean:5:176: error: unsolved goals"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-newton-general-161\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-newton-general-161.lean\n  THEOREMS msl_rh_newton_general_161\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[Multiset.prod_X_sub_C_eq_sum_esymm]; ((supplied proof)) PROOF.OPEN GOALS[/tmp/oracle_lean_IFBUOl7u.lean:5:176: error: unsolved goals]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T17:16:52Z"
+}

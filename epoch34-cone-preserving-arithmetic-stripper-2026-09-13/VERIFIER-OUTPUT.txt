@@ -1,0 +1,35 @@
+EPOCH34_CONE_STRIPPER_AUDIT
+c=20 a=0.49 gamma=19.993996599 eta=0.0245073563744 N=60
+MICRO_CERTIFICATE
+C0=2.000000000000000e+00
+C1=-1.201221032925013e-03
+C2=-2.002402442065850e+00
+symmetric_sector_det_numeric=-4.807769995640209e-03
+symmetric_sector_det_closed=-4.807769995639935e-03
+det_formula_abs_error=2.741e-16
+target_toeplitz_min_eig_N60=-1.336971673995557e+01
+laguerre_turning_cutoff_floor=403
+CUTOFF_SWEEP
+X=403 prime_powers=98 arithmetic_min_eig=-9.501352635213308e+00 target_at_arithmetic_null=-6.682765993078468e+00 arith_null_residual=1.520e-12 norm_residual=2.935e-13 success=1
+X=600 prime_powers=130 arithmetic_min_eig=-9.993759449226287e-01 target_at_arithmetic_null=-2.917959038872984e+00 arith_null_residual=3.342e-12 norm_residual=2.305e-13 success=1
+X=800 prime_powers=162 arithmetic_min_eig=-1.044214480296684e-01 target_at_arithmetic_null=-2.265451980252621e+00 arith_null_residual=1.024e-15 norm_residual=1.110e-16 success=1
+X=1000 prime_powers=193 arithmetic_min_eig=-1.307827316349454e-02 target_at_arithmetic_null=-2.084098625889534e+00 arith_null_residual=4.701e-14 norm_residual=8.660e-15 success=1
+X=1500 prime_powers=267 arithmetic_min_eig=-2.201864262624804e-04 target_at_arithmetic_null=-1.921008835710106e+00 arith_null_residual=1.695e-14 norm_residual=1.830e-13 success=1
+DYNAMIC_TAIL_THEOREM
+Q=7 tau=3 eta=0.795365461224 alpha=0.377964473009 kappa=0.259654927393
+saddle_identity_abs_error=6.661e-16
+endpoint_exact_P=4.594095902999937e-04
+endpoint_common_bound=5.554768405951497e-03
+endpoint_bound_ratio=8.270544453442423e-02
+toeplitz_tail_log_bound_c20=7.462254845760992e+00
+fixed_tau_tail c=50 N=150 log_operator_bound=1.487100288281160e+00
+fixed_tau_tail c=100 N=300 log_operator_bound=-1.011267162821547e+01
+fixed_tau_tail c=200 N=600 log_operator_bound=-3.469353251716306e+01
+fixed_tau_tail c=1000 N=3000 log_operator_bound=-2.391999306081231e+02
+SELF_CONSISTENT_TAIL B=3 Delta=1
+c=200 Q=5.00216787642 tauN=2 kappa=0.312190601182 log_operator_bound=-4.690391215939175e+01
+c=1000 Q=5.79793420175 tauN=2.398 kappa=0.288055566549 log_operator_bound=-2.685948500880742e+02
+c=10000 Q=6.6609804191 tauN=2.8304 kappa=0.266683802387 log_operator_bound=-2.642050581763892e+03
+c=1000000 Q=7.87737574343 tauN=3.438687 kappa=0.243914344469 log_operator_bound=-2.438793913283717e+05
+STATUS=TAIL_THEOREM_EXACT_PLUS_NUMERICAL_CONE_SURVIVOR_NOT_RH_PROOF
+OPEN=uniform_cone-null_target_retention_plus_legal/competing-zero_cluster_control

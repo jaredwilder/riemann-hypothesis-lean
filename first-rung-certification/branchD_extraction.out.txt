@@ -1,0 +1,11 @@
+   Richardson INSIDE the linear regime, height 16, N = 1, RH says R = 0
+      d          A(1/2+d)          A(1/2+d/2)        A_ext            R = 1 - 2A_ext
+      0.001      0.3837865591      0.4409870772      0.4981875954     0.0036248093
+      0.0001     0.4881378576      0.4940679919      0.4999981263     3.7474419e-6
+      1.0e-5     0.4988135384      0.4994067683      0.4999999981     3.7487046e-9
+      1.0e-6     0.4998813536      0.4999406768      0.5              3.7487172e-12
+
+   READING: R -> 0 means the extraction works INSIDE the regime and the instrument is
+   accurate there after all; the failure was extrapolating from OUTSIDE it.
+
+DONE

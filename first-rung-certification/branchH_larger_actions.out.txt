@@ -1,0 +1,14 @@
+   set-preserving actions of larger order? (both arms: preserved count / total)
+      candidate                      images in the set   preserves?
+      z -> z + 2pi i/log 2           0 of 12             no
+      z -> z + i*gamma_1             0 of 12             no
+      z -> 2z - 1/2                  0 of 12             no
+      z -> z + i*(g2-g1)             1 of 12             no
+
+   CONTROL: the identity must preserve all of them
+      identity                       12 of 12            YES
+
+   READING: zero preserved images means the Euler-product structure gives no translation
+   of the zero set, which is the classical fact that the ordinates are not arithmetic.
+
+DONE

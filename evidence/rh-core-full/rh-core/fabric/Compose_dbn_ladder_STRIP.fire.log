@@ -1,0 +1,356 @@
+ERRORS
+f.lean:89:26: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  0
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:89:43: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  0
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:104:26: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  0
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:104:60: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:105:596: error: not a positivity goal
+f.lean:122:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:122:98: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:123:476: error: not a positivity goal
+f.lean:125:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:125:98: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:126:476: error: not a positivity goal
+f.lean:137:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:137:51: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:137:64: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:137:79: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:138:193: error: unsolved goals
+x : Sort u_1
+dbH : x
+lam : ℝ
+z : ℂ
+⊢ sorry () = sorry () + (sorry () - sorry ())
+f.lean:155:37: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:155:52: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:156:476: error: not a positivity goal
+f.lean:158:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:158:48: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:161:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:161:51: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:167:69: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:167:141: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:173:75: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:173:162: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:185:37: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:185:57: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:188:37: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:188:57: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:191:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:191:100: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:192:476: error: not a positivity goal
+f.lean:197:71: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:197:149: error: Function expected at
+  dbPhi
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `dbPhi` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:200:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:200:54: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:209:36: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:209:52: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:212:28: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:212:43: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  lam
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:215:26: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  0
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:215:39: error: Function expected at
+  dbH
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  0
+
+Hint: The identifier `dbH` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+f.lean:889:15: error: Unknown identifier `bank_60`
+f.lean:891:0: info: 'compose_dbn_ladder_STRIP' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

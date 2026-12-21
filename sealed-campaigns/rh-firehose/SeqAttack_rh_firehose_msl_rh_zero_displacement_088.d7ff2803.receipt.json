@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "0e67198abb92f34ca1ce6dad004d172941fb162063211882390f746060b8dba5",
+ "backend": "box:gpu-20261026T203837Z",
+ "box_file": "oracle/evidence/msl-machine/campaigns/wilder-sequitur-attack/obligations/SeqAttack_rh_firehose_msl_rh_zero_displacement_088.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-firehose/box-receipts/SeqAttack_rh_firehose_msl_rh_zero_displacement_088.lean.gpu-20261026T203837Z.json"
+}

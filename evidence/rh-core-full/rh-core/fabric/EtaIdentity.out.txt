@@ -1,0 +1,3 @@
+CLEAN
+f.lean:176:0: info: 'halfplane_ne_one_preconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:177:0: info: 'etaP_eq_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]

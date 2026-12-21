@@ -1,0 +1,3 @@
+ERRORS
+f.lean:3103:6: error: `gammaR_diffAt` has already been declared
+f.lean:4816:0: info: 'RM10_landau_T' depends on axioms: [propext, Classical.choice, Quot.sound]

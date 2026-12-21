@@ -1,0 +1,70 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-reader-slope-upper-182",
+ "spec": {
+  "id": "rh-reader-slope-upper-182",
+  "imports": "Mathlib",
+  "definitions": "\ntheorem step_upper (c a1 a2 : \u211d) (h : a1 \u2264 a2) :\n    max (c - a1) 0 - max (c - a2) 0 \u2264 (if a1 < c then a2 - a1 else 0) := by\n  by_cases hc : a1 < c\n  \u00b7 rw [if_pos hc]\n    have h1 : max (c - a1) 0 = c - a1 := max_eq_left (by linarith)\n    have h2 : (0:\u211d) \u2264 max (c - a2) 0 := le_max_right _ _\n    have h3 : c - a2 \u2264 max (c - a2) 0 := le_max_left _ _\n    rw [h1]\n    by_cases hc2 : a2 < c\n    \u00b7 have h4 : max (c - a2) 0 = c - a2 := max_eq_left (by linarith)\n      rw [h4]; linarith\n    \u00b7 push_neg at hc2\n      have h4 : max (c - a2) 0 = 0 := max_eq_right (by linarith)\n      rw [h4]; linarith\n  \u00b7 rw [if_neg hc]\n    push_neg at hc\n    have h1 : max (c - a1) 0 = 0 := max_eq_right (by linarith)\n    have h2 : (0:\u211d) \u2264 max (c - a2) 0 := le_max_right _ _\n    rw [h1]; linarith\n",
+  "hypotheses": [
+   "{I : Type*} [DecidableEq I] (s : Finset I) (f : I \u2192 \u211d) (a1 a2 : \u211d)",
+   "(h : a1 \u2264 a2)"
+  ],
+  "conclusion": "(\u2211 i \u2208 s, max (f i - a1) 0) - (\u2211 i \u2208 s, max (f i - a2) 0) \u2264 (a2 - a1) * ((s.filter (fun i => a1 < f i)).card : \u211d)",
+  "proof": "by\n  classical\n  have hterm : \u2200 i \u2208 s, max (f i - a1) 0 - max (f i - a2) 0\n      \u2264 (if a1 < f i then a2 - a1 else 0) := fun i _ => step_upper (f i) a1 a2 h\n  have hsum := Finset.sum_le_sum hterm\n  have hright : \u2211 i \u2208 s, (if a1 < f i then a2 - a1 else 0)\n      = (a2 - a1) * ((s.filter (fun i => a1 < f i)).card : \u211d) := by\n    rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, add_zero, nsmul_eq_mul]\n    ring\n  rw [hright] at hsum\n  simpa [Finset.sum_sub_distrib] using hsum"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 62.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-reader-slope-upper-182.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 51.6,
+  "declarations": [
+   {
+    "declaration": "step_upper",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "msl_rh_reader_slope_upper_182",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-reader-slope-upper-182\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-reader-slope-upper-182.lean\n  THEOREMS msl_rh_reader_slope_upper_182\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T20:24:21Z"
+}

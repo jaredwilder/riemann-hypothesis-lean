@@ -1,0 +1,9 @@
+ERRORS
+f.lean:144:134: error: failed to synthesize instance of type class
+  HMul ℝ ℝ ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+f.lean:514:5: error: linarith failed to find a contradiction
+⊢ False
+failed
+f.lean:516:14: error: Unknown constant `compose_dbn_lambda_le_half_T`

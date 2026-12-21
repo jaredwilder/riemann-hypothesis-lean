@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-roots-determine-multiset-157b",
+ "spec": {
+  "id": "rh-roots-determine-multiset-157b",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(A B : Multiset \u2102)",
+   "(h : (A.map (fun a => Polynomial.X - Polynomial.C a)).prod = (B.map (fun b => Polynomial.X - Polynomial.C b)).prod)"
+  ],
+  "conclusion": "A = B",
+  "proof": "by\n  have hA := Polynomial.roots_multiset_prod_X_sub_C A\n  have hB := Polynomial.roots_multiset_prod_X_sub_C B\n  rw [\u2190 hA, \u2190 hB, h]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 5.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-roots-determine-multiset-157b.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 3.0,
+  "declarations": [
+   {
+    "declaration": "msl_rh_roots_determine_multiset_157b",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-roots-determine-multiset-157b\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-roots-determine-multiset-157b.lean\n  THEOREMS msl_rh_roots_determine_multiset_157b\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T17:07:00Z"
+}

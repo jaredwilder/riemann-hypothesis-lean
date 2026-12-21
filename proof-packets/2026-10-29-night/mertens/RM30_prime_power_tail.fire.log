@@ -1,0 +1,2 @@
+CLEAN
+f.lean:102:0: info: 'RM30_prime_power_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

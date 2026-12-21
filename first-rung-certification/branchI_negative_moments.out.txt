@@ -1,0 +1,17 @@
+   absorber (first 800 zeros, both signs):
+      sum 1/rho  = 0.0222573493207   classical 1 + gamma/2 - ln(2 sqrt pi) = 0.0230957089661
+      sum 1/rho^2= -0.0444775981829
+
+   signal injected into sum 1/rho^2 by a quadruple at (d=0.1, t), vs the absorber
+      t         signal                  ratio signal/absorber    growth vs previous
+      20        7.452918982e-7          1.6756568e-5            
+      60        9.252787976e-9          2.080325457e-7             x0.012415
+      200       7.499528136e-11         1.686136042e-9             x0.00810516
+      600       9.25919453e-13          2.081765857e-11            x0.0123464
+      2000      7.499995281e-15         1.686241071e-13            x0.00810005
+
+   READING: the absorber is a CONSTANT here, so the ratio's growth law is the signal's.
+   A signal that decays in t means negative moments are blind at height for the same
+   reason positive ones are drowned -- from the opposite direction.
+
+DONE

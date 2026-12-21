@@ -1,0 +1,73 @@
+{
+  "status": "CERTIFIED",
+  "rank": 8,
+  "strategy": "deterministic error-budget-guided proof search",
+  "not_neural_model": true,
+  "not_lean_kernel": true,
+  "trace": [
+    {
+      "round": 1,
+      "state": {
+        "rank": 8,
+        "n_terms": 3,
+        "cells": 3000,
+        "j0_tail_over_quadrature": 9869721.942612141
+      },
+      "result": {
+        "certified": false,
+        "passed_minors": 12,
+        "total_minors": 16,
+        "failed_minors": [
+          "7x7_shift0",
+          "8x8_shift0",
+          "7x7_shift1",
+          "8x8_shift1"
+        ],
+        "certificate_compute_seconds": 6.387,
+        "cache_hit": true,
+        "search_step_seconds": 0.009
+      },
+      "action": "INTEGRATE_MORE_THETA_SERIES_TERMS"
+    },
+    {
+      "round": 2,
+      "state": {
+        "rank": 8,
+        "n_terms": 6,
+        "cells": 3000,
+        "j0_tail_over_quadrature": 5.392916613323643e-35
+      },
+      "result": {
+        "certified": false,
+        "passed_minors": 15,
+        "total_minors": 16,
+        "failed_minors": [
+          "8x8_shift1"
+        ],
+        "certificate_compute_seconds": 10.801,
+        "cache_hit": true,
+        "search_step_seconds": 0.008
+      },
+      "action": "DOUBLE_ADAPTIVE_QUADRATURE_CELLS"
+    },
+    {
+      "round": 3,
+      "state": {
+        "rank": 8,
+        "n_terms": 6,
+        "cells": 6000,
+        "j0_tail_over_quadrature": 3.3415686912284606e-32
+      },
+      "result": {
+        "certified": true,
+        "passed_minors": 16,
+        "total_minors": 16,
+        "failed_minors": [],
+        "certificate_compute_seconds": 21.432,
+        "cache_hit": true,
+        "search_step_seconds": 0.008
+      },
+      "action": "STOP_CERTIFIED"
+    }
+  ]
+}

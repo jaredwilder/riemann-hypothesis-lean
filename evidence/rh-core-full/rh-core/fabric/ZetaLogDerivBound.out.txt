@@ -1,0 +1,4 @@
+CLEAN
+f.lean:44:0: info: 'residueClass_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:45:0: info: 'aux_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:46:0: info: 'neg_logDeriv_zeta_le' depends on axioms: [propext, Classical.choice, Quot.sound]

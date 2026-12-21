@@ -1,0 +1,10 @@
+CLEAN
+f.lean:142:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+f.lean:142:29: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+f.lean:149:0: info: 'etaK_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:150:0: info: 'etaK_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:151:0: info: 'etaP_eq_on_K' depends on axioms: [propext, Classical.choice, Quot.sound]

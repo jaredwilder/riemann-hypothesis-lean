@@ -1,0 +1,9 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:222:0: info: 'etaK_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:223:0: info: 'etaK_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:224:0: info: 'etaP_eq_on_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:225:0: info: 'etaP_real_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:226:0: info: 'lam01_completed_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:227:0: info: 'lam01_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

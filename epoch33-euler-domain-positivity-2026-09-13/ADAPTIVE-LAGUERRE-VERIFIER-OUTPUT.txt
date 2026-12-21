@@ -1,0 +1,22 @@
+tau=4.0; transition log(m)=2*tau=8.000000; m*=e^(2tau)=2980.957987
+m       log(m)      pred_rate      rate(c=20)    rate(c=40)    rate(c=80)
+2         0.693147   0.000000000  -0.161455202  -0.101793719  -0.064457700
+100       4.605170   0.000000000  -0.141524598  -0.083896767  -0.053458824
+2000      7.600902   0.000000000  -0.088322448  -0.138156824  -0.035410382
+3000      8.006368  -0.000105707  -0.102568301  -0.057314824  -0.031751311
+5000      8.517193  -0.086024596  -0.208146877  -0.155378984  -0.124927817
+10000     9.210340  -0.300659387  -0.431345001  -0.374532330  -0.341892759
+
+exterior saddle check (m=10000):
+eta=0.759537450177
+r=0.467882796070
+2*q*r/(1+r)^2=4.000000000000 (target tau=4.0)
+Cauchy exponent=-0.300659386990
+predicted tau*(eta-sinh eta)=-0.300659386990
+
+Interpretation:
+- below the transition log(m)=8, the measured log-amplitude/c drifts toward 0 rather than a negative exponential rate;
+- above the transition, the measured rates drift toward the strictly negative exterior saddle rate;
+- the exact Cauchy exponent agrees with the closed saddle formula to displayed precision.
+
+The numerical receipt is illustrative only. The finite-tail theorem in the Markdown note is proved by the exact generating-function Cauchy bound.

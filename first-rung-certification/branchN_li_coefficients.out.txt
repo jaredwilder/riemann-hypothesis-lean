@@ -1,0 +1,42 @@
+
+branch N, round forty three -- A CRITERION COMPUTABLE WITHOUT EVER LOOKING AT A ZERO.
+
+BN216 after the bridge: what lies beyond the explicit formula is a SIGN condition quantified
+over a function space. A sign condition has one property the readings of branch L never had --
+a single negative value REFUTES the target outright. So the criterion is falsifiable at finite
+cost in a way no positive reading is.
+
+Li's criterion is the diagonal instance:
+
+    lambda_n = (1/(n-1)!) * d^n/ds^n [ s^(n-1) log xi(s) ] at s = 1
+
+and the target holds if and only if lambda_n >= 0 for every n >= 1. The right-hand side is
+Taylor data of the completed function at s = 1. **No zero is evaluated anywhere in this file.**
+
+FALSIFIER, at birth: MEASURE lambda_n for n = 1..N. THE CLAIM IS DEAD IF any lambda_n is
+negative by more than the differentiation error at that order -- and that death is the target's
+death, not this branch's.
+
+  working precision 30, Cauchy radius 0.4, orders 1..8
+
+   n                   lambda_n   sign
+   1      0.0230957089661210338      +
+   2      0.0923457352280466704      +
+   3       0.207638920554324804      +
+   4       0.368790479492241639      +
+   5       0.575542714461177452      +
+   6       0.827566012282379297      +
+   7        1.12446011757095949      +
+   8        1.46575567714706063      +
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  smallest value over the range : 0.0230957089661
+  count of negative values      : 0
+
+  FALSIFIER  MEASURE every value in the range.
+             DEAD IF any is negative, and that death is the TARGET's.
+  FALSIFIER_VERDICT SURVIVED
+
+  READS_AS a THRESHOLD and never a verdict in the surviving direction: these orders
+  correspond to the low zeros, a region the target is already known to satisfy, so
+  survival here measures the instrument. Only a NEGATIVE value would carry force.

@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1091:0: info: 'shiftsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1092:0: info: 'emTail_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1093:0: info: 'zeta_ne_zero_of_main_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

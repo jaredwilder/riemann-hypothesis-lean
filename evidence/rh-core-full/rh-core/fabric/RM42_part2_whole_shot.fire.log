@@ -1,0 +1,19 @@
+ERRORS
+f.lean:506:4: error: linarith failed to find a contradiction
+case h1
+hnot : ¬RiemannHypothesis
+X : ℝ
+h :
+  ∀ (x : ℝ),
+    X ≤ x →
+      ∏ p ∈ range (⌊x⌋₊ + 1) with Nat.Prime p, ↑p / (↑p - 1) <
+        Real.exp Real.eulerMascheroniConstant * Real.log (∑ p ∈ range (⌊x⌋₊ + 1) with Nat.Prime p, Real.log ↑p) *
+          (1 + 20 / Real.log x)
+s : ℂ
+hs : riemannZeta s = 0
+htriv : ¬∃ n, s = -2 * (↑n + 1)
+hone : s ≠ 1
+a✝ : s.re < 1 / 2
+⊢ False
+failed
+f.lean:508:0: info: 'RM42_part2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

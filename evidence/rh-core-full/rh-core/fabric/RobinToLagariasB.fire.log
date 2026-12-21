@@ -1,0 +1,3 @@
+ERRORS
+f.lean:21:48: error: Unknown constant `Real.eulerMascheroniConstant_pos`
+f.lean:63:0: info: 'lagarias_all_of_robin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

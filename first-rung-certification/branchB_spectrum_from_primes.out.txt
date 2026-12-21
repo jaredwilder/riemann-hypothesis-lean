@@ -1,0 +1,21 @@
+   periodogram of (psi(x)-x)/sqrt(x) in u = log x
+   CALIBRATION: peaks should sit at the zeta ordinates 14.1347, 21.0220, 25.0109, 30.4249
+      local maxima, separation 1.0 (SA9 remedy):
+         gamma = 14.125    power = 4.516013e-03
+         gamma = 21.025    power = 2.011442e-03
+         gamma = 25.075    power = 1.580273e-03
+         gamma = 33.025    power = 1.126225e-03
+         gamma = 30.475    power = 1.087170e-03
+         gamma = 37.600    power = 5.762574e-04
+         gamma = 12.975    power = 2.215267e-04
+         gamma = 15.300    power = 1.966533e-04
+
+      known ordinate   nearest found peak   |diff|
+      14.1347          14.12                0.010
+      21.0220          21.02                0.003
+      25.0109          25.07                0.064
+      30.4249          30.48                0.050
+      32.9351          33.02                0.090
+      37.5862          37.60                0.014
+
+DONE

@@ -1,0 +1,59 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-scale-exponent-cancellation-018",
+ "spec": {
+  "id": "rh-scale-exponent-cancellation-018",
+  "imports": "none",
+  "hypotheses": [
+   "(r a b c : Nat)",
+   "(hr : 1 \u2264 r)",
+   "(h : a + b = 2 * c)"
+  ],
+  "conclusion": "r * a + r * b = (r + 1) * c + (r - 1) * c",
+  "proof": "by\n  have l : r * a + r * b = r * (a + b) := (Nat.mul_add r a b).symm\n  have m : (r + 1) * c + (r - 1) * c = ((r + 1) + (r - 1)) * c := (Nat.add_mul (r + 1) (r - 1) c).symm\n  have n : (r + 1) + (r - 1) = 2 * r := by omega\n  rw [l, h, m, n]\n  rw [\u2190 Nat.mul_assoc, Nat.mul_comm r 2]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 7.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-scale-exponent-cancellation-018.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 7.0,
+  "declarations": [
+   {
+    "declaration": "msl_rh_scale_exponent_cancellation_018",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-scale-exponent-cancellation-018\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-scale-exponent-cancellation-018.lean\n  THEOREMS msl_rh_scale_exponent_cancellation_018\n  BACKEND windows\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T18:30:31Z"
+}

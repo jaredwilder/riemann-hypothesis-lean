@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "d5a4f65f824c30a011f55dace3383466208d51796f7d42650d2a2e3a17f0cf3c",
+ "backend": "box:local-w7-c0",
+ "box_file": "oracle/sequitur/campaigns/riemann-hypothesis/bundles/local-w7-c0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/riemann-hypothesis/box-receipts/local-w7-c0.lean.T_zeta_zero_strip_on_line_no_zero_on_line_one.local-w7-c0.json"
+}

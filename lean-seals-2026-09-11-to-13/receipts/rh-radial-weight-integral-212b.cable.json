@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-radial-weight-integral-212b",
+ "spec": {
+  "id": "rh-radial-weight-integral-212b",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(r \u03b5 : \u211d)",
+   "(h\u03b5 : 0 < \u03b5)",
+   "(hle : \u03b5 \u2264 r)"
+  ],
+  "conclusion": "(\u222b \u03c1 in \u03b5..r, (\u03c1 * Real.log r - \u03c1 * Real.log \u03c1)) = r^2/4 - (\u03b5^2/2 * Real.log r - \u03b5^2/2 * Real.log \u03b5 + \u03b5^2/4)",
+  "proof": "by\n  have key : \u2200 x \u2208 Set.uIcc \u03b5 r, HasDerivAt\n      (fun \u03c1 : \u211d => \u03c1^2 / 2 * Real.log r - \u03c1^2 / 2 * Real.log \u03c1 + \u03c1^2 / 4)\n      (x * Real.log r - x * Real.log x) x := by\n    intro x hx\n    rw [Set.uIcc_of_le hle] at hx\n    have hx0 : x \u2260 0 := ne_of_gt (lt_of_lt_of_le h\u03b5 hx.1)\n    have hA : HasDerivAt (fun \u03c1 : \u211d => \u03c1^2 / 2) (2 * x ^ 1 / 2) x :=\n      (hasDerivAt_pow 2 x).div_const 2\n    have hC : HasDerivAt (fun \u03c1 : \u211d => \u03c1^2 / 4) (2 * x ^ 1 / 4) x :=\n      (hasDerivAt_pow 2 x).div_const 4\n    have hB : HasDerivAt Real.log x\u207b\u00b9 x := Real.hasDerivAt_log hx0\n    have h1 := hA.mul_const (Real.log r)\n    have h2 := hA.mul hB\n    have := (h1.sub h2).add hC\n    convert this using 1\n    field_simp\n    ring\n  have hcont : ContinuousOn (fun x : \u211d => x * Real.log r - x * Real.log x) (Set.uIcc \u03b5 r) := by\n    rw [Set.uIcc_of_le hle]\n    refine ContinuousOn.sub (by fun_prop) (ContinuousOn.mul (by fun_prop) ?_)\n    refine Real.continuousOn_log.mono ?_\n    intro x hx\n    exact ne_of_gt (lt_of_lt_of_le h\u03b5 hx.1)\n  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt key (hcont.intervalIntegrable)]\n  ring"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 55.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-radial-weight-integral-212b.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 42.4,
+  "declarations": [
+   {
+    "declaration": "msl_rh_radial_weight_integral_212b",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-radial-weight-integral-212b\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-radial-weight-integral-212b.lean\n  THEOREMS msl_rh_radial_weight_integral_212b\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T22:35:24Z"
+}

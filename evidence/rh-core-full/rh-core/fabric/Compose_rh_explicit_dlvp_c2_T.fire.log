@@ -1,0 +1,19 @@
+ERRORS
+f.lean:7:4: error: Unknown identifier `intro`
+f.lean:6:28: error: unsolved goals
+s : ℂ
+h0 : 0 < s.re
+h1 : s ≠ 1
+⊢ s ≠ 0
+f.lean:8:11: error: unexpected token 'at'; expected command
+f.lean:21:4: error: Unknown identifier `intro`
+f.lean:20:43: error: unsolved goals
+s : ℂ
+h0 : 0 < s.re
+h1 : s.re < 1
+⊢ ∀ (n : ℕ), s ≠ -↑n
+f.lean:22:4: error: unexpected token 'have'; expected command
+f.lean:89:5: error: linarith failed to find a contradiction
+⊢ False
+failed
+f.lean:91:0: info: 'compose_rh_explicit_dlvp_c2_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

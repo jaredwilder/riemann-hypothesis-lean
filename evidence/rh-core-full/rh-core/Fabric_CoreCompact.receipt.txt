@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:130:0: info: 'core_zeros_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:131:0: info: 'core_compact_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+

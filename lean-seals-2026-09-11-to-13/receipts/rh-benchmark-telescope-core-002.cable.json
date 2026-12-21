@@ -1,0 +1,60 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-benchmark-telescope-core-002",
+ "spec": {
+  "id": "rh-benchmark-telescope-core-002",
+  "imports": "none",
+  "definitions": "def fct : Nat \u2192 Nat\n  | 0 => 1\n  | (n+1) => (n+1) * fct n\n\ndef Pfc : Nat \u2192 Nat\n  | 0 => 1\n  | (n+1) => Pfc n * fct n",
+  "hypotheses": [
+   "(n : Nat)"
+  ],
+  "conclusion": "Pfc (n+2) * Pfc n = (n+1) * (Pfc (n+1) * Pfc (n+1))",
+  "proof": "by\n  simp [Pfc, fct, Nat.mul_comm, Nat.mul_assoc, Nat.mul_left_comm]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 21.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "UNDECIDED_RESOURCE[wall-clock timeout (exit 124)]"
+  },
+  {
+   "tier_seconds": 600.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-benchmark-telescope-core-002.lean",
+  "backend": "windows",
+  "project": "C:\\Users\\jared\\Local Sites\\woocommerce-enterprise\\oracle\\math\\EG411Formal",
+  "needsMathlib": false,
+  "exitCode": 0,
+  "seconds": 21.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_benchmark_telescope_core_002",
+    "clean": true,
+    "axioms": [
+     "propext"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-benchmark-telescope-core-002\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-benchmark-telescope-core-002.lean\n  THEOREMS msl_rh_benchmark_telescope_core_002\n  BACKEND windows\n  AXIOMS propext\n  TACTIC (supplied proof)\n  BUDGET 120s:UNDECIDED_RESOURCE[wall-clock timeout (exit 124)] -> 600s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-11T15:07:43Z"
+}

@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "f.lean:8:10: info: Try this:\n  [apply] (expose_names; exact Real.log_le_sub_one_of_pos h)\nf.lean:10:0: info: 'mg_li_log_le_sub_one_4a12545802' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "intros; exact?",
+ "found_in": "oracle/sequitur/campaigns/converse-part3-evaluation/machinegun-20261028T082906.results.jsonl"
+}

@@ -1,0 +1,11 @@
+   n=32, EVEN roots on [0,S], pair at the middle, imag = r*S  (K811: ratio r held per column)
+      S        r=0.05   r=0.02   r=0.01   r=0.005  r=0.002
+      10       15       26       30       30       30
+      40       15       26       30       30       30
+      160      15       26       30       30       30
+      640      15       26       30       30       30
+
+   READING: a constant COLUMN means the index depends only on the ratio -- the relative
+   margin -- and the scale itself is irrelevant. n-2 = 30 is the maximum.
+
+DONE

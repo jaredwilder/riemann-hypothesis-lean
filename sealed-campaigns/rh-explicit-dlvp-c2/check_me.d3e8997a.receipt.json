@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "e149ef1a8921db3dcc89fd3ea2d76b2646bc1d1f7df39e27e4ca65308740b6fe",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/rh-explicit-dlvp-c2/box-receipts/live.T_completed_iff_zeta.1793143637.json"
+}

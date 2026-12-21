@@ -1,0 +1,10 @@
+   third-coordinate screen: not Im alone, not Re alone, and separating?  (BOTH arms)
+      candidate              on-line values          off-line values         separates?
+      multiplicity           1                       1                      no
+      orientation of Z       1                       1                      no
+      |chi| at the zero      1.0                     0.991927,1.00814       YES
+
+   READING: a separating candidate that is neither coordinate would be the third one.
+   |chi| depends on Re AND Im, so if it separates it is a FUNCTION of Re -- check that.
+
+DONE

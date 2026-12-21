@@ -1,0 +1,10 @@
+   OBJECT distribution: the first 12 zeta ordinates as exact rationals (denom 1e6)
+   size 12 FIXED, margin the only variable  (K811)
+      true counts in (30,45): real 7 / complex 5
+      s            got r/c    correct?   max bits    time
+      1e-4          7/5        YES        21581       0.0s
+      1e-8          7/5        YES        24793       0.0s
+      1e-12         7/5        YES        30464       0.0s
+      1e-16         7/5        YES        36348       0.0s
+
+DONE

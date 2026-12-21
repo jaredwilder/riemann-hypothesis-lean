@@ -1,0 +1,11 @@
+   branch J at height. background = on-line zeros at 1..M; adversary at height T.
+      T      |A|=|B|   rel sep k=2        k=3            k=4            k=5
+      6      24        0.00520761         0.0024929      0.00949285     0.0110438
+      12     48        0.000477654        0.000178236    0.000618841    0.000754417
+      24     96        3.78489e-5         1.19559e-5     4.0372e-5      4.98168e-5
+      48     192       2.70247e-6         7.74908e-7     2.59256e-6     3.21064e-6
+
+   READING: relative separations that HOLD or GROW with T mean branch J survives the
+   test that killed branches H and I; ones that fall mean it dies the same way.
+
+DONE

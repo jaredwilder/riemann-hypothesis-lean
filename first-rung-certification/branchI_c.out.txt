@@ -1,0 +1,10 @@
+   adversary size Q quadruples vs 2Q on-line pairs; how many EVEN orders can it match?
+      Q   free params   even orders matched   first separating order
+      1   4             SOLVER FAILED: Could not find root within given toleran
+      2   8             SOLVER FAILED: Could not find root within given toleran
+      3   12            SOLVER FAILED: Could not find root within given toleran
+
+   READING: if the first separating order grows LINEARLY in Q, the adversary keeps pace
+   and no fixed moment order suffices; if it saturates, a fixed order kills every size.
+
+DONE

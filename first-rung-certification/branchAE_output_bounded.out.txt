@@ -1,0 +1,19 @@
+   ONE BIT out, many configurations in: can a FIXED-SIZE functional decide it?
+   exhaustive over a grid of 4-root configurations (2 real params, 1 possible pair)
+      case                          #cplx pairs   signature-count   agrees?
+      4 real: 1.0 3.0               0             0                 yes
+      4 real: 1.0 4.0               0             0                 yes
+      4 real: 2.0 3.0               0             0                 yes
+      4 real: 2.0 4.0               0             0                 yes
+      2 real + pair im=0.1          1             1                 yes
+      2 real + pair im=1.0          1             1                 yes
+      2 real + pair im=3.0          1             1                 yes
+      2 pairs im=0.1                2             2                 yes
+      2 pairs im=2.0                2             2                 yes
+      agrees on 9 of 9
+
+   READING: the instrument's OUTPUT is one integer regardless of configuration size --
+   so its output is bounded. What is unbounded is the PRECISION of its input, which is
+   a different claim from the one the campaign has been making.
+
+DONE

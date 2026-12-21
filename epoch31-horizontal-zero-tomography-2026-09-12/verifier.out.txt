@@ -1,0 +1,9 @@
+HORIZONTAL ZERO TOMOGRAPHY VERIFIER
+mp.dps = 70
+max moment identity error       = 1.1591269e-69
+max one-sided slope error       = 5.1568908e-63
+max vertical-kernel error       = 3.1694877e-71
+max arcsine-bridge error        = 2.8978173e-70
+planar Jensen constant checks   = PASS
+finite-band tube inequalities   = PASS
+RESULT                          = PASS

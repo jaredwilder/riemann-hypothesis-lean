@@ -1,0 +1,32 @@
+"""K1059's discharge: DERIVE the discriminant symbolically, not at twelve points."""
+import sympy as sp
+d,t,u,v=sp.symbols('d t u v',real=True)
+half=sp.Rational(1,2)
+z=half+d+sp.I*t
+quadpts=[z,sp.conjugate(z),1-z,1-sp.conjugate(z)]
+def pk(S,k): return sp.simplify(sp.expand(sum(w**k for w in S)))
+P2=sp.simplify(sp.re(sp.expand(pk(quadpts,2))))
+P4=sp.simplify(sp.re(sp.expand(pk(quadpts,4))))
+print("   quadruple moments, symbolic")
+print("      p2 =",sp.simplify(P2),flush=True)
+print("      p4 =",sp.simplify(P4),flush=True)
+# pair at height g, u=g^2:  p2 = 2(1/4-u), p4 = 2(1/16 - 3u/2 + u^2)
+p2p=lambda x: 2*(sp.Rational(1,4)-x)
+p4p=lambda x: 2*(sp.Rational(1,16)-sp.Rational(3,2)*x+x**2)
+eq2=sp.Eq(p2p(u)+p2p(v),P2)
+eq4=sp.Eq(p4p(u)+p4p(v),P4)
+s=sp.symbols('s'); pr=sp.symbols('p')
+S=sp.solve(eq2,u+v)
+print()
+print("   solving for the symmetric functions")
+ssol=sp.simplify(sp.solve(sp.Eq(1-2*(s),P2),s)[0])
+print("      u+v =",sp.expand(ssol),flush=True)
+sq=sp.simplify((P4-sp.Rational(1,4)+3*ssol)/2)     # u^2+v^2
+prod=sp.simplify((ssol**2-sq)/2)
+print("      uv  =",sp.expand(prod),flush=True)
+disc=sp.simplify(sp.expand(ssol**2-4*prod))
+print()
+print("      DISCRIMINANT =",sp.factor(disc),flush=True)
+print("      equals -16 d^2 t^2 ?  ",sp.simplify(disc+16*d**2*t**2)==0,flush=True)
+print()
+print("DONE",flush=True)

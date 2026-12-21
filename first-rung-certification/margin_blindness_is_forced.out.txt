@@ -1,0 +1,14 @@
+      t        real roots  out-of-band   min Hermite minor      pair energy
+      0.9       4           0            0.0095                 10.24988243
+      0.99      4           0            9.95e-5                100.2396892
+      0.999     4           0            9.995e-7               1000.238725
+      1.0       4           0            0.0                    2.571100871e+61
+      1.001     0           4            -0.004                 0.0
+      1.01      0           4            -0.04                  0.0
+      1.1       0           4            -0.4                   0.0
+
+   READING: if the minimum Hermite minor passes through ZERO smoothly at the crossing
+   and the energy is continuous there, then no quantity built from either can have a
+   gap at the margin -- the blindness is forced by the crossing being continuous.
+
+DONE

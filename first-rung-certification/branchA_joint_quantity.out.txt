@@ -1,0 +1,12 @@
+   exact rates for three candidates; looking for configuration-INDEPENDENCE
+      cfg  n   dF1/dt        |drift|^2     dF1/dt ratio   dF2/dt        dF3/dt
+      0    6   183.76058     367.52122     0.49999993     77.469125     -13142.051
+      1    6   31.854591     63.709183     0.49999999     47.780341     -188.42387
+      2    6   655.97469     1311.9501     0.49999973     97.954185     -177028.31
+      3    6   109.57913     219.15827     0.49999997     72.317429     -3406.3991
+      4    6   1372.2375     2744.4784     0.49999938     153.80663     -853196.91
+
+   READING: dF1/dt = |drift|^2 / 2 exactly would make the log-gas energy MONOTONE
+   increasing forward at a rate we can bound -- collision-sensitive AND controlled.
+
+DONE

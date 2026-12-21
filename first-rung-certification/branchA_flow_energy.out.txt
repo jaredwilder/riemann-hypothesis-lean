@@ -1,0 +1,10 @@
+   FORWARD flow (h>0): the direction that spreads zeros
+      even spacing                 min gap 1.0 -> 1.15656   max L over run 3.0895355
+      one gap 0.01                 min gap 0.01 -> 1.1041   max L over run 10002.09
+      one gap 1e-4                 min gap 0.0001 -> 1.07849   max L over run 1.0e+8
+
+   BACKWARD flow (h<0): the direction toward t=0, where collisions would occur
+      even spacing                 min gap 1.0 -> 0.0375708   max L over run 490450.7
+      one gap 0.01                 min gap 0.01 -> 0.0329927   max L over run 1410616.4
+
+DONE

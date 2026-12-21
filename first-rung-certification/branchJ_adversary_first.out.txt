@@ -1,0 +1,13 @@
+   GATE 0: counts must be equal before anything is computed
+      |A| = 16    |B| = 16    equal? True
+
+      k    Hankel_k(A)                Hankel_k(B)                separates?
+      1    1.0                        1.0                        no
+      2    0.0956572856247            0.0974756403485            YES
+      3    -1.88962704613             -1.86776877451             YES
+      4    -0.0513989805663           -0.049051137858            YES
+      5    0.0053510304135            0.00507334397375           YES
+
+      separated at 4 of 5 orders, on a COUNT-PRESERVING adversary
+
+DONE

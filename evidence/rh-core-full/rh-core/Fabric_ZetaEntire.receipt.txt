@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:534:0: info: 'gz_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:535:0: info: 'gz_logderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

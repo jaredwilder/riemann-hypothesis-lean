@@ -1,0 +1,2 @@
+CLEAN
+f.lean:151:0: info: 'band_glue_ten' depends on axioms: [propext, Classical.choice, Quot.sound]

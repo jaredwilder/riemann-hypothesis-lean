@@ -1,0 +1,12 @@
+   STEP 0 (SC33): assembly check. roots 1,2,3 -> count in (0,4) should be 3: got 3
+   assembly check 2. (x-1)((x-5)^2+1) -> count in (0,7) should be 1: got 1
+
+   base roots [Fraction(1, 1), Fraction(2, 1), Fraction(3, 1), Fraction(7, 1), Fraction(8, 1), Fraction(9, 1)] ; COMPUTED base count in (4,6) = 0
+      s          true r/c   k=6      k=12     k=20     k=30
+      1e-2        2/0        2/0      2/0      2/0      2/0
+      1e-4        2/0        0/2*     2/0      2/0      2/0
+      1e-6        2/0        1/1*     2/0      2/0      2/0
+      1e-8        2/0        1/1*     0/2*     2/0      2/0
+      (* = wrong)
+
+DONE

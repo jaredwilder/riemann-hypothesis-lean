@@ -1,0 +1,15 @@
+   reflection count pushed to its limit; contour FIXED, NP=200, 40 digits
+      d              TRUE   counted             correct?
+      1e-3            2      2.0                 YES
+      1e-6            2      2.0                 YES
+      1e-9            2      2.0                 YES
+      1e-12           2      2.0                 YES
+      1e-15           2      2.0                 YES
+      1e-18           2      2.0                 YES
+      1e-25           2      2.0                 YES
+      1e-35           2      2.0                 YES
+
+   READING: the displacement at which it first fails is the count's true limit, and it is
+   set by the working precision, not by any tolerance the campaign chose.
+
+DONE

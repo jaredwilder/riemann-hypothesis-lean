@@ -1,0 +1,8 @@
+EPOCH44_STIELTJES_HEAT_TRANSPORT_EXACT_AUDIT
+n=0 direct_gdot=21/10 closed_mudot=21/10 converted_gdot=21/10 agree=1
+n=1 direct_gdot=11/5 closed_mudot=-11/5 converted_gdot=11/5 agree=1
+n=2 direct_gdot=201/100 closed_mudot=201/100 converted_gdot=201/100 agree=1
+n=3 direct_gdot=-23/25 closed_mudot=23/25 converted_gdot=-23/25 agree=1
+n=4 direct_gdot=83/120 closed_mudot=83/120 converted_gdot=83/120 agree=1
+ALL_EXACT=1
+STATUS=PASS_EXACT_RATIONAL_COEFFICIENT_IDENTITY

@@ -1,0 +1,2 @@
+CLEAN
+f.lean:595:0: info: 'RM21_mertens_third_product' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+ERRORS
+f.lean:73:5: error: linarith failed to find a contradiction
+⊢ False
+failed
+f.lean:75:0: info: 'compose_rh_firehose_X0' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

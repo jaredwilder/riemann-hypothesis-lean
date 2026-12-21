@@ -1,0 +1,51 @@
+
+branch L, round five -- THE AGGREGATE READER, and it is the SECOND moment.
+
+K904 sealed the blindness of the first moment: reflection forces sum(beta - 1/2) = 0
+whatever the zeros do. The second moment is not blind, because squares do not cancel under
+beta -> 1 - beta. The question was whether it can be read from boundary data, which is what
+made the first moment attractive in the first place.
+
+It can, and by integrating the reader in its own left edge:
+
+    int_{1/2}^{b} L(a,T) da
+        = 2*pi * int_{1/2}^{b} sum_{beta > a} (beta - a) da
+        = 2*pi * sum_{beta > 1/2} int_{1/2}^{beta} (beta - a) da
+        = pi * sum_{beta > 1/2} (beta - 1/2)^2
+        = (pi/2) * sum_{ALL zeros, gamma < T} (beta - 1/2)^2      (by the reflection pairing)
+
+so  Q(T) := (2/pi) * int_{1/2}^{b} L(a,T) da  =  sum_{gamma < T} (beta - 1/2)^2 ,
+
+which is zero if and only if every zero below T lies on the line, is invariant under every
+rearrangement along the line, and never sees the reflection cancel it. Unwinding L, Q is a
+DOUBLE integral of log|zeta| over a rectangle in the strip plus argument terms: no zero
+location enters anywhere.
+
+This file tests the identity on planted configurations where the truth is known, then reads
+it on zeta.
+
+case                                                        Q(measured)    sum (beta-1/2)^2
+NULL       four on-line zeros at gamma = 5, 10, 15, 20     -0.027556035         0.000000000
+NULL_REARR the same four, ordinates 3, 8, 12, 18            0.009605063         0.000000000
+VIOLATION  one reflected pair at d = 0.20, gamma = 10       0.076382644         0.080000000
+VIOLATION  the same pair moved to gamma = 17                0.078586617         0.080000000
+VIOLATION  one reflected pair at d = 0.05, gamma = 10       0.000698806         0.005000000
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  null spread over the two on-line worlds :  3.716e-02
+  d=0.20 above the null                   :  0.085358130   (truth 0.080000000)
+  same d=0.20 at the other ordinate       :  0.087562103
+  d=0.05 above the null                   :  0.009674292   (truth 0.005000000)
+  height spread of the d=0.20 reading     :  2.204e-03
+  SELECTIVITY at the smallest violation   : 2.603e-01
+  BN211 threshold to beat: 1.5
+
+  FALSIFIER  MEASURE the null spread against the d=0.05 signal.
+             DEAD IF the ratio is at or below 1.5, or the d=0.20 reading moves
+             with the ordinate by more than the null spread.
+  FALSIFIER_VERDICT KILLED
+
+=== REAL ZETA CONTACT
+  Q(T = 20.0)  =   0.001253331      the target predicts exactly 0
+  Q(T = 30.0)  =   0.001664261      the target predicts exactly 0
+  READS_AS a THRESHOLD and never a verdict: these heights are already verified.

@@ -1,0 +1,10 @@
+   n=32, pair at the middle root, precision 400   (K811: one variable per row)
+      root set                          range            exit index   n-2
+      ordinates (shape+scale)           [14.13,101.3]    30           30
+      ordinates RESCALED to [0,10]      [0.0,10.0]       15           30
+      EVEN on [14,283] (scale only)     [14.13,101.3]    30           30
+      EVEN on [0,10] (neither)          [0.0,10.0]       15           30
+
+   READING: the row whose index DROPS identifies the cause.
+
+DONE

@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-cardinality-blind-to-swap-152",
+ "spec": {
+  "id": "rh-cardinality-blind-to-swap-152",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(P : Type)",
+   "(S T : Finset P)",
+   "(hcard : S.card = T.card)",
+   "(f : Finset P \u2192 Nat)",
+   "(hf : \u2200 A B : Finset P, A.card = B.card \u2192 f A = f B)"
+  ],
+  "conclusion": "f S = f T",
+  "proof": "by\n  exact hf S T hcard"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 54.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-cardinality-blind-to-swap-152.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 43.4,
+  "declarations": [
+   {
+    "declaration": "msl_rh_cardinality_blind_to_swap_152",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-cardinality-blind-to-swap-152\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-cardinality-blind-to-swap-152.lean\n  THEOREMS msl_rh_cardinality_blind_to_swap_152\n  BACKEND wsl\n  AXIOMS Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T16:48:03Z"
+}

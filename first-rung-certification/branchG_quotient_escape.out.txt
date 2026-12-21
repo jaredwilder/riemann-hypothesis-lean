@@ -1,0 +1,23 @@
+   flip-sensitive properties settled at CONSTANT cost by structure, not examination
+
+   P1: 'every n>=1 has n(n+1) even'   -- FLIPPABLE by any single n if it failed there
+      by examination to 10       cost 10       verdict True
+      by examination to 1000     cost 1000     verdict True
+      by examination to 100000   cost 100000   verdict True
+      by STRUCTURE: n and n+1 are consecutive, one is even, product even.  cost = 1 step
+
+   P2: 'no n>=1 has 4 | n^2+2'   -- the campaign's own banked lemma, FLIPPABLE by any n
+      by examination to 10       cost 10       verdict True
+      by examination to 1000     cost 1000     verdict True
+      by examination to 100000   cost 100000   verdict True
+      by STRUCTURE: n^2 mod 4 is 0 or 1, so n^2+2 mod 4 is 2 or 3, never 0.  cost = 2 cases
+
+   VERIFY the structural claims on the residues (computed truth):
+      n^2 mod 4 over 499 values: [0, 1]
+      so n^2+2 mod 4 in [2, 3] -- 0 absent: True
+
+   READING: both properties are flip-sensitive AND settled at constant cost -- by
+   STRUCTURE. The correspondence bounds EXAMINATION, and the campaign built only
+   examiners for twenty-eight epochs.
+
+DONE

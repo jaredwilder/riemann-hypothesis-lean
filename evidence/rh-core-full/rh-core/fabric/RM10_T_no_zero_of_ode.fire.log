@@ -1,0 +1,29 @@
+ERRORS
+f.lean:27:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun w => (w - ρ) ^ n) * g) z
+in the target expression
+  deriv (fun w => (w - ρ) ^ n * g w) z = ↑n * (z - ρ) ^ (n - 1) * g z + (z - ρ) ^ n * deriv g z
+
+f K : ℂ → ℂ
+ρ : ℂ
+hf : AnalyticAt ℂ f ρ
+hK : ContinuousAt K ρ
+hnz : ¬∀ᶠ (z : ℂ) in 𝓝 ρ, f z = 0
+hode : ∀ᶠ (z : ℂ) in 𝓝 ρ, deriv f z = K z * f z
+h0 : f ρ = 0
+n : ℕ
+g : ℂ → ℂ
+hg : AnalyticAt ℂ g ρ
+hg0 : g ρ ≠ 0
+hfg : ∀ᶠ (z : ℂ) in 𝓝 ρ, f z = (z - ρ) ^ n * g z
+hn : n ≠ 0
+hfg' : ∀ᶠ (y : ℂ) in 𝓝 ρ, ∀ᶠ (x : ℂ) in 𝓝 y, f x = (x - ρ) ^ n * g x
+hgd : ∀ᶠ (y : ℂ) in 𝓝 ρ, AnalyticAt ℂ g y
+z : ℂ
+hz : ∀ᶠ (x : ℂ) in 𝓝 z, f x = (x - ρ) ^ n * g x
+hgz : AnalyticAt ℂ g z
+hz' : f =ᶠ[𝓝 z] fun w => (w - ρ) ^ n * g w
+h1 : HasDerivAt (fun w => (w - ρ) ^ n) (↑n * (z - ρ) ^ (n - 1) * 1) z
+h2 : HasDerivAt ((fun w => (w - ρ) ^ n) * g) (↑n * (z - ρ) ^ (n - 1) * 1 * g z + (z - ρ) ^ n * deriv g z) z
+⊢ deriv (fun w => (w - ρ) ^ n * g w) z = ↑n * (z - ρ) ^ (n - 1) * g z + (z - ρ) ^ n * deriv g z
+f.lean:54:0: info: 'RM10_no_zero_of_ode' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

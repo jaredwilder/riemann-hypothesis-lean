@@ -1,0 +1,11 @@
+   collision-free normalizer: real pair at c +- d0/4 where d0 = dist to nearest base root
+      im         #draws   complex<real   min normalizer gap   worst ratio
+      0.3        200      18/200         0.000406196          2.2457694e+12
+      0.1        200      114/200        0.000406196          2.8064879e+9
+      0.03       200      169/200        0.000406196          2100626.7
+      0.01       200      189/200        0.000406196          3895.3703
+      0.003      200      197/200        0.000406196          19.141712
+
+   READING: min normalizer gap > 0 proves no collision. good==tot would REOPEN the route.
+
+DONE

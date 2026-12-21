@@ -1,0 +1,6 @@
+   PRICED FIRST (SC30): 0.1372 ms/eval -> reference 150000 = 21s, coarse 1500 = 0s
+      uniform darg = -0.4003800639       34.5s
+      coarse pass 1500 samples, flagged fraction 0.0080, 2.0s
+      adaptive samples 2086 -> darg = -0.4003800639       0.5s   diff 1.25455e-14
+
+DONE

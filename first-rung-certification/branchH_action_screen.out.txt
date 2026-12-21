@@ -1,0 +1,11 @@
+   candidate actions on the zero set; BOTH arms (preserves? orbit count?)
+      action                    preserves the set?   orbit size   #orbits on 16 zeros
+      functional involution     YES                  1            16
+      complex conjugation       YES                  2            8
+      shift by a gap            no                   9            15
+      scale the height          no                   9            16
+
+   READING: an action with FINITELY many orbits on an infinite set needs unbounded orbits.
+   An involution's orbits have size <= 2, so it gives infinitely many.
+
+DONE

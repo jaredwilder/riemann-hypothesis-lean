@@ -1,0 +1,6 @@
+ERRORS
+f.lean:3382:51: error: Unknown identifier `halfplane_ne_one_preconnected`
+f.lean:3453:10: error: Unknown identifier `RC.rc_full_shot_2`
+f.lean:3478:17: error: Unknown identifier `DV.dvp_explicit_grow`
+f.lean:3488:0: info: 'alch_rh_iff_thin_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+f.lean:3489:0: info: 'alch_rh_of_thin_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

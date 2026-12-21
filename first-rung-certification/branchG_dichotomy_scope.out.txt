@@ -1,0 +1,18 @@
+   SCREEN: does a FINITE check ever imply an INFINITE statement? Construct one.
+
+   MODEL: 'every n>=1 has n^2 >= n'  -- infinite claim.
+   FINITE certificate: the identity n^2 - n = n(n-1), plus n>=1 => n-1>=0 => product >=0.
+   The certificate is ONE algebraic identity and TWO sign facts: FINITE.
+   identity verified on 199 instances (a check, not the proof): True
+
+   MODEL 2: 'no three positive integers a,b,c<N have a^2+b^2=c^2 with a=b'
+   FINITE certificate: a^2+a^2=2a^2=c^2 => (c/a)^2=2 => sqrt(2) rational. ONE contradiction.
+   exhaustive search for a counterexample below 120: 0 found
+
+   READING: both infinite statements are settled by FINITE certificates whose size does
+   NOT grow with the range. The dichotomy binds direct verification and NOT implication.
+
+   THE CAMPAIGN'S QUESTION, now sharp: is there a finite certificate for RH -- and has
+   the campaign ever searched for one, or only for verifiers?
+
+DONE

@@ -1,0 +1,11 @@
+   VIOLATION gap vs NULL gap (same rearrangement, everything stays ON the line)
+      T        violation |gap|      null |gap|          ratio violation/null
+      30       0.0011426866        0.0010947897        1.04375
+      80       0.42486662          0.37468647          1.13393
+      150      0.18403474          0.11971668          1.53725
+      250      0.38653449          0.28789806          1.34261
+
+   READING: a ratio near 1 means the instrument reads REARRANGEMENT, not displacement,
+   and every gap reported for it so far is uninterpretable.
+
+DONE

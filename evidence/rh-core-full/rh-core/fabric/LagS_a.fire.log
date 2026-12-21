@@ -1,0 +1,2 @@
+CLEAN
+f.lean:216:0: info: 'lagarias_smalla' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+   STEP 0 (SA12): verify the direction on 4 steps before committing
+      h=0.002     max|Im| 3.0 -> 2.97994   TOWARD axis
+      h=-0.002    max|Im| 3.0 -> 3.02001   away
+
+   the verified TOWARD-axis direction; criterion vs the pair's imaginary part
+      step   max |Im|         min Newton        fires?
+      0      3.0              -9912854.2        YES
+      20     2.8992042        -6566099.0        YES
+      40     2.7972433        -3349955.9        YES
+      60     2.6941499        -876894.77        YES
+      80     2.5899674        -300462.55        YES
+      100    2.4847482        12.004719         no
+      120    2.37855          14.884719         no
+      140    2.2714299        17.764719         no
+      160    2.1634353        20.644719         no
+      180    2.0545912        23.524719         no
+      200    1.9448848        26.404719         no
+      220    1.8342461        29.284719         no
+      240    1.7225268        32.164719         no
+      260    1.6094784        35.044719         no
+      280    1.4947319        37.924719         no
+      300    1.3777896        40.804719         no
+      320    1.2580494        43.684719         no
+
+DONE

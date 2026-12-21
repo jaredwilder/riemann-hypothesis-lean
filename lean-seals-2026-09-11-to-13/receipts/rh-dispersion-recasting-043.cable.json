@@ -1,0 +1,71 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-dispersion-recasting-043",
+ "spec": {
+  "id": "rh-dispersion-recasting-043",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(G0 G2 G4 : Real)",
+   "(hG0 : 0 < G0)",
+   "(hG2 : 0 < G2)"
+  ],
+  "conclusion": "G0 * G4 <= 3 * G2 ^ 2 <-> (G4 / G0 - (G2 / G0) ^ 2) / (G2 / G0) ^ 2 <= 2",
+  "proof": "by\n  have h0 : G0 \u2260 0 := ne_of_gt hG0\n  have h2 : G2 \u2260 0 := ne_of_gt hG2\n  constructor\n  \u00b7 intro h\n    rw [div_le_iff (by positivity)]\n    field_simp\n    nlinarith [h, hG0, hG2]\n  \u00b7 intro h\n    rw [div_le_iff (by positivity)] at h\n    field_simp at h\n    nlinarith [h, hG0, hG2]"
+ },
+ "formal_status": "KERNEL_FAILED",
+ "events": [
+  "((supplied proof)) TYPE.FAIL NEED[div_le_iff]"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext",
+  "sorryAx"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "UNVERIFIED",
+   "seconds": 8.0,
+   "errors": [
+    "/tmp/oracle_lean_jcYU9b33.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `div_le_iff`",
+    "/tmp/oracle_lean_jcYU9b33.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `div_le_iff`"
+   ],
+   "exitCode": 1,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_FAILED"
+  }
+ ],
+ "kernel_result": {
+  "status": "UNVERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-dispersion-recasting-043.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 1,
+  "seconds": 3.8,
+  "declarations": [
+   {
+    "declaration": "msl_rh_dispersion_recasting_043",
+    "clean": false,
+    "axioms": [
+     "propext",
+     "sorryAx",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": [
+   "/tmp/oracle_lean_jcYU9b33.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `div_le_iff`",
+   "/tmp/oracle_lean_jcYU9b33.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `div_le_iff`"
+  ]
+ },
+ "lean_result_block": "LEAN_RESULT rh-dispersion-recasting-043\n  FORMAL_STATUS KERNEL_FAILED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-dispersion-recasting-043.lean\n  THEOREMS msl_rh_dispersion_recasting_043\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext, sorryAx\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_FAILED\n  FAILURE ((supplied proof)) TYPE.FAIL NEED[div_le_iff]\n  LAW KERNEL_FAILED does not refute the claim \u2014 the FAILURE line names what actually broke",
+ "timestamp": "2026-09-12T05:11:58Z"
+}

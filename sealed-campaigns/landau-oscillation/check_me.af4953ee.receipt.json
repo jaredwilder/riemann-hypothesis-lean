@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "d4952a2941254639f853ef1f7263d52db88c729128e0feea9cb354b9c1a2d1f9",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/box-receipts/live.T_weil_gram2_psd.1793211111.json"
+}

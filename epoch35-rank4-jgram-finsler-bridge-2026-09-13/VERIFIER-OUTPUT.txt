@@ -1,0 +1,21 @@
+EPOCH35_RANK4_JGRAM_FINSLER_AUDIT
+SINGLE_QUARTET_GENERAL_CENTER
+c=20.0 u=0.37+13.4i N=20
+q_abs=1.025864972683370e+00 w_abs=6.902407549532187e-01
+factorization_max_abs_error=8.882e-16
+vandermonde_rank=4
+inertia_pos=2 inertia_neg=2 inertia_zero=17
+J_inertia_pos=2 J_inertia_neg=2 J_inertia_zero=0
+FINITE_CLUSTER
+quartets=3 N=20 feature_rank=12
+cluster_factorization_error=3.554e-15
+cluster_inertia_pos=6 cluster_inertia_neg=6 cluster_inertia_zero=9
+EPOCH34_ARITHMETIC_BRIDGE
+X=403 prime_powers=98 A_pos=39 A_neg=5
+reservoir_target_eig=-1.336971673995555e+01 reservoir_A_on_target=1.548918034984145e+01 beta_opposite=8.821322049025742e+00 constructed_target=-5.377989246317947e+00 A_null_residual=1.056e-15 t2=1.486006596072902e+00 t2_bound=1.755879704171115e+00
+ANGLE_RETENTION
+A_lambda_min=-9.501352635213333e+00 target_range_overlap_delta=6.714686277830570e-02 target_range_A_max=2.804377717327076e+01 projected_kernel_rayleigh_upper=-6.798850409887347e+00 beta_angle_bound=6.798850409887347e+00 beta_kernel_actual=8.821322049025923e+00 target_min_eig=-1.336971673995544e+01 A_on_target_minvec=1.548918034984145e+01 certified_retained_target=-4.078364083280269e+00
+finsler_dual_lambda=6.491777304577230e-01 finsler_dual_value=-6.682765993076349e+00
+haynsworth_full_inertia=(58, 3, 0) haynsworth_reduced_inertia=(58, 3, 0)
+STATUS=EXACT_PACKET_THEOREMS_PLUS_DETERMINISTIC_NUMERICAL_AUDIT_RH_OPEN
+NOTE=Full-repository arithmetic bridge cross-checked against the frozen Epoch-34 construction and formulas.

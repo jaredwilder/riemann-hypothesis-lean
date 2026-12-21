@@ -1,0 +1,5 @@
+ERRORS
+f.lean:4142:12: error: Unknown identifier `zeta_ne_zero_low_277`
+f.lean:4143:6: error: No goals to be solved
+f.lean:4435:8: error: `alch_zero_free_all_heights_sharp` has already been declared
+f.lean:4461:0: info: 'alch_zero_free_all_heights_sharp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

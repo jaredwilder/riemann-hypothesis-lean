@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1345:0: info: 'EM.rc_full_shot_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

@@ -1,0 +1,14 @@
+   FIXED: n=64, precision 400 digits   VARIED: the pair's position only   (K811)
+      pair position   #real roots below   exit index
+      0.5             2                   6
+      2.0             13                  13
+      5.0             32                  17
+      8.0             47                  13
+      9.5             61                  9
+
+   and the same at n=128 to see whether the index tracks POSITION or SIZE
+      n=128 pos 2.0     exit index 19
+      n=128 pos 5.0     exit index 21
+      n=128 pos 8.0     exit index 16
+
+DONE

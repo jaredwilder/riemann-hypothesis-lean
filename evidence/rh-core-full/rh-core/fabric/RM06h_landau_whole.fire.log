@@ -1,0 +1,8 @@
+ERRORS
+f.lean:449:61: error: Type mismatch
+  hG0 ?m.1334
+has type
+  0 ?m.1334 ≤ G ?m.1334
+but is expected to have type
+  0 p ≤ (G ∘ Prod.swap) p
+f.lean:461:0: info: 'RM06_landau_dirichlet' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

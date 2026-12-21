@@ -1,0 +1,117 @@
+{
+  "method": "adaptive outward rational 23-node Newton-Cotes with exact signed Peano kernel, 24th derivative; X=41/10 exact-rational extension and analytic tail; n7 explicitly integrated on [0,1/4], n7 tail plus n>=8 globally",
+  "N": 1348,
+  "rank": 18,
+  "n_terms": 7,
+  "moment_bounds": [
+    {
+      "j": 72,
+      "lo_scaled_1e90": "3538785334070482322144946378739640069660868060089030809189228987398543244320382184959192553882277224657771",
+      "hi_scaled_1e90": "3538785334070482322144946378739640069660942908307244133491966537805692190250849430667083074517856600174807",
+      "lo_float": 3538785334070482.5,
+      "hi_float": 3538785334070482.5,
+      "relative_width": 1.235840396791497e-33,
+      "quadrature_error": 3.742410909437132e-26,
+      "tail_upper": 1.9384978587978865e-35,
+      "quadrature_error_extension": 2.057451850328116e-48,
+      "tail_strategy": "integral[0,4]+exact 23-node integral[4,41/10] + analytic x>=41/10 tail",
+      "n7_extension_error": 2.943480790500703e-161,
+      "n7_rest_upper": 1.6827003169521028e-123
+    }
+  ],
+  "quadrature_error_coefficient": "68608907630317529/140024239645031840043336492040627405287654948864000000",
+  "segments": [
+    {
+      "left": "0",
+      "right": "1/4",
+      "cells": 34
+    },
+    {
+      "left": "1/4",
+      "right": "1/2",
+      "cells": 47
+    },
+    {
+      "left": "1/2",
+      "right": "3/4",
+      "cells": 58
+    },
+    {
+      "left": "3/4",
+      "right": "1",
+      "cells": 70
+    },
+    {
+      "left": "1",
+      "right": "5/4",
+      "cells": 83
+    },
+    {
+      "left": "5/4",
+      "right": "3/2",
+      "cells": 96
+    },
+    {
+      "left": "3/2",
+      "right": "7/4",
+      "cells": 109
+    },
+    {
+      "left": "7/4",
+      "right": "2",
+      "cells": 118
+    },
+    {
+      "left": "2",
+      "right": "9/4",
+      "cells": 123
+    },
+    {
+      "left": "9/4",
+      "right": "5/2",
+      "cells": 120
+    },
+    {
+      "left": "5/2",
+      "right": "11/4",
+      "cells": 109
+    },
+    {
+      "left": "11/4",
+      "right": "3",
+      "cells": 90
+    },
+    {
+      "left": "3",
+      "right": "13/4",
+      "cells": 66
+    },
+    {
+      "left": "13/4",
+      "right": "7/2",
+      "cells": 42
+    },
+    {
+      "left": "7/2",
+      "right": "15/4",
+      "cells": 23
+    },
+    {
+      "left": "15/4",
+      "right": "4",
+      "cells": 12
+    },
+    {
+      "left": "4",
+      "right": "41/10",
+      "cells": 48
+    },
+    {
+      "left": "0",
+      "right": "1/4",
+      "cells": 100,
+      "terms": "7 only"
+    }
+  ],
+  "elapsed_seconds": 12.077
+}

@@ -1,0 +1,7 @@
+   STEP 0: recursion vs true power sums
+      recursion: ['4', '10', '30', '100', '354', '1060']
+      true     : ['4', '10', '30', '100', '354', '1300']
+      MATCH: False
+   ABORT: recursion still wrong, no control read.
+
+DONE

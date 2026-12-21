@@ -1,0 +1,10 @@
+   COUNT-PRESERVING construction. discriminators printed and CHECKED first.
+      below T   A=10.000002    B=10.000002    agree
+      above T   A=3.9999994    B=3.9999994    agree
+      GLOBAL    A=28.00002     B=28.00002     agree
+
+      CHECK: below agrees=True  global agrees=True  above agrees=True
+      counts agree everywhere -- the COUNT cannot see the violation at all,
+      which is a stronger statement than the wall and must be checked separately.
+
+DONE

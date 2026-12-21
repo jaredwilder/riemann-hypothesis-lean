@@ -1,0 +1,14 @@
+
+branch L, round eight -- the exchanged aggregate READ ON ZETA.
+
+Q(T) = sum over nontrivial zeros with ordinate below T of the squared displacement from the
+critical line, computed entirely from boundary data. The target says Q(T) = 0 for every T.
+Every height reachable here is inside the verified region, so a reading of zero is a
+THRESHOLD and never a verdict (law SC39) -- what it establishes is the size of the null the
+reader achieves ON ZETA, which the campaign has never had.
+
+       T  zeros below T       Q(T) measured  target predicts
+    20.0              1     -0.000000000000              0.0
+    30.0              3     -0.000000000001              0.0
+    40.0              6      0.000000000479              0.0
+    50.0             10      0.000000150369              0.0

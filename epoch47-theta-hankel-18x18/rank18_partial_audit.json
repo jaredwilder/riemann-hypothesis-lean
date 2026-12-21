@@ -1,0 +1,15 @@
+{
+  "status": "FINITE_RANK18_UNSHIFTED_CERTIFIED",
+  "rank": 18,
+  "unshifted_leading_minors": 18,
+  "gershgorin_strict_rows": 18,
+  "unshifted_det_lower": "10^-1247",
+  "shifted_18x18": "INCONCLUSIVE",
+  "shifted_lower_order_checks": 17,
+  "poison_moment70": "REJECTED",
+  "reused_rank17_moments": 35,
+  "input_sha256": "3e8376a76c4086a90c577dad481823ccea6d3afc7302effb6ceac4ca4358ca18",
+  "lean_kernel_checked": false,
+  "RH_proved": false,
+  "neural_discovery": false
+}

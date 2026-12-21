@@ -1,0 +1,7 @@
+   window N=13, interior indices 0..9, contiguous depth 6
+   tried 1500, qualifying 151, interior negative minors 0
+
+   NO interior counterexample among 151 qualifying sequences:
+   the earlier challenge is consistent with being a TRUNCATION ARTIFACT.
+
+DONE

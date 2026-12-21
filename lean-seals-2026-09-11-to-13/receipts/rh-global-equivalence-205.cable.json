@@ -1,0 +1,67 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-global-equivalence-205",
+ "spec": {
+  "id": "rh-global-equivalence-205",
+  "imports": "Mathlib",
+  "definitions": "\ntheorem window_compact (T : \u211d) :\n    IsCompact ((({s : \u2102 | |s.im| \u2264 T} \u2229 {s : \u2102 | 0 \u2264 s.re}) \u2229 {s : \u2102 | s.re \u2264 1})) := by\n  have hcont : Continuous (fun p : \u211d \u00d7 \u211d => (p.1 : \u2102) + (p.2 : \u2102) * Complex.I) := by fun_prop\n  have hbig : IsCompact ((fun p : \u211d \u00d7 \u211d => (p.1 : \u2102) + (p.2 : \u2102) * Complex.I)\n      '' (Set.Icc (0:\u211d) 1 \u00d7\u02e2 Set.Icc (-T) T)) :=\n    ((isCompact_Icc).prod (isCompact_Icc)).image hcont\n  have hclosed : IsClosed ((({s : \u2102 | |s.im| \u2264 T} \u2229 {s : \u2102 | 0 \u2264 s.re}) \u2229 {s : \u2102 | s.re \u2264 1})) := by\n    refine IsClosed.inter (IsClosed.inter ?_ ?_) ?_\n    \u00b7 exact isClosed_le (Complex.continuous_im.abs) continuous_const\n    \u00b7 exact isClosed_le continuous_const Complex.continuous_re\n    \u00b7 exact isClosed_le Complex.continuous_re continuous_const\n  refine hbig.of_isClosed_subset hclosed ?_\n  rintro s \u27e8\u27e8h1, h2\u27e9, h3\u27e9\n  have h1' : |s.im| \u2264 T := h1\n  have h2' : (0:\u211d) \u2264 s.re := h2\n  have h3' : s.re \u2264 1 := h3\n  obtain \u27e8hA, hB\u27e9 := abs_le.mp h1'\n  exact \u27e8(s.re, s.im), \u27e8\u27e8h2', h3'\u27e9, \u27e8hA, hB\u27e9\u27e9, by simp [Complex.re_add_im]\u27e9\n",
+  "hypotheses": [],
+  "conclusion": "(\u2200 T : \u211d, \u2200 s : Finset \u2102, (\u2200 z, z \u2208 s \u2194 (riemannZeta z = 0 \u2227 |z.im| \u2264 T \u2227 0 < z.re \u2227 z.re < 1)) \u2192 \u2211 w \u2208 s, (w.re - 1/2)^2 = 0) \u2194 (\u2200 z : \u2102, riemannZeta z = 0 \u2192 0 < z.re \u2192 z.re < 1 \u2192 z.re = 1/2)",
+  "proof": "by\n  classical\n  constructor\n  \u00b7 intro hall z h0 h2 h3\n    set T : \u211d := |z.im| with hT\n    set P : \u2102 \u2192 Prop := fun w => riemannZeta w = 0 \u2227 |w.im| \u2264 T \u2227 0 < w.re \u2227 w.re < 1 with hP\n    have hsub : {w : \u2102 | P w} \u2286\n        ((({u : \u2102 | |u.im| \u2264 T} \u2229 {u : \u2102 | 0 \u2264 u.re}) \u2229 {u : \u2102 | u.re \u2264 1}) \u2229 riemannZetaZeros) := by\n      rintro w \u27e8hw0, hw1, hw2, hw3\u27e9\n      exact \u27e8\u27e8\u27e8hw1, le_of_lt hw2\u27e9, le_of_lt hw3\u27e9, hw0\u27e9\n    have hfin : {w : \u2102 | P w}.Finite :=\n      Set.Finite.subset ((window_compact T).inter_riemannZetaZeros_finite) hsub\n    have hchar : \u2200 w, w \u2208 hfin.toFinset \u2194\n        (riemannZeta w = 0 \u2227 |w.im| \u2264 T \u2227 0 < w.re \u2227 w.re < 1) := by\n      intro w; simp [hfin.mem_toFinset, hP]\n    have hzero := hall T hfin.toFinset hchar\n    have hmem : z \u2208 hfin.toFinset := (hchar z).mpr \u27e8h0, le_of_eq hT.symm, h2, h3\u27e9\n    have hnn : \u2200 w \u2208 hfin.toFinset, (0:\u211d) \u2264 (w.re - 1/2)^2 := fun w _ => sq_nonneg _\n    have := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hzero z hmem\n    have hsq : z.re - 1/2 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this\n    linarith\n  \u00b7 intro hline T s hs\n    refine Finset.sum_eq_zero ?_\n    intro w hw\n    obtain \u27e8h0, hT, h2, h3\u27e9 := (hs w).mp hw\n    rw [hline w h0 h2 h3]\n    norm_num"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 51.0,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-global-equivalence-205.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 39.9,
+  "declarations": [
+   {
+    "declaration": "window_compact",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "msl_rh_global_equivalence_205",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-global-equivalence-205\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-global-equivalence-205.lean\n  THEOREMS msl_rh_global_equivalence_205\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T21:59:43Z"
+}

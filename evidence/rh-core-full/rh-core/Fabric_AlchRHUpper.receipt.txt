@@ -1,0 +1,3 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:38:0: info: 'alch_rh_of_right_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:39:0: info: 'alch_rh_iff_right_core_with_low' depends on axioms: [propext, Classical.choice, Quot.sound]

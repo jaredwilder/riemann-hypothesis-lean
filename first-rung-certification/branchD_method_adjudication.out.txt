@@ -1,0 +1,7 @@
+   full contour at sigma=0.45, T=30 : TRUE count = 3
+      quadrature   count = 3.000000044         error 4.37923e-8
+      log-accum    count = 3.0                 error 3.61892e-25
+
+   (the vertical edges enter with opposite orientation: right edge up, left edge down)
+
+DONE

@@ -1,0 +1,4 @@
+ERRORS
+f.lean:68:9: error: Unknown identifier `differentiableOn_tsum_of_summable_norm`
+f.lean:70:2: error: No goals to be solved
+f.lean:98:0: info: 'RM09_T_leftover_differentiable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

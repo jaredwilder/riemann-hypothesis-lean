@@ -1,0 +1,13 @@
+f.lean:159:0: info: 'riemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:160:0: info: 'Gammaℝ_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:161:0: info: 'cc_xi_conj_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:162:0: info: 'cc_xi0_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:163:0: info: 'completedRiemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:173:0: info: 'completedRiemannZeta_critical_line_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:181:0: info: 'completedRiemannZeta_real_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:187:0: info: 'completedRiemannZeta_zero_four_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:201:0: info: 'Xi_ofReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:236:0: info: 'Xi_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:245:0: info: 'Xi_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:265:0: info: 'Xi_zero_of_sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+re-checked independently on the 36-kernel Vast pool (Mathlib 919544d4, Lean v4.31.0-rc1), 2026-10-26; verdict CLEAN

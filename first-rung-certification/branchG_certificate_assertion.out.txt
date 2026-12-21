@@ -1,0 +1,18 @@
+   THE CAMPAIGN'S CERTIFICATE INVENTORY (computed classification, SC33)
+      criterion                                      hypothesis                                     finite?
+      de Bruijn-Newman  Lambda <= 0                  quantifies over all t<0 and all zeros          no
+      Weil positivity  Q(f) >= 0 for all f           quantifies over an infinite test class         no
+      Li's criterion  lambda_n >= 0 for all n        quantifies over all n                          no
+      Nyman-Beurling  density in L2(0,1)             quantifies over an infinite function space     no
+      Robin  sigma(n) < e^gamma n loglog n           quantifies over all n > 5040                   no
+      Lagarias  sigma(n) <= H_n + exp(H_n)log H_n    quantifies over all n                          no
+      branch D  no zero right of 1/2+d below T       FINITE: one d, one T                           YES
+      branch G  count in a bounded interval          FINITE: one interval, one degree               YES
+
+      finitely checkable: 2 of 8
+
+   READING: every criterion EQUIVALENT to the target has an infinite hypothesis, and every
+   FINITE hypothesis the campaign holds is equivalent to a BOUNDED statement, not to the
+   target. That is the certificate gap, stated as an inventory rather than a hope.
+
+DONE

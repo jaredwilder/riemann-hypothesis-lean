@@ -1,0 +1,11 @@
+   BOCHNER check: is g positive-definite (so h is an admissible self-convolution)?
+      t     c      h >= 0 ?    min eig of [g(u_i-u_j)]   admissible?
+      0.15  20.0   True        5.657090e-02              yes
+      0.20  30.0   True        1.348681e-01              yes
+      0.40  0.0    True        1.422713e-02              yes
+      0.60  0.0    True        1.094369e-03              yes
+
+   READING: h >= 0 by construction (it is a square). Bochner then makes g positive-
+   definite, so every atom IS in the criterion's domain and the cone result stands.
+
+DONE

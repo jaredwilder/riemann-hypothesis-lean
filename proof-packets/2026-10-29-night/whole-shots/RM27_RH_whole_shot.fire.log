@@ -1,0 +1,8 @@
+ERRORS
+f.lean:4:45: error: unsolved goals
+s : ℂ
+hs : riemannZeta s = 0
+hone : ¬s = 1
+htriv : ∀ (x : ℕ), ¬s = -(2 * (↑x + 1))
+⊢ s.re = 2⁻¹
+f.lean:9:0: info: 'RM27_RH_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+CLEAN
+f.lean:3630:0: info: 'landau_core_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3631:0: info: 'dvp_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3632:0: info: 'L_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:3633:0: info: 'nt_gen_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:4754:0: info: 'nt_gen_1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

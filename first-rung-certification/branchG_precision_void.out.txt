@@ -1,0 +1,14 @@
+   n=12 FIXED; minimum digits that separate, vs the margin  (K811)
+      s          log10(1/s)   min digits   digits / log10(1/s)
+      1e-4        4            8            2.0
+      1e-6        6            18           3.0
+      1e-8        8            8            1.0
+      1e-10       10           8            0.8
+      1e-12       12           8            0.66667
+      1e-14       14           8            0.57143
+      1e-16       16           8            0.5
+
+   READING: a CONSTANT last column means digits = c * log10(1/s) -- logarithmic in the
+   reciprocal margin, which is the mildest possible growth short of bounded.
+
+DONE

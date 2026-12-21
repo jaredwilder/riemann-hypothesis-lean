@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:59:0: info: 'alch_core_upper_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:60:0: info: 'alch_core_abs_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:61:0: info: 'alch_rh_verified_ten' depends on axioms: [propext, Classical.choice, Quot.sound]

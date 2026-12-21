@@ -1,0 +1,190 @@
+# Exponential decay rate of the confluent Schur approximation certificate
+
+**Author:** Jared Wilder  
+**Date:** 2026-09-13  
+**Status:** rigorous application of classical polynomial approximation to the exact Epoch-32 cluster geometry. **Not a bound on the full defect eigenvalue. RH remains open.**
+
+## 1. The confluent approximation quantity
+
+After dilation to `[-1,1]`, put
+
+\[
+A=aL>0.
+\]
+
+In the co-maximal/confluent cluster geometry, positive packet features have the form
+
+\[
+\cosh(Ax)e^{iX_jx},
+\]
+
+while the target negative feature is
+
+\[
+\sinh(Ax)=\cosh(Ax)\tanh(Ax).
+\]
+
+When the frequencies `X_j` coalesce, generalized divided differences turn their span into polynomial multiples of the base exponential. The scalar approximation problem therefore becomes
+
+\[
+d_n(A)
+:=
+\inf_{\deg p\le n}
+\frac{
+\|\cosh(Ax)(\tanh(Ax)-p(x))\|_{L^2(-1,1)}
+}{
+\|\sinh(Ax)\|_{L^2(-1,1)}
+}.
+\tag{1}
+\]
+
+This is the dimensionless version of the approximation distance that appeared in Epoch-32 K61/K62/K69/K70.
+
+## 2. Location of the nearest singularities
+
+The function
+
+\[
+f_A(z)=\tanh(Az)
+\]
+
+is meromorphic, with poles at
+
+\[
+z=\frac{i\pi(k+1/2)}{A},\qquad k\in\mathbb Z.
+\]
+
+The nearest poles to `[-1,1]` are therefore
+
+\[
+\boxed{z=\pm i\frac{\pi}{2A}.}
+\]
+
+Let
+
+\[
+y_A=\frac{\pi}{2A},
+\qquad
+\rho_A=y_A+\sqrt{1+y_A^2}
+=\exp(\operatorname{arsinh}y_A).
+\tag{2}
+\]
+
+`rho_A` is the Bernstein-ellipse parameter whose boundary first meets those nearest poles.
+
+## 3. Exponential polynomial approximation
+
+Fix any
+
+\[
+1<\rho<\rho_A.
+\]
+
+Then `tanh(Az)` is analytic on and inside the Bernstein ellipse `E_rho`. The standard Bernstein/Chebyshev approximation estimate therefore gives a constant `C_(A,rho)` such that
+
+\[
+\inf_{\deg p\le n}
+\|\tanh(Ax)-p(x)\|_{L^\infty(-1,1)}
+\le
+C_{A,\rho}\rho^{-n}.
+\tag{3}
+\]
+
+Using
+
+\[
+\|\cosh(Ax)(f-p)\|_2
+\le
+\|\cosh(Ax)\|_2\|f-p\|_\infty
+\]
+
+in (1) gives
+
+\[
+\boxed{
+d_n(A)
+\le
+C'_{A,\rho}\rho^{-n}
+\qquad(1<\rho<\rho_A).
+}
+\tag{4}
+\]
+
+Hence the root-exponential rate is controlled by the nearest tanh pole:
+
+\[
+\boxed{
+\limsup_{n\to\infty}d_n(A)^{1/n}
+\le
+\rho_A^{-1}
+=
+\exp\!\left[-\operatorname{arsinh}\!\left(\frac\pi{2A}\right)\right].
+}
+\tag{5}
+\]
+
+For large `A`,
+
+\[
+\operatorname{arsinh}\!\left(\frac\pi{2A}\right)
+=\frac\pi{2A}+O(A^{-3}),
+\]
+
+so
+
+\[
+\boxed{
+d_n(A)\lesssim\exp\!\left[-\frac{\pi n}{2A}\right]}
+\]
+
+at the level of exponential rate.
+
+## 4. Consequence for the Schur certificate
+
+Epoch-32 K69 lower-bounds the negative defect magnitude by a squared best-approximation distance of a `sinh` feature from the positive `cosh` span.
+
+In a confluent polynomial skeleton of degree `n`, (4) shows that this **particular lower-bound mechanism** can shrink at least as fast as
+
+\[
+\boxed{
+d_n(A)^2
+\lesssim
+\rho^{-2n}}
+\]
+
+for every `rho<rho_A`, and asymptotically at the rate
+
+\[
+\boxed{
+\exp\!\left[-2n\operatorname{arsinh}\!\left(\frac\pi{2A}\right)\right]
+\sim
+\exp\!\left[-\frac{\pi n}{A}\right].
+}
+\tag{6}
+\]
+
+This explains why the raw K70 polynomial-skeleton distances dropped rapidly with degree even when `aL` was large.
+
+## 5. Critical logical boundary
+
+Equation (6) is **not** a theorem that the actual most-negative eigenvalue of the full physical quartet cluster decays at the same exponential rate.
+
+K69 is a lower bound. Showing that its right-hand side can be exponentially small proves that the Schur-distance certificate alone cannot furnish a polynomial-in-`m` floor in the confluent regime. It does not provide an upper bound on `|lambda_min(Q)|`.
+
+This distinction matters because the coalescence theorem proves that true packet collision can make the principal negative mode stronger even while ordinary Gram and auxiliary Schur directions become singular.
+
+The next problem is therefore to determine whether the **full signed Jordan/J-Gram extreme eigenvalue** inherits this exponential approximation scale or is protected by additional negative channels.
+
+## 6. Why this is useful
+
+The first adjudication asked whether the complexity-dependent floor was polynomial, stretched-exponential, exponential, or worse. The present theorem answers that question for one major proof mechanism:
+
+> **the confluent best-approximation/Schur route naturally deteriorates exponentially with order, at a rate set explicitly by the nearest complex poles of `tanh`.**
+
+That converts a qualitative warning into a quantitative scale and provides a benchmark that any stronger signed-spectrum theorem must beat.
+
+## 7. Prior-art boundary
+
+The Bernstein-ellipse approximation theorem and the relation between nearest complex singularities and geometric polynomial convergence are classical approximation theory. Generalized divided differences for clustered exponentials are also classical.
+
+The estate-specific content is the identification of `tanh(Ax)` as the exact confluent approximation target generated by the RH quartet J-Gram geometry, together with the explicit rate (6) as the failure scale of the K69 Schur certificate.

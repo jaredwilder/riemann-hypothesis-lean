@@ -1,0 +1,18 @@
+CLEAN
+f.lean:106:32: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+f.lean:432:0: info: 'emD_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:433:0: info: 'emD_bound_tele' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:434:0: info: 'emD_bound_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:435:0: info: 'emTail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:436:0: info: 'em_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:437:0: info: 'emTail_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:438:0: info: 'zeta_euler_maclaurin' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:439:0: info: 'zeta_ne_zero_of_main_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:440:0: info: 'emD_bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:441:0: info: 'emTail_bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:442:0: info: 'zeta_ne_zero_of_norm_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:443:0: info: 'zeta_ne_zero_parabola' depends on axioms: [propext, Classical.choice, Quot.sound]

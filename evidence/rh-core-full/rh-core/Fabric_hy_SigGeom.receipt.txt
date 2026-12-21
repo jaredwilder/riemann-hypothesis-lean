@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:230:0: info: 'hySig_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:231:0: info: 'hySig_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

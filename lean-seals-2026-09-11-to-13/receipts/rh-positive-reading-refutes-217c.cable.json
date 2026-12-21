@@ -1,0 +1,61 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-positive-reading-refutes-217c",
+ "spec": {
+  "id": "rh-positive-reading-refutes-217c",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "{R a : \u211d} {c : \u2102} (hR : 0 < R) (ha : R < a) (hc : c.re = 1/2 + a)",
+   "(hstrip : \u2200 u \u2208 Metric.closedBall c |R|, 0 < u.re \u2227 u.re < 1)",
+   "(h : Real.circleAverage (Real.log \u2016completedRiemannZeta \u00b7\u2016) c R \u2260 Real.log \u2016completedRiemannZeta c\u2016)"
+  ],
+  "conclusion": "\u00ac (\u2200 z : \u2102, riemannZeta z = 0 \u2192 0 < z.re \u2192 z.re < 1 \u2192 z.re = 1/2)",
+  "proof": "by\n  have h0 : \u2200 u \u2208 Metric.closedBall c |R|, u \u2260 0 := by\n    intro u hu hh\n    have := (hstrip u hu).1\n    rw [hh] at this; simp at this\n  have h1 : \u2200 u \u2208 Metric.closedBall c |R|, u \u2260 1 := by\n    intro u hu hh\n    have := (hstrip u hu).2\n    rw [hh] at this; simp at this\n  have hf : AnalyticOnNhd \u2102 completedRiemannZeta (Metric.closedBall c |R|) := by\n    have hopen : IsOpen (({0, 1} : Set \u2102)\u1d9c) :=\n      (Set.toFinite ({0, 1} : Set \u2102)).isClosed.isOpen_compl\n    have hdon : DifferentiableOn \u2102 completedRiemannZeta (({0, 1} : Set \u2102)\u1d9c) := by\n      intro u hu\n      have h0' : u \u2260 0 := by intro hh; exact hu (by simp [hh])\n      have h1' : u \u2260 1 := by intro hh; exact hu (by simp [hh])\n      exact (differentiableAt_completedZeta h0' h1').differentiableWithinAt\n    intro u hu\n    have hmem : (({0, 1} : Set \u2102)\u1d9c) \u2208 nhds u := by\n      refine hopen.mem_nhds ?_\n      simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff]\n      push_neg\n      exact \u27e8h0 u hu, h1 u hu\u27e9\n    exact hdon.analyticAt hmem\n  have hex : \u2203 u \u2208 Metric.closedBall c |R|, completedRiemannZeta u = 0 := by\n    by_contra hcon\n    push_neg at hcon\n    exact h (hf.circleAverage_log_norm_of_ne_zero hcon)\n  obtain \u27e8u, hu, hzero\u27e9 := hex\n  have hune : u \u2260 0 := h0 u hu\n  have hzz : riemannZeta u = 0 := by\n    have := riemannZeta_def_of_ne_zero hune\n    rw [this, hzero, zero_div]\n  intro hrh\n  have hre : u.re = 1/2 := hrh u hzz (hstrip u hu).1 (hstrip u hu).2\n  have hdist : \u2016u - c\u2016 \u2264 |R| := by\n    simpa [Complex.dist_eq, dist_eq_norm] using hu\n  have hle : |(u - c).re| \u2264 |R| := le_trans (Complex.abs_re_le_norm (u - c)) hdist\n  rw [abs_of_pos hR] at hle\n  have hval : (u - c).re = -a := by\n    rw [Complex.sub_re, hre, hc]; ring\n  rw [hval, abs_neg, abs_of_pos (lt_trans hR ha)] at hle\n  linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 5.1,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-positive-reading-refutes-217c.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 3.0,
+  "declarations": [
+   {
+    "declaration": "msl_rh_positive_reading_refutes_217c",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-positive-reading-refutes-217c\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-positive-reading-refutes-217c.lean\n  THEOREMS msl_rh_positive_reading_refutes_217c\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T23:00:15Z"
+}

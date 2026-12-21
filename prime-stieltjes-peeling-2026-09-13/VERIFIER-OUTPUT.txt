@@ -1,0 +1,10 @@
+PRIME-SIDE STIELTJES PEELING VERIFIER
+gamma=14.134725 d=.25 theta=0.034976492590175 first_negative_n=44 asymptotic=44.405548220512 ratio=0.990867172307
+gamma=14.134725 d=.10 theta=0.013991754756699 first_negative_n=112 asymptotic=111.01387055128 ratio=1.00888293908
+gamma=100 d=.10 theta=0.0019995494354605 first_negative_n=785 asymptotic=785.39816339745 ratio=0.999493042617
+gamma=1000 d=.10 theta=0.00019999954933435 first_negative_n=7853 asymptotic=7853.9816339745 ratio=0.999875014481
+finite_difference_identity_max_error 2.4830627e-77
+peeled_pair_first_negative_n 112
+peeled_pair_scaled_value -0.0205435601503731
+unpeeled_lower_pole_to_pair_log10_ratio 161.333953235659
+VERDICT PASS

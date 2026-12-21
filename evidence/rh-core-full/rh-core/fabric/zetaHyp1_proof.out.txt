@@ -1,0 +1,5 @@
+CLEAN
+f.lean:98:0: info: 'zH_ne_zero_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:99:0: info: 'zH_deriv_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:100:0: info: 'neg_logderiv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:101:0: info: 'zetaHyp1_proof' depends on axioms: [propext, Classical.choice, Quot.sound]

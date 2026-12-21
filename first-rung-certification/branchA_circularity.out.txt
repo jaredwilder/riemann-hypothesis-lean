@@ -1,0 +1,19 @@
+   a pair driven together by hand; |drift|^2 against the gap d
+      d            |drift|^2        |drift|^2 * d^2    ratio to 8
+      0.1          866.6857566      8.66685756556      1.0833572
+      0.01         80067.85739      8.00678573913      1.0008482
+      0.001        8000067.996      8.00006799643      1.0000085
+      0.0001       800000068.0      8.00000068011      1.0000001
+      1.0e-5       8.000000007e+10  8.0000000068       1.0
+      1.0e-6       8.0e+12          8.00000000007      1.0
+
+   and the log-gas fall rate over the same approach: dF1/dt = |drift|^2/2
+      d            dF1/dt          time to fall by 1 unit
+      0.1          433.3428783     0.002307641478
+      0.001        4000033.998     2.499978751e-7
+      1.0e-5       4.000000003e+10 2.499999998e-11
+
+   READING: |drift|^2 * d^2 -> 8 means the bound needed to forbid the collision
+   diverges at exactly the rate of the collision itself.
+
+DONE

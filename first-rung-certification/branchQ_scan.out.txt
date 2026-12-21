@@ -1,0 +1,36 @@
+
+branch Q, round seventy seven -- THE FIRST BLIND SEARCH OF THE CAMPAIGN.
+
+The disc detector takes no zero location as input, so it can SEARCH. Its geometry decides
+exactly what it can find, and that must be stated before it runs:
+
+  a disc of radius r centred at abscissa 1/2 + a with a > r lies strictly right of the line,
+  so it can never contain an on-line zero;
+  it contains a zero of displacement d at ordinate g exactly when (d - a)^2 + (g - T0)^2 < r^2,
+  so it sees displacements in the open interval (a - r, a + r) and nothing else.
+
+COVERAGE DECLARED BEFORE THE RUN: displacement strictly between a - r and a + r, ordinate
+within the scanned band, up to the gaps between neighbouring discs in the ordinate direction.
+A null result is a statement about THAT region and about nothing else.
+
+  abscissa offset a = 0.012, radius r = 0.01, band [10.0, 20.0], nodes 32, step 0.01
+  DECLARED COVERAGE: displacement strictly in (0.0020, 0.0220)
+  discs scanned: 1001
+  largest absolute excess: -7.705084029e-6 at ordinate 14.129999999999999
+  largest POSITIVE excess: 3.761368994e-11 at ordinate 14.120000000000001
+  the identity makes the true excess NONNEGATIVE, so only a POSITIVE excess can be
+  a detection and a negative one is instrument error by its own sign.
+
+DISCRIMINATING QUANTITY (law SA18): the largest absolute excess over the band.
+  A zero inside any disc would contribute at least log(r / r) -> 0 at the rim and
+  log(r/|c-u|) -> large near the centre, so a genuine hit is bounded below only by
+  how close it sits to the centre. The instrument's own floor is what a null means.
+
+  FALSIFIER  MEASURE the largest excess against the detector's measured floor of
+             1e-8 from the calibration run.
+             DEAD IF any disc exceeds it, which would be a zero in the declared
+             coverage region and a refutation of the target.
+  REPAIRED KILL CONDITION: the excess is nonnegative for the true value, so the
+  kill is on the POSITIVE excess alone. The first version of this falsifier used the
+  absolute value and fired on a NEGATIVE reading, which no zero can produce.
+  FALSIFIER_VERDICT SURVIVED

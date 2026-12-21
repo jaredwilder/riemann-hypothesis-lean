@@ -1,0 +1,14 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "3ece9d1732be24f082a08a71c795071a605e89e7b43ef13b73bc37b078df9d8c",
+ "backend": "live:lean_daemon",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/landau-oscillation/box-receipts/live.T_weil_one_minus_sq.1793211109.json"
+}

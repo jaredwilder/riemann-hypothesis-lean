@@ -1,0 +1,3 @@
+CLEAN
+f.lean:870:0: info: 'two_rpow_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:871:0: info: 'core_zero_free_35_710' depends on axioms: [propext, Classical.choice, Quot.sound]

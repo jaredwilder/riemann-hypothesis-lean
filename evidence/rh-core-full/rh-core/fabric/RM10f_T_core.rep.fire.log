@@ -1,0 +1,171 @@
+ERRORS
+f.lean:2065:67: error: Unknown identifier `EM.gz`
+f.lean:2065:85: error: Unknown identifier `EM.gz`
+f.lean:2065:95: error: Unknown identifier `EM.gz`
+f.lean:2068:20: error: Unknown identifier `EM.gz`
+f.lean:2068:30: error: Unknown identifier `EM.gz`
+f.lean:2069:6: error: ring failed, ring expressions not equal
+θ C : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hC : 0 ≤ C
+hψ : ∀ (x : ℝ), 2 ≤ x → ∑ n ∈ range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n - x ≤ C * x ^ θ
+hθ' : θ - 1 ≤ 0
+αr : ℕ → ℝ
+hαr : αr = fun n => C * ↑(n + 1) ^ (θ - 1) + 1 - ArithmeticFunction.vonMangoldt (n + 1)
+cr : ℕ → ℝ
+hcrdef : cr = fun n => ∑ j ∈ range n, αr j
+α : ℕ → ℂ
+hαdef : α = fun n => ↑(αr n)
+hcr0 : cr 0 = 0
+hΛsum :
+  ∀ (n : ℕ),
+    ∑ j ∈ range n, ArithmeticFunction.vonMangoldt (j + 1) = ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hcr :
+  ∀ (n : ℕ), cr n = C * ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1) + ↑n - ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hψnn : ∀ (n : ℕ), 0 ≤ ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hpowle : ∀ (j : ℕ), ↑(j + 1) ^ (θ - 1) ≤ 1
+hsumlow : ∀ (n : ℕ), 1 ≤ n → ↑n ^ θ ≤ ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1)
+hcr_nn : ∀ (n : ℕ), 0 ≤ cr n
+hcr_le : ∀ (n : ℕ), cr n ≤ (C + 1) * ↑n
+hc_cast : ∀ (n : ℕ), ∑ j ∈ range n, α j = ↑(cr n)
+hK : ∀ (n : ℕ), ‖∑ j ∈ range n, α j‖ ≤ (C + 1) * (↑n + 1)
+hαexp : ∀ (n : ℕ), α n = ↑C * ↑(n + 1) ^ (↑θ - 1) + 1 - ↑(ArithmeticFunction.vonMangoldt (n + 1))
+hnorm1 : ∀ (n : ℕ) (w : ℂ), ‖↑(n + 1) ^ (-w)‖ = ↑(n + 1) ^ (-w.re)
+hP1 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (-w)) (riemannZeta w)
+hP2 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (↑θ - 1) * ↑(n + 1) ^ (-w)) (riemannZeta (w + 1 - ↑θ))
+hP3 :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => ↑(ArithmeticFunction.vonMangoldt (n + 1)) * ↑(n + 1) ^ (-w))
+        (-deriv riemannZeta w / riemannZeta w)
+hS :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => α n * ↑(n + 1) ^ (-w))
+        (↑C * riemannZeta (w + 1 - ↑θ) + riemannZeta w - -deriv riemannZeta w / riemannZeta w)
+w : ℂ
+hw : w ≠ 1
+hz : riemannZeta w ≠ 0
+h : -deriv gz w / gz w = -deriv riemannZeta w / riemannZeta w - 1 / (w - 1)
+⊢ deriv sorry w * sorry⁻¹ - deriv gz w * (gz w)⁻¹ = 0
+f.lean:2071:48: error: Unknown identifier `EM.gz_one`
+f.lean:2090:86: error: Unknown identifier `EM.gz`
+f.lean:2091:14: error: Unknown identifier `EM.gz`
+f.lean:2091:30: error: Unknown identifier `EM.gz`
+f.lean:2113:28: error: unsolved goals
+θ C : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hC : 0 ≤ C
+hψ : ∀ (x : ℝ), 2 ≤ x → ∑ n ∈ range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n - x ≤ C * x ^ θ
+hθ' : θ - 1 ≤ 0
+αr : ℕ → ℝ
+hαr : αr = fun n => C * ↑(n + 1) ^ (θ - 1) + 1 - ArithmeticFunction.vonMangoldt (n + 1)
+cr : ℕ → ℝ
+hcrdef : cr = fun n => ∑ j ∈ range n, αr j
+α : ℕ → ℂ
+hαdef : α = fun n => ↑(αr n)
+hcr0 : cr 0 = 0
+hΛsum :
+  ∀ (n : ℕ),
+    ∑ j ∈ range n, ArithmeticFunction.vonMangoldt (j + 1) = ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hcr :
+  ∀ (n : ℕ), cr n = C * ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1) + ↑n - ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hψnn : ∀ (n : ℕ), 0 ≤ ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hpowle : ∀ (j : ℕ), ↑(j + 1) ^ (θ - 1) ≤ 1
+hsumlow : ∀ (n : ℕ), 1 ≤ n → ↑n ^ θ ≤ ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1)
+hcr_nn : ∀ (n : ℕ), 0 ≤ cr n
+hcr_le : ∀ (n : ℕ), cr n ≤ (C + 1) * ↑n
+hc_cast : ∀ (n : ℕ), ∑ j ∈ range n, α j = ↑(cr n)
+hK : ∀ (n : ℕ), ‖∑ j ∈ range n, α j‖ ≤ (C + 1) * (↑n + 1)
+hαexp : ∀ (n : ℕ), α n = ↑C * ↑(n + 1) ^ (↑θ - 1) + 1 - ↑(ArithmeticFunction.vonMangoldt (n + 1))
+hnorm1 : ∀ (n : ℕ) (w : ℂ), ‖↑(n + 1) ^ (-w)‖ = ↑(n + 1) ^ (-w.re)
+hP1 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (-w)) (riemannZeta w)
+hP2 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (↑θ - 1) * ↑(n + 1) ^ (-w)) (riemannZeta (w + 1 - ↑θ))
+hP3 :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => ↑(ArithmeticFunction.vonMangoldt (n + 1)) * ↑(n + 1) ^ (-w))
+        (-deriv riemannZeta w / riemannZeta w)
+hS :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => α n * ↑(n + 1) ^ (-w))
+        (↑C * riemannZeta (w + 1 - ↑θ) + riemannZeta w - -deriv riemannZeta w / riemannZeta w)
+zl :
+  ∀ (w : ℂ),
+    w ≠ 1 →
+      riemannZeta w ≠ 0 → riemannZeta w + deriv riemannZeta w / riemannZeta w = dslope sorry 1 w + deriv sorry w / sorry
+ER : ℂ → ℂ
+hERdef : ER = fun w => ∑' (k : ℕ), ↑(cr (k + 1)) * EM.emD (↑k + 1) (w + 1)
+hER : DifferentiableOn ℂ ER {w | 0 < w.re}
+shift : ∀ (f : ℕ → ℂ), f 0 = 0 → ∑' (n : ℕ), f n = ∑' (n : ℕ), f (n + 1)
+Φ : ℂ → ℂ
+hΦdef :
+  Φ = fun s => (↑C * riemannZeta (s - ↑θ) + dslope sorry 1 (s - 1) + deriv sorry (s - 1) / sorry) / (s - 1) - ER (s - 1)
+hDsum : ∀ (s : ℂ), 2 < s.re → Summable fun n => ↑(cr n) * ↑(n + 1) ^ (-s)
+s : ℂ
+hs : 3 < s.re
+hw : 1 < 0
+e : s - 1 = 0
+⊢ False
+f.lean:2130:47: error: Unknown identifier `EM.gz`
+f.lean:2130:71: error: Unknown identifier `EM.gz`
+f.lean:2130:87: error: Unknown identifier `EM.gz`
+f.lean:2140:38: error: Unknown identifier `EM.gz`
+f.lean:1946:45: error: unsolved goals
+θ C : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ < 1
+hC : 0 ≤ C
+hψ : ∀ (x : ℝ), 2 ≤ x → ∑ n ∈ range (⌊x⌋₊ + 1), ArithmeticFunction.vonMangoldt n - x ≤ C * x ^ θ
+hθ' : θ - 1 ≤ 0
+αr : ℕ → ℝ
+hαr : αr = fun n => C * ↑(n + 1) ^ (θ - 1) + 1 - ArithmeticFunction.vonMangoldt (n + 1)
+cr : ℕ → ℝ
+hcrdef : cr = fun n => ∑ j ∈ range n, αr j
+α : ℕ → ℂ
+hαdef : α = fun n => ↑(αr n)
+hcr0 : cr 0 = 0
+hΛsum :
+  ∀ (n : ℕ),
+    ∑ j ∈ range n, ArithmeticFunction.vonMangoldt (j + 1) = ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hcr :
+  ∀ (n : ℕ), cr n = C * ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1) + ↑n - ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hψnn : ∀ (n : ℕ), 0 ≤ ∑ m ∈ range (n + 1), ArithmeticFunction.vonMangoldt m
+hpowle : ∀ (j : ℕ), ↑(j + 1) ^ (θ - 1) ≤ 1
+hsumlow : ∀ (n : ℕ), 1 ≤ n → ↑n ^ θ ≤ ∑ j ∈ range n, ↑(j + 1) ^ (θ - 1)
+hcr_nn : ∀ (n : ℕ), 0 ≤ cr n
+hcr_le : ∀ (n : ℕ), cr n ≤ (C + 1) * ↑n
+hc_cast : ∀ (n : ℕ), ∑ j ∈ range n, α j = ↑(cr n)
+hK : ∀ (n : ℕ), ‖∑ j ∈ range n, α j‖ ≤ (C + 1) * (↑n + 1)
+hαexp : ∀ (n : ℕ), α n = ↑C * ↑(n + 1) ^ (↑θ - 1) + 1 - ↑(ArithmeticFunction.vonMangoldt (n + 1))
+hnorm1 : ∀ (n : ℕ) (w : ℂ), ‖↑(n + 1) ^ (-w)‖ = ↑(n + 1) ^ (-w.re)
+hP1 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (-w)) (riemannZeta w)
+hP2 : ∀ (w : ℂ), 1 < w.re → HasSum (fun n => ↑(n + 1) ^ (↑θ - 1) * ↑(n + 1) ^ (-w)) (riemannZeta (w + 1 - ↑θ))
+hP3 :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => ↑(ArithmeticFunction.vonMangoldt (n + 1)) * ↑(n + 1) ^ (-w))
+        (-deriv riemannZeta w / riemannZeta w)
+hS :
+  ∀ (w : ℂ),
+    1 < w.re →
+      HasSum (fun n => α n * ↑(n + 1) ^ (-w))
+        (↑C * riemannZeta (w + 1 - ↑θ) + riemannZeta w - -deriv riemannZeta w / riemannZeta w)
+zl :
+  ∀ (w : ℂ),
+    w ≠ 1 →
+      riemannZeta w ≠ 0 → riemannZeta w + deriv riemannZeta w / riemannZeta w = dslope sorry 1 w + deriv sorry w / sorry
+ER : ℂ → ℂ
+hERdef : ER = fun w => ∑' (k : ℕ), ↑(cr (k + 1)) * EM.emD (↑k + 1) (w + 1)
+hER : DifferentiableOn ℂ ER {w | 0 < w.re}
+shift : ∀ (f : ℕ → ℂ), f 0 = 0 → ∑' (n : ℕ), f n = ∑' (n : ℕ), f (n + 1)
+Φ : ℂ → ℂ
+hΦdef :
+  Φ = fun s => (↑C * riemannZeta (s - ↑θ) + dslope sorry 1 (s - 1) + deriv sorry (s - 1) / sorry) / (s - 1) - ER (s - 1)
+hDsum : ∀ (s : ℂ), 2 < s.re → Summable fun n => ↑(cr n) * ↑(n + 1) ^ (-s)
+hagree : ∀ (s : ℂ), 3 < s.re → HasSum (fun n => ↑(cr n) * ↑(n + 1) ^ (-s)) (Φ s)
+⊢ ∀ (ρ : ℂ), θ < ρ.re → riemannZeta ρ ≠ 0
+f.lean:2283:0: info: 'RM10_T_core' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

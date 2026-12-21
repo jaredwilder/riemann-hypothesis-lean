@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:201:0: info: 'nt_exp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

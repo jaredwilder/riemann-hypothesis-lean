@@ -1,0 +1,23 @@
+   200 zero ordinates in 12.2s; gamma_1=14.134725 gamma_200=396.38185
+
+   GLOBAL energy over the first N zeros (and their conjugates are excluded here)
+      N      E_global          E/N
+      20     7.82418348        0.391209174
+      50     34.44442579       0.6888885158
+      100    101.4643804       1.014643804
+      150    181.7404778       1.211603185
+      200    279.5985276       1.397992638
+
+   LOCAL energy at one zero: L_i = sum_{j != i} 1/(g_i-g_j)^2, as the zero's height rises
+      i      gamma_i        L_i             L_i/(log gamma_i)^2
+      6      37.586178      0.2407461697    0.018304226
+      21     79.337375      0.5167645698    0.027014249
+      51     146.00098      0.9231988179    0.037171198
+      101    237.76982      1.368879522     0.045728155
+      151    321.16013      1.804112435     0.054152686
+      191    383.44353      1.250497093     0.035331873
+
+   READING: E_global/N roughly constant means the ENERGY PER ZERO is the bounded object;
+   L_i/(log gamma)^2 roughly constant means the right normalisation is by (log gamma)^2.
+
+DONE

@@ -1,0 +1,65 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-linear-spread-two-sided-115",
+ "spec": {
+  "id": "rh-linear-spread-two-sided-115",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(S : Real \u2192 Real)",
+   "(c S0 a b t : Real)",
+   "(hS : \u2200 x : Real, S x = S0 + c * x)",
+   "(hc : 0 < c)",
+   "(hab : a \u2264 b)",
+   "(hta : a \u2264 t)",
+   "(htb : t \u2264 b)"
+  ],
+  "conclusion": "S a \u2264 S t \u2227 S t \u2264 S b",
+  "proof": "by\n  rw [hS, hS, hS]\n  constructor\n  \u00b7 nlinarith [hc, hta]\n  \u00b7 nlinarith [hc, htb]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 46.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-linear-spread-two-sided-115.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 35.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_linear_spread_two_sided_115",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-linear-spread-two-sided-115\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-linear-spread-two-sided-115.lean\n  THEOREMS msl_rh_linear_spread_two_sided_115\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T13:27:32Z"
+}

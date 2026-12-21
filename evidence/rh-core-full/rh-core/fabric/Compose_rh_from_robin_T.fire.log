@@ -1,0 +1,14 @@
+ERRORS
+f.lean:18:5: error: linarith failed to find a contradiction
+hRobin :
+  ∀ (n : ℕ), 5041 ≤ n → ↑(∑ d ∈ n.divisors, d) < Real.exp Real.eulerMascheroniConstant * ↑n * Real.log (Real.log ↑n)
+hconv :
+  (∀ (n : ℕ),
+      1 ≤ n →
+        ↑(∑ d ∈ n.divisors, d) ≤
+          ∑ k ∈ Finset.Icc 1 n, 1 / ↑k +
+            Real.exp (∑ k ∈ Finset.Icc 1 n, 1 / ↑k) * Real.log (∑ k ∈ Finset.Icc 1 n, 1 / ↑k)) →
+    RiemannHypothesis
+⊢ False
+failed
+f.lean:20:0: info: 'compose_rh_from_robin_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

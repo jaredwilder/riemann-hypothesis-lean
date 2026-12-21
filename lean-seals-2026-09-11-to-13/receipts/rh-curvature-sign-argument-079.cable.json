@@ -1,0 +1,64 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-curvature-sign-argument-079",
+ "spec": {
+  "id": "rh-curvature-sign-argument-079",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(E Dd Bp FB : Real)",
+   "(hE : 0 < E)",
+   "(hD : 0 < Dd)",
+   "(hBp : Bp * (Dd * Dd) = -(96 * Real.pi * E))",
+   "(hFB : FB * Dd = 36 * Dd + 48)",
+   "(hpi : 0 < Real.pi)"
+  ],
+  "conclusion": "Bp < 0 \u2227 0 < FB \u2227 Bp < FB",
+  "proof": "by\n  have hDD : 0 < Dd * Dd := mul_pos hD hD\n  have h1 : Bp < 0 := by\n    nlinarith [mul_pos hpi hE]\n  have h2 : 0 < FB := by\n    nlinarith\n  exact \u27e8h1, h2, lt_trans h1 h2\u27e9"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 49.9,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-curvature-sign-argument-079.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 39.5,
+  "declarations": [
+   {
+    "declaration": "msl_rh_curvature_sign_argument_079",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-curvature-sign-argument-079\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-curvature-sign-argument-079.lean\n  THEOREMS msl_rh_curvature_sign_argument_079\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T09:02:37Z"
+}

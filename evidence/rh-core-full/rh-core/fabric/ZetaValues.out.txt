@@ -1,0 +1,4 @@
+CLEAN
+f.lean:31:0: info: 'zeta_six_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:32:0: info: 'zeta_neg_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:33:0: info: 'zeta_trivial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

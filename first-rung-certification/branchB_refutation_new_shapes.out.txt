@@ -1,0 +1,6 @@
+   new atom shapes, threshold 5.264e-07 declared in advance
+   swept 120 new-shape settings in 0.1s
+      minimum: +5.350089e-03  (lorentz, param 1.000, c 10.00)
+      QUALIFYING witnesses: 0
+
+DONE

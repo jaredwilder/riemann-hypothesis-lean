@@ -1,0 +1,29 @@
+ERRORS
+f.lean:10:25: error: Application type mismatch: The argument
+  [?m.115]
+has type
+  List ?m.116
+of sort `Type ?u.94` but is expected to have type
+  ?m.112 =ᶠ[?m.111] ?m.113
+of sort `Prop` in the application
+  Filter.EventuallyEq.rw [?m.115]
+f.lean:10:26: error: Application type mismatch: The argument
+  e1
+has type
+  (s - 3 / 2).re = s.re - 3 / 2
+of sort `Prop` but is expected to have type
+  ?m.116
+of sort `Type ?u.94` in the application
+  List.cons e1
+f.lean:10:30: error: unexpected token 'at'; expected command
+f.lean:18:4: error: Unknown identifier `intro`
+f.lean:17:43: error: unsolved goals
+s : ℂ
+h0 : 0 < s.re
+h1 : s.re < 1
+⊢ ∀ (n : ℕ), s ≠ -↑n
+f.lean:19:4: error: unexpected token 'have'; expected command
+f.lean:86:5: error: linarith failed to find a contradiction
+⊢ False
+failed
+f.lean:88:0: info: 'compose_rh_disk_3_2_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+   ALGEBRAIC route: match moments 1..P by reconstructing the polynomial in u = g^2
+      Q   P    roots u_j real & >=0 ?   first separating order
+      1   2    NO -- (168.91 - 7.8j),(168.91 + 7.8j) adversary NOT REALIZABLE
+      2   4    NO -- (168.91 + 7.8j),(168.91 - 7.8j),(224.91 - 9.0j) adversary NOT REALIZABLE
+      3   6    NO -- (168.91 - 7.8j),(168.91 + 7.8j),(224.91 - 9.0j) adversary NOT REALIZABLE
+
+DONE

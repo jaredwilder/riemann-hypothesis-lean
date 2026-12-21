@@ -1,0 +1,23 @@
+ERRORS
+f.lean:189:14: error: Type mismatch: After simplification, term
+  hreal (h / 2)
+    (le_of_lt
+      (div_pos
+        (div_pos (lt_min hr hε)
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))
+            (Eq.refl (Nat.ble 1 4))))
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+          (Eq.refl (Nat.ble 1 2)))))
+    le_rfl
+ has type
+  Summable fun n => a n * (z0 + h / 2) ^ n
+but is expected to have type
+  Summable fun n => a n * (z0 + |h| / 2) ^ n
+f.lean:207:10: error: Type mismatch: After simplification, term
+  h2
+ has type
+  @LT.lt ℝ Real.instLT ‖y‖ ↑⟨h / 2, ⋯⟩
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖y‖ (h / 2)
+f.lean:281:0: info: 'RM02_ball_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:282:0: info: 'RM02_pringsheim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

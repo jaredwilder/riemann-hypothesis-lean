@@ -1,0 +1,10 @@
+   INTEGER instrument: sign changes of Z vs the argument-principle count
+      T       sign changes   N(T) analytic        rounded   EXACT match?   time
+      25      2              1.946893386          2         YES            1.5s
+      50      10             9.948651657          10        YES            2.5s
+      100     29             29.01439588          29        YES            10.5s
+
+   READING: sc == r means every zero below T is ON the line exactly -- an INTEGER
+   statement with no distance in it, so K710's ceiling does not apply.
+
+DONE

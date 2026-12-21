@@ -1,0 +1,12 @@
+ERRORS
+f.lean:73:5: error: linarith failed to find a contradiction
+A B u1 u2 : ℝ
+hA : 0 < A
+hB : 0 < B
+a✝ : (A * u1 ^ 2 + B * u2 ^ 2) * (A + B) < (A * u1 + B * u2) ^ 2
+⊢ False
+failed
+f.lean:75:0: info: 'compose_rh_firehose_msl_rh_moment_log_convexity_atom_074' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

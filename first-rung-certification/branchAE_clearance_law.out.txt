@@ -1,0 +1,20 @@
+   60 zeros in 1.2s
+
+   clearance of a midpoint contour vs the predicted pi/log(gamma)   (SA13: expected beside)
+      j     gamma          clearance        expected pi/log g   ratio
+      2     21.02204       1.994409         1.0315282           1.93345
+      6     37.586178      1.6662704        0.86625521          1.92353
+      11    52.970321      1.7379631        0.79138663          2.1961
+      21    79.337375      1.7865029        0.71829022          2.48716
+      31    103.72554      0.86054251       0.67681236          1.27146
+      41    124.25682      1.6299327        0.65146501          2.50195
+      51    146.00098      0.71089143       0.63038451          1.12771
+      59    161.18896      0.92087277       0.61811015          1.48982
+
+   and the WORST clearance over all consecutive midpoints in the sample
+      worst midpoint clearance = 0.42256182 at j=34 (gamma=111.02954);  pi/log g = 0.66703366
+
+   READING: a clearance shrinking like 1/log T is LOGARITHMIC -- a cost the campaign has
+   never faced before, since every earlier wall shrank like a power of the margin.
+
+DONE

@@ -1,0 +1,8 @@
+ERRORS
+f.lean:639:0: info: 'rh_from_schoenfeld' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1504:25: error: Tactic `assumption` failed
+
+hRobin :
+  ∀ (n : ℕ), 5041 ≤ n → ↑(∑ d ∈ n.divisors, d) < Real.exp Real.eulerMascheroniConstant * ↑n * Real.log (Real.log ↑n)
+⊢ riemannZeta 1 = 0
+f.lean:1612:0: info: 'compose_converse_rh_from_robin_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

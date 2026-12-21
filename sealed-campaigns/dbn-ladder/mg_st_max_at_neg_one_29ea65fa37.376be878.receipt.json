@@ -1,0 +1,13 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "kernel_tail": "sabled with `set_option linter.unusedTactic false`\nf.lean:8:185: warning: '(aesop; done)' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nf.lean:10:0: info: 'mg_st_max_at_neg_one_29ea65fa37' depends on axioms: [propext, Classical.choice, Quot.sound]",
+ "tactic_fired": "first | (intros; grind) | (intros; nlinarith) | (intros; positivity) | (decide; done) | (norm_num; done) | (simp; done) | (omega; done) | (intros; omega) | (intros; simp_all; done) | (aesop; done)",
+ "found_in": "oracle/sequitur/campaigns/dbn-ladder/machinegun-20261028T182419.results.jsonl"
+}

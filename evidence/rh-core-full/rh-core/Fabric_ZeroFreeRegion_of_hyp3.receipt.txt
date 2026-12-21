@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:241:0: info: 'zetaHyp1_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:242:0: info: 'logderiv_341' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:243:0: info: 'zeta_zero_free_region_of_hyp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

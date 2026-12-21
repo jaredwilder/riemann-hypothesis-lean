@@ -1,0 +1,12 @@
+   FIXED box [0.05,8.05] x [-0.4,0.4]; spacing shrinks; enclosed count GROWS (K811/SC35)
+      spacing s   enclosed   min NP     total evals
+      1           8          25         100
+      0.5         16         25         100
+      0.25        32         25         100
+      0.125       64         25         100
+      0.0625      128        25         100
+
+   READING: enclosed grows and the box is fixed, so a growing min NP is the crowding
+   cost and a flat one is crowding resistance.
+
+DONE

@@ -1,0 +1,8 @@
+PASS local factor -> collision-center drift
+PASS characteristic-ray derivatives
+PASS cubic phase coefficient and odd-power structure through s^4
+PASS canonical-product zero-field cubic coefficient
+PASS cubic-resonance equivalence
+PASS linear index scaling
+PASS 6/6 symbolic checks
+NOTE: threshold existence/uniqueness and canonical-product hypotheses are external assumptions.

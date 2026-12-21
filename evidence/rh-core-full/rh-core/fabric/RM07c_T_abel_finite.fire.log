@@ -1,0 +1,2 @@
+CLEAN
+f.lean:18:0: info: 'RM07_T_abel_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

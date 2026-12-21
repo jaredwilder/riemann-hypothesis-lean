@@ -1,0 +1,22 @@
+   STEP 1  identity check on exact polynomials:  sum_{j!=k} 2/(z_k-z_j)  vs  -H''(z_k)/H'(z_k)
+      cfg  n    lhs (sum)         rhs (-H''/H')     rel diff
+      0    6    10.75736001       -10.75736001      2.0
+      1    6    -0.2980491114     0.2980491114      2.0
+      2    6    -8.059863792      8.059863792       2.0
+      3    6    -0.6121807539     0.6121807539      2.0
+      4    6    -32.77900008      32.77900008       2.0
+      worst relative difference: 2.000e+00
+
+   STEP 2  the ratio on the OBJECT: -xi''/xi' at the first zeta zeros
+      j    gamma_j        |-H''/H'|        vs 2/(local gap)
+      1    14.134725      0.8270363353     0.2903889464
+      2    21.02204       1.212205368      0.5014016757
+      3    25.010858      1.405485717      0.5014016757
+      4    30.424876      1.641664229      0.7967538775
+      5    32.935062      1.740459169      0.7967538775
+      6    37.586178      1.799835776      0.6001426803
+
+   READING: the identity makes |drift| an ANALYTIC quantity at the zero. If it is
+   bounded by data of H that does not reference other zeros, the circularity breaks.
+
+DONE

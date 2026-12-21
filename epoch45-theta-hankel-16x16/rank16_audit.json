@@ -1,0 +1,19 @@
+{
+  "status": "EXACT_RATIONAL_AUDIT_PASS",
+  "rank": 16,
+  "leading_minors_checked": 32,
+  "quadrature_nodes": 23,
+  "derivative_order": 24,
+  "error_coefficient": "68608907630317529/140024239645031840043336492040627405287654948864000000",
+  "det_lower_bounds": {
+    "shift0": ">10^-972",
+    "shift1": ">10^-1038"
+  },
+  "negative_control": "REJECTED",
+  "independent_overlap_moments": 33,
+  "moment_file_sha256": "a1909d1112fe15b2e20ce69d3c7b99723f039f4ac6a71b87ef733764c6ddc60f",
+  "claim": "finite computer-assisted matrix positivity only",
+  "lean_kernel_checked": false,
+  "rh_proved": false,
+  "neural_discovery": false
+}

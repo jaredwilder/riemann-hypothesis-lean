@@ -1,0 +1,7 @@
+ERRORS
+f.lean:24:44: error: Type mismatch
+  hF0 ?m.238
+has type
+  0 ?m.238 ≤ F ?m.238
+but is expected to have type
+  0 p ≤ (F ∘ Prod.swap) p

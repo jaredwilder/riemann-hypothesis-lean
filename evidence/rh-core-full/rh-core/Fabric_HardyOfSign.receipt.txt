@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1316:0: info: 'gammaRDecay_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1317:0: info: 'xiDecay_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1318:0: info: 'hardy_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

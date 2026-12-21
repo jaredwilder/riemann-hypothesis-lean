@@ -1,0 +1,34 @@
+ERRORS
+f.lean:51:4: error: linarith failed to find a contradiction
+a : ℕ → ℝ
+ha : ∀ (n : ℕ), 0 ≤ a n
+r ε : ℝ
+hr : 0 < r
+hε : 0 < ε
+f : ℂ → ℂ
+hf : DifferentiableOn ℂ f (Metric.ball 0 r ∪ Metric.ball (↑r) ε)
+hser : ∀ z ∈ Metric.ball 0 r, HasSum (fun n => ↑(a n) * z ^ n) (f z)
+h : ℝ := min r ε / 4
+hhdef : h = min r ε / 4
+hm : 0 < min r ε
+hh0 : 0 < h
+hhr : h < r
+hhe : 4 * h ≤ ε
+z0 : ℝ := r - h
+hz0 : z0 = r - h
+hz0pos : 0 < z0
+hd : DifferentiableOn ℂ f (Metric.closedBall (↑z0) (3 * h / 2))
+R : NNReal := ⟨3 * h / 2, ⋯⟩
+hR : R = ⟨3 * h / 2, ⋯⟩
+hRpos : 0 < R
+hps : HasFPowerSeriesOnBall f (cauchyPowerSeries f ↑z0 ↑R) ↑z0 ↑R
+b : ℕ → ℝ := fun k => ∑' (n : ℕ), a n * ↑(n.choose k) * z0 ^ (n - k)
+hb : b = fun k => ∑' (n : ℕ), a n * ↑(n.choose k) * z0 ^ (n - k)
+hcoef : ∀ (k : ℕ), (cauchyPowerSeries f ↑z0 ↑R).coeff k = ↑(b k)
+t : ℝ := 5 * h / 4
+ht : t = 5 * h / 4
+a✝ : ↑⟨3 * h / 2, ⋯⟩ ≤ 5 * h / 4
+⊢ False
+failed
+f.lean:62:0: info: 'RM02_ball_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:63:0: info: 'RM02_pringsheim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+   the quadruple's moments:  p0=(4.0 + 0.0j)  p1=(2.0 + 0.0j)  p2=(-727.64 + 0.0j)
+   two on-line pairs give p0=4, p1=2, p2 = 1 - 2g^2 - 2h^2
+   matching p2 requires g^2 + h^2 = (364.32 + 0.0j)
+   is that solvable in real heights? YES
+      chose g = h = 13.496666255
+      order   off-line quad          two on-line pairs      |diff|        separates? (err 1e-20)
+      0       (4.0 + 0.0j)           (4.0 + 0.0j)           0.0           no
+      1       (2.0 + 0.0j)           (2.0 + 0.0j)           0.0           no
+      2       (-727.64 + 0.0j)       (-727.64 + 0.0j)       0.0           no
+      3       (-1092.46 + 0.0j)      (-1092.46 + 0.0j)      0.0           no
+      4       (131373.9124 + 0.0j)   (131636.3524 + 0.0j)   262.44        YES
+
+DONE

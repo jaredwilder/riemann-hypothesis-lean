@@ -1,0 +1,38 @@
+
+branch L, round three, third probe -- the second probe varied the WRONG KNOB.
+
+Sweeping N and M left the reading byte-identical at 7.304e-02, which proves only that the
+argument legs are not the cause; the two logarithm integrals run under an ADAPTIVE
+quadrature that N does not touch. A probe that cannot move the suspected cause measures
+nothing, and reporting it as evidence of an intrinsic floor would have been the
+self-certifying instrument.
+
+Right knobs, each independent:
+  (1) the right edge b. The functional cannot depend on b, since the strip to the right of
+      1/2 carries no zeros under the target. A reading that MOVES with b is a defect of the
+      instrument or of the identity, not a fact about zeta.
+  (2) the working precision dps.
+
+  (1) RIGHT-EDGE INDEPENDENCE.  a = 0.55, T = 30, truth under RH is 0 for every b
+       b     L(measured)
+     2.0     0.007254120
+     3.0     0.007254120
+     5.0     0.007254120
+     8.0     0.007254121
+    12.0     0.007254122
+
+  (2) PRECISION INDEPENDENCE.  a = 0.55, b = 3, T = 30
+     dps     L(measured)
+      15     0.069153012
+      25     0.007254120
+      35     0.003964901
+      45     0.003964901
+
+DISCRIMINATING QUANTITY: whether either column moves at all.
+
+  (3) DEEPER PRECISION, and the argument legs raised with it.
+     dps      N=M     L(measured)
+      45     1200     0.003964901
+      45     4800     0.003964901
+      60     4800     0.003964901
+      80     4800    -0.000035556

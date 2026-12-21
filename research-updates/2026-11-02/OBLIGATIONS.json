@@ -1,0 +1,323 @@
+{
+  "title": "Wilder RH observability-integrated obligation graph",
+  "author": "Jared Wilder",
+  "integration_date": "2026-11-02",
+  "base_commit": "b63c84d594a13362e155467d0b150e328b9f5df6",
+  "notes": "Evidence grades track recorded sources, not fresh cold Lean verification. Links in source are relative to repository root unless HTTP. Not a proof of RH.; research-only schema forbids attestation via prose or untrusted metadata. RH root is OR over separate research routes, each route AND over its explicit premises; no route considered complete or attested.",
+  "obligations": [
+    {
+      "id": "OBS-JENSEN-RADIUS",
+      "status": "DERIVED_ARCHIVED",
+      "grade": "D",
+      "source": "epoch31-horizontal-zero-tomography-2026-09-12/PLANAR-ONE-RADIUS-JENSEN-TOMOGRAPHY.md",
+      "statement": "Fixed-radius Jensen convolution determines finite planar divisor",
+      "next": "Quantitative reconstruction from rigorous finite precision"
+    },
+    {
+      "id": "OBS-JENSEN-HORIZONTAL",
+      "status": "DERIVED_ARCHIVED",
+      "grade": "D",
+      "source": "epoch31-horizontal-zero-tomography-2026-09-12/ONE-RADIUS-JENSEN-TOMOGRAPHY.md",
+      "statement": "Horizontal one-radius profile injective on finite signed measures",
+      "next": "Uniform local-in-height error control"
+    },
+    {
+      "id": "OBS-QUARTET-CONFLUENT",
+      "status": "DERIVED_ARCHIVED_CONDITIONAL",
+      "grade": "D/C",
+      "source": "epoch36-confluent-quartet-crowding-2026-09-13/MULTI-QUARTET-CONFLUENT-HIERARCHY.md",
+      "statement": "Four-mode confluent scales 1,eps^2,...,eps^(2m-2) with full-rank assumptions",
+      "next": "Separate zeta-global arithmetic and tail inclusion"
+    },
+    {
+      "id": "OBS-FINITE-JET-FLOOR",
+      "status": "DERIVED_ARCHIVED_LOCAL",
+      "grade": "D/C",
+      "source": "epoch32-cluster-renormalization-2026-09-13/UNIFORM-FINITE-JET-FLOOR.md",
+      "statement": "Uniform polynomial signature floor for bounded co-maximal cluster cells",
+      "next": "Control unbounded horizontal and height clusters"
+    },
+    {
+      "id": "OBS-LITTLEWOOD-MASK",
+      "status": "DERIVED_ARCHIVED_CONDITIONAL",
+      "grade": "C",
+      "source": "epoch32-noise-stripper-adjudication-2026-09-13/pass3/TOMOGRAPHY-TO-MASKING-BRIDGE.md",
+      "deps": [
+        "OBS-JENSEN-HORIZONTAL"
+      ],
+      "statement": "Local masking bound by exponential moment of horizontal divisor",
+      "next": "Prove local tilted horizontal moment bound at heights of prospective exceptions"
+    },
+    {
+      "id": "OBS-DIRICHLET-MOMENT",
+      "status": "DERIVED_ARCHIVED_WITH_ERRATUM",
+      "grade": "D",
+      "source": "epoch32-cluster-renormalization-2026-09-13/DIRICHLET-MOMENT-RESOLUTION-BARRIER.md",
+      "statement": "Moment method includes log k/(2L); global density not support exclusion",
+      "next": "Find new arithmetic exclusion invariant"
+    },
+    {
+      "id": "OBS-NEWMAN-COLLISION",
+      "status": "CONDITIONAL_ARCHIVED",
+      "grade": "C",
+      "source": "newman-collision-determinant-order-barrier-2026-09-12/README.md",
+      "statement": "Collision transport gives forbidden low-order sign region near hypothetical Lambda>0",
+      "next": "Global positivity and no-escape arguments"
+    },
+    {
+      "id": "OBS-DESNANOT-FISHER",
+      "status": "DERIVED_ARCHIVED_POSITIVE_DOMAIN",
+      "grade": "D",
+      "source": "desnanot-odds-fisher-source-2026-09-12/README.md",
+      "statement": "L_D W = - R A (d_t log(A/R))^2 for positive Desnanot paths",
+      "next": "Prove positivity domain persists under intended heat evolution"
+    },
+    {
+      "id": "RH-LANDAU-INGHAM",
+      "status": "ARCHIVED_KERNEL_RECEIPTS",
+      "grade": "K-R",
+      "source": "RH-INDEX-2026-10-28.md",
+      "statement": "Landau/Ingham classical zero oscillation package",
+      "next": "Obtain new weighed-tail selection if possible"
+    },
+    {
+      "id": "RH-MERTENS-GAMMA",
+      "status": "PARTIAL_KERNEL_ARCHIVED",
+      "grade": "K-R/OPEN",
+      "source": "proof-packets/2026-10-29-night/README.md",
+      "statement": "Mertens I–III and gamma link 4 of 5 pieces, final analytic assembly open",
+      "next": "Explicit tail and exact gamma-normalization bridge"
+    },
+    {
+      "id": "RH-NICOLAS-ABEL",
+      "status": "DERIVED_NOT_LEAN",
+      "grade": "D",
+      "source": "research-updates/2026-11-02/NICOLAS-ABEL-TAIL.md",
+      "deps": [
+        "RH-MERTENS-GAMMA"
+      ],
+      "statement": "Exact tail identity for Nicolas margin with prime-power remainder",
+      "next": "Seal Stieltjes partial summation with exact constant and convergence"
+    },
+    {
+      "id": "RH-NICOLAS-D2",
+      "status": "DERIVED_NOT_LEAN",
+      "grade": "D",
+      "source": "research-updates/2026-11-02/NICOLAS-ABEL-TAIL.md",
+      "statement": "0 <= D <= E^2/(x^2 log x) at x>=e and E>=0",
+      "next": "Cold Lean seal"
+    },
+    {
+      "id": "RH-NICOLAS-SELECT",
+      "status": "OPEN_RH_STRENGTH",
+      "grade": "OPEN",
+      "source": "research-updates/2026-11-02/NICOLAS-ABEL-TAIL.md",
+      "deps": [
+        "RH-LANDAU-INGHAM",
+        "RH-NICOLAS-ABEL",
+        "RH-NICOLAS-D2"
+      ],
+      "statement": "Select weighted tail exceeding quadratic local correction from a non-RH oscillation",
+      "next": "New global/oscillatory analytic theorem"
+    },
+    {
+      "id": "RH-THETA-17-DUAL",
+      "status": "CI_PASS_NOT_LEAN",
+      "grade": "CI",
+      "source": "https://github.com/jaredwilder/riemann-hypothesis/pull/1",
+      "statement": "Rank17 unshifted and shifted positive definite",
+      "next": "Independent analytic review and/or Lean translation"
+    },
+    {
+      "id": "RH-THETA-18-UNSHIFTED",
+      "status": "CI_PASS_NOT_LEAN",
+      "grade": "CI",
+      "source": "https://github.com/jaredwilder/riemann-hypothesis/pull/1",
+      "deps": [
+        "RH-THETA-17-DUAL"
+      ],
+      "statement": "Rank18 unshifted positive definite; shifted not certified",
+      "next": "Independent analytic review"
+    },
+    {
+      "id": "RH-THETA-18-SCHUR",
+      "status": "OPEN_INCONCLUSIVE",
+      "grade": "OPEN",
+      "source": "research-updates/2026-11-02/HANKEL-SCHUR-OBLIGATION.md",
+      "deps": [
+        "RH-THETA-17-DUAL",
+        "RH-THETA-18-UNSHIFTED"
+      ],
+      "statement": "Strict c-b^T A^-1 b > 0 for rank18 shifted block",
+      "next": "Use exact interval moment inputs with rational preconditioning and residual certificate"
+    },
+    {
+      "id": "RH-ZERO-FREE-HEIGHT14",
+      "status": "EXACT_ARITHMETIC_NOT_COMPOSITE_LEAN",
+      "grade": "I",
+      "source": "RH-L11-ONE-POINT-PER-BOX-2026-10-27.md",
+      "statement": "136 exact one-centre continuum certificates",
+      "next": "Full cold unconditional Lean height14 assembly"
+    },
+    {
+      "id": "RH-DIRECT",
+      "status": "OPEN",
+      "grade": "OPEN",
+      "source": "RH-INDEX-2026-10-29.md",
+      "deps": [],
+      "statement": "Mathlib RiemannHypothesis",
+      "next": "No circular RH-strength premise may count as seal",
+      "routes": [
+        {
+          "route_id": "NICOLAS",
+          "all": [
+            "RH-NICOLAS-ALL",
+            "RH-NICOLAS-SELECT"
+          ],
+          "formal_route_source": "proof-packets/2026-10-29-night/README.md"
+        },
+        {
+          "route_id": "SPECTRAL",
+          "all": [
+            "RH-SPECTRAL-GLOBAL-TEST"
+          ],
+          "formal_route_source": "research-updates/2026-11-02/CROSS-EPOCH-THEOREM-MAP.md"
+        },
+        {
+          "route_id": "PTS",
+          "all": [
+            "OBS-PTS"
+          ],
+          "formal_route_source": "pts-terminal-close/README.md"
+        },
+        {
+          "route_id": "PRIME_ERROR",
+          "all": [
+            "RH-PSI-BOUND"
+          ],
+          "formal_route_source": "RH-INDEX-2026-10-29.md"
+        }
+      ]
+    },
+    {
+      "id": "OBS-PSD-TOEPLITZ",
+      "status": "DERIVED_ARCHIVED_CONDITIONAL",
+      "grade": "D",
+      "source": "epoch34-cone-preserving-arithmetic-stripper-2026-09-13/README.md",
+      "statement": "Cone-preserving Laguerre prime tail and finite quartet compression require archimedean/pole and off-line competitor compatibility",
+      "next": "Build a globally legal PSD Toeplitz negative-witness with complete pole and competitor control",
+      "deps": [
+        "OBS-QUARTET-CONFLUENT"
+      ]
+    },
+    {
+      "id": "OBS-ADAPTIVE-CAYLEY",
+      "status": "DERIVED_ARCHIVED_CONDITIONAL",
+      "grade": "D/C",
+      "source": "epoch40-adaptive-dominant-scale-2026-09-14/README.md",
+      "statement": "Under not-RH, maximizing Cayley zero sequence approaches supremal displacement and c*g_c -> 2A",
+      "next": "Make selected moving target compatible with zero competitor and all primal traces",
+      "deps": [
+        "OBS-QUARTET-CONFLUENT"
+      ]
+    },
+    {
+      "id": "OBS-BLASCHKE-SEPARATION",
+      "status": "DERIVED_ARCHIVED_CONDITIONAL",
+      "grade": "D/C",
+      "source": "epoch41-blaschke-separation-2026-09-14/README.md",
+      "statement": "Fixed off-line target has positive Hardy model-space evaluation separation by Blaschke product",
+      "next": "Uniform positive separation for moving maximizers if supremum not attained",
+      "deps": [
+        "OBS-ADAPTIVE-CAYLEY"
+      ]
+    },
+    {
+      "id": "OBS-FEJER-RIESZ",
+      "status": "DERIVED_ARCHIVED",
+      "grade": "D",
+      "source": "epoch42-fejer-riesz-toeplitz-cone-collapse-2026-09-14/README.md",
+      "statement": "PSD Toeplitz-linear tests collapse to one spectral-factor vector, not arbitrary constraints",
+      "next": "Align the vector with archimedean pole cancellation and sign constraints",
+      "deps": [
+        "OBS-PSD-TOEPLITZ"
+      ]
+    },
+    {
+      "id": "OBS-XI-HEAT-HIERARCHY",
+      "status": "DERIVED_ARCHIVED",
+      "grade": "D",
+      "source": "epoch44-stieltjes-heat-transport-2026-09-14/README.md",
+      "statement": "Exact mu_n heat flow couples order n to n+1, precluding finite-prefix invariance shortcut",
+      "next": "An all-orders positivity or stronger invariant preserved by actual theta evolution",
+      "deps": [
+        "RH-THETA-17-DUAL"
+      ]
+    },
+    {
+      "id": "OBS-PTS",
+      "status": "OPEN_RH_STRENGTH",
+      "grade": "C/OPEN",
+      "source": "pts-terminal-close/README.md",
+      "statement": "Positive-time simplicity of actual Riemann heat zeros as RH-sufficient route with Newman threshold inputs",
+      "next": "Actual global PTS theorem including finite collision and infinity control",
+      "deps": [
+        "OBS-DESNANOT-FISHER"
+      ]
+    },
+    {
+      "id": "OBS-NO-GO-REMOTE",
+      "status": "DERIVED_ARCHIVED_NEGATIVE_CONTROL",
+      "grade": "N",
+      "source": "method-obstructions/FINITE-ANALYTIC-NOGO-REPAIR.md",
+      "statement": "Entire even polynomial implants arbitrary remote quartet while fixed-compact finite jets converge, invalidating universal finite-info exclusion",
+      "next": "Require arithmetic-specific constraints and global information, not generic finite jet signs",
+      "deps": [
+        "OBS-JENSEN-RADIUS"
+      ]
+    },
+    {
+      "id": "RH-SPECTRAL-GLOBAL-TEST",
+      "status": "OPEN_RH_STRENGTH",
+      "grade": "OPEN",
+      "source": "epoch34-cone-preserving-arithmetic-stripper-2026-09-13/README.md",
+      "statement": "One positive arithmetic/archimedean PSD test yields negative exception after full competitor and tail control",
+      "next": "Prove simultaneously admissible positive cone, negative quartet and global remainder",
+      "deps": [
+        "OBS-PSD-TOEPLITZ",
+        "OBS-ADAPTIVE-CAYLEY",
+        "OBS-BLASCHKE-SEPARATION",
+        "OBS-FEJER-RIESZ",
+        "OBS-LITTLEWOOD-MASK"
+      ]
+    },
+    {
+      "id": "RH-PROOF-IDENTITY",
+      "status": "OPEN_INTEGRATION",
+      "grade": "GATE",
+      "source": "research-updates/2026-11-02/proof_identity_gate.py",
+      "statement": "Each new Lean claim must bind to exact elaborated proposition, frozen source head and authenticated kernel proof; labels have no formal authority",
+      "next": "Implement external trusted elaboration, theorem hashing and proof ledger at the actual host",
+      "deps": []
+    },
+    {
+      "id": "RH-NICOLAS-ALL",
+      "status": "OPEN_RH_STRENGTH",
+      "grade": "OPEN",
+      "source": "proof-packets/2026-10-29-night/README.md",
+      "statement": "Universal Nicolas inequality for all required x; distinct from notRH-to-failure transfer",
+      "next": "An unconditional universal arithmetic inequality, or an alternate route bypassing this RH-equivalent condition",
+      "deps": []
+    },
+    {
+      "id": "RH-PSI-BOUND",
+      "status": "OPEN_RH_STRENGTH",
+      "grade": "OPEN",
+      "source": "RH-INDEX-2026-10-29.md",
+      "statement": "Global psi(x)-x upper or lower x^(1/2+epsilon) bound for every epsilon >0 with all x",
+      "next": "Genuine global one-sided bound with correct epsilon/C quantifiers; not an exponent-bound on a finite range",
+      "deps": []
+    }
+  ],
+  "schema_version": 2
+}

@@ -1,0 +1,12 @@
+   raw gap vs three normalisations, as the pair approaches the axis
+      imag       raw min|eig|        min/max (relative)     min/trace           min/det^(1/n)
+      0.1        5.1242865e-7        2.0192288e-18         2.0191278e-18       7.0812718e-9
+      0.01       3.0806074e-9        1.2139156e-20         1.2138548e-20       7.717953e-11
+      0.001      3.0667569e-11       1.2084578e-22         1.2083973e-22       1.3665688e-12
+      0.0001     3.0666189e-13       1.2084034e-24         1.2083429e-24       2.4300366e-14
+      1.0e-6     3.0666175e-17       1.2084028e-28         1.2083423e-28       7.684447e-18
+
+   READING: a normalisation whose ratio stays CONSTANT as imag falls is one whose cost
+   does not grow. A ratio still falling like imag^2 is the same wall in new clothes.
+
+DONE

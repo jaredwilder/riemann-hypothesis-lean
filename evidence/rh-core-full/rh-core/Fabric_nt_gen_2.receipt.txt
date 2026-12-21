@@ -1,0 +1,5 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1625:0: info: 'nt_Lam_bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1626:0: info: 'nt_gen_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

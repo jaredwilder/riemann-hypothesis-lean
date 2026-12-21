@@ -1,0 +1,62 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-aggregate-sees-one-displacement-198",
+ "spec": {
+  "id": "rh-aggregate-sees-one-displacement-198",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "{I : Type*} [DecidableEq I] (s : Finset I) (f : I \u2192 \u211d) (sg : I \u2192 I)",
+   "(hmem : \u2200 j \u2208 s, sg j \u2208 s)",
+   "(hrefl : \u2200 j \u2208 s, f (sg j) = 1 - f j)",
+   "(i : I) (hi : i \u2208 s) (hoff : f i \u2260 1/2)"
+  ],
+  "conclusion": "2 * (f i - 1/2)^2 \u2264 \u2211 j \u2208 s, (f j - 1/2)^2",
+  "proof": "by\n  classical\n  have hne : sg i \u2260 i := by\n    intro h\n    apply hoff\n    have := hrefl i hi\n    rw [h] at this\n    linarith\n  have hpair : ({i, sg i} : Finset I) \u2286 s := by\n    intro x hx\n    simp only [Finset.mem_insert, Finset.mem_singleton] at hx\n    rcases hx with rfl | rfl\n    \u00b7 exact hi\n    \u00b7 exact hmem i hi\n  have hnn : \u2200 j \u2208 s, j \u2209 ({i, sg i} : Finset I) \u2192 (0:\u211d) \u2264 (f j - 1/2)^2 :=\n    fun j _ _ => sq_nonneg _\n  have hsub : \u2211 j \u2208 ({i, sg i} : Finset I), (f j - 1/2)^2 \u2264 \u2211 j \u2208 s, (f j - 1/2)^2 :=\n    Finset.sum_le_sum_of_subset_of_nonneg hpair hnn\n  have hval : \u2211 j \u2208 ({i, sg i} : Finset I), (f j - 1/2)^2\n      = (f i - 1/2)^2 + (f (sg i) - 1/2)^2 := by\n    rw [Finset.sum_insert (by simpa using (Ne.symm hne)), Finset.sum_singleton]\n  have hmirror : (f (sg i) - 1/2)^2 = (f i - 1/2)^2 := by\n    have := hrefl i hi\n    rw [this]; ring\n  rw [hval, hmirror] at hsub\n  linarith"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 65.7,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-aggregate-sees-one-displacement-198.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 53.9,
+  "declarations": [
+   {
+    "declaration": "msl_rh_aggregate_sees_one_displacement_198",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-aggregate-sees-one-displacement-198\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-aggregate-sees-one-displacement-198.lean\n  THEOREMS msl_rh_aggregate_sees_one_displacement_198\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T21:32:55Z"
+}

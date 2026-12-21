@@ -1,0 +1,5 @@
+ERRORS
+f.lean:94:24: error: Tactic `assumption` failed
+
+⊢ riemannZeta 1 = 0
+f.lean:97:0: info: 'compose_robin_bound_direct_T' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:166:0: info: 'dirichlet_eta_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:167:0: info: 'dirichlet_eta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:168:0: info: 'dirichlet_eta_factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

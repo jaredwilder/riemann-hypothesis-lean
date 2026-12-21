@@ -1,0 +1,17 @@
+ERRORS
+f.lean:1013:2: error: linarith failed to find a contradiction
+σ : ℝ
+h0 : 0 < σ
+h1 : σ < 1
+hs1 : ↑σ ≠ 1
+hre : 0 < (↑σ).re
+hEM : riemannZeta ↑σ = ∑ n ∈ Finset.range 1, 1 / (↑n + 1) ^ ↑σ + ↑1 ^ (1 - ↑σ) / (↑σ - 1) - ∑' (k : ℕ), emD (↑1 + ↑k) ↑σ
+hsum : Summable fun k => emD (↑1 + ↑k) ↑σ
+htail : 0 ≤ (∑' (k : ℕ), emD (↑1 + ↑k) ↑σ).re
+hz : riemannZeta ↑σ = 0
+hEM' : riemannZeta ↑σ = ↑(1 + 1 / (σ - 1)) - ∑' (k : ℕ), emD (↑1 + ↑k) ↑σ
+hval : 0 = 1 + 1 / (σ - 1) - (∑' (k : ℕ), emD (↑1 + ↑k) ↑σ).re
+hneg : 1 + 1 / (σ - 1) < 0
+⊢ False
+failed
+f.lean:1017:0: info: 'EM.RM01_zeta_real_unit_interval' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

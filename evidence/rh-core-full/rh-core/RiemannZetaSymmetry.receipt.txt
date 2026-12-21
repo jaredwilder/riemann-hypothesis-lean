@@ -1,0 +1,5 @@
+f.lean:84:0: info: 'riemannZeta_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:91:0: info: 'riemannZeta_im_eq_zero_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:97:0: info: 'riemannZeta_conj_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:114:0: info: 'riemannZeta_zero_four_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+re-checked independently by main session on lean_daemon, 2026-10-26; no sorry/admit/axiom/native_decide

@@ -1,0 +1,30 @@
+
+branch P, round seventy two -- THE FAILURE MODE IS THE DETECTOR.
+
+BN218's named case: a panel on which the enclosure of the modulus straddles zero, where the
+logarithm is unbounded and the rectangle rule has nothing to return.
+
+The repair turns that failure into the mechanism. Bisect any straddling panel. If the modulus is
+truly nonzero on it, the panel is compact and the modulus has a positive minimum, so bisection
+separates it from zero in finitely many steps. If a zero of the function sits ON the contour,
+bisection NEVER separates and the recursion hits its cap -- and on a contour whose abscissa lies
+strictly right of the critical line, a zero on the contour is exactly what the target forbids.
+
+So the instrument has three outcomes and all three are informative:
+  ENCLOSED            a certified interval for the integral
+  DEPTH_CAP at t      a zero of the function is localised on the contour, to the cap's width
+  (never)             silence
+
+ abscissa      T  panels   outcome
+     2.00    5.0      20   ENCLOSED [-0.5815988987, 0.2488149342]  contains quad: YES
+     0.75    5.0      20   ENCLOSED [-8.700384752, 2.018188385]  contains quad: YES
+     0.75   16.0      32   ENCLOSED [-25.55926281, 7.991615009]  contains quad: YES
+     0.50   16.0      32   DEPTH_CAP, a zero of the function is on the contour in [14.134708, 14.134710]
+
+DISCRIMINATING QUANTITY (law SA18): which outcome each abscissa returns, and where
+the cap fires.
+
+  FALSIFIER  MEASURE the outcome at the abscissa ON the line, where the first zero
+             sits at height 14.1347.
+             DEAD IF the instrument returns an enclosure there, since it would then
+             be enclosing the logarithm of something that vanishes on its contour.

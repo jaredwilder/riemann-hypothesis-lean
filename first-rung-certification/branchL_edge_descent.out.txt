@@ -1,0 +1,36 @@
+
+branch L, round three -- the reader's RESOLUTION as the left edge descends to the line.
+
+The reader L(a,T) = 2*pi * sum_{beta > a, 0 < gamma < T} (beta - a) is exactly zero for
+every a > 1/2 if and only if the target holds. So a measurement in the verified region
+establishes a THRESHOLD and never a verdict (law SC39). The threshold is the thing worth
+having and the campaign has never had one: how small a displacement can this reader see,
+at a given distance of the left edge from the line?
+
+MEASURED  the instrument floor |L| on real zeta, where truth is 0.
+DERIVED   d_min(a) = (a - 1/2) + floor/(2*pi), the smallest displacement whose signal
+          clears the floor at that edge.
+
+rectangle b = 3.0, T = 30.0; zeta ordinates below T: 14.13, 21.02, 25.01
+
+  a - 1/2        a     L(measured)   truth under RH    floor |L|      d_min
+   0.0500   0.5500     0.007254120      0.000000000    7.254e-03    0.05115
+   0.0200   0.5200     0.022292929      0.000000000    2.229e-02    0.02355
+   0.0100   0.5100     0.034462077      0.000000000    3.446e-02    0.01548
+   0.0050   0.5050     0.048724296      0.000000000    4.872e-02    0.01275
+   0.0020   0.5020     0.065398713      0.000000000    6.540e-02    0.01241
+   0.0010   0.5010     0.073036900      0.000000000    7.304e-02    0.01262
+
+DISCRIMINATING QUANTITY (law SA18), printed before any interpretation:
+  best resolution over the sweep : d_min = 0.01241 at a - 1/2 = 0.0020
+  floor at the closest edge      : 7.304e-02 at a - 1/2 = 0.0010
+  does the floor grow as the edge descends : YES
+
+  FALSIFIER  MEASURE d_min over the sweep.
+             DEAD IF d_min does not fall below the smallest edge offset tested,
+             i.e. if the floor alone already exceeds 2*pi times that offset.
+  FALSIFIER_VERDICT KILLED
+
+  THE READER ESTABLISHES A THRESHOLD, NEVER A VERDICT: every row above sits in a
+  region where the target is already verified, so a reading of zero is a
+  calibration of the instrument and not evidence about the target.

@@ -1,0 +1,15 @@
+   STEP 0 (SA15): verify the hand computation on the 2-root case
+      f=z     complex 6.0                    real 6.0                    diff 0.0
+      f=z^2   complex 17.9998                real 18.005                 diff 0.0052
+      predicted f=z^2 diff = 2(t^2+e^2) = 0.0052
+
+   STEP 1: f(z)=1/(z-x0), response order in t, x0 scanned
+      x0        t=1e-2 resp        t=1e-3 resp        t=1e-4 resp        order
+      2.0       0.0052125113       0.0050145313       0.0050125513       0.0084941
+      2.9       6.8646865          6.6686665          6.6666867          0.0063553
+      2.99      108.33333          206.35314          208.31334          -0.14198
+
+   READING: order ~0 means the response SATURATES (does not vanish with t) -- a witness
+   whose cross terms respond at zeroth order, which is what BN124 asks for.
+
+DONE

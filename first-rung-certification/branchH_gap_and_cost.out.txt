@@ -1,0 +1,14 @@
+   ARM (a): samples needed for a CORRECT count, as the displacement shrinks
+      d            expected   NP=50   NP=200  NP=800  min NP ok
+      0.1          2          2.0     2.0     2.0     50
+      0.01         2          2.0     2.0     2.0     50
+      0.001        2          2.0     2.0     2.0     50
+      0.0001       2          2.0     2.0     2.0     50
+
+   ARM (b): can the gap be widened? count in a disc holding k reflected pairs
+      pairs off-line   on-line count   off-line count   gap
+      1                1.0             2.0              1.0
+      2                2.0             4.0              2.0
+      3                3.0             6.0              3.0
+
+DONE

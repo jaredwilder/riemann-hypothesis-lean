@@ -1,0 +1,85 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-reflection-first-moment-witness-171",
+ "spec": {
+  "id": "rh-reflection-first-moment-witness-171",
+  "imports": "Mathlib",
+  "definitions": "\ntheorem refl_first_moment\n    {I : Type*} [DecidableEq I] (s : Finset I) (f : I \u2192 \u211d) (sg : \u2200 i \u2208 s, I)\n    (hmem : \u2200 i (hi : i \u2208 s), sg i hi \u2208 s)\n    (hinv : \u2200 i (hi : i \u2208 s), sg (sg i hi) (hmem i hi) = i)\n    (hrefl : \u2200 i (hi : i \u2208 s), f (sg i hi) = 1 - f i) :\n    \u2211 i \u2208 s, (f i - 1/2) = 0 := by\n  refine Finset.sum_involution sg ?_ ?_ hmem hinv\n  \u00b7 intro i hi\n    have := hrefl i hi\n    rw [this]\n    ring\n  \u00b7 intro i hi hne\n    intro hfix\n    apply hne\n    have h1 := hrefl i hi\n    rw [hfix] at h1\n    linarith\n\nnoncomputable def wf : Bool \u2192 \u211d := fun b => if b then 0.7 else 0.3\n\ntheorem wf_off_line : wf true \u2260 1/2 \u2227 wf false \u2260 1/2 := by\n  constructor\n  \u00b7 simp only [wf, if_pos]; norm_num\n  \u00b7 simp only [wf]; norm_num\n\ntheorem wf_reflects : \u2200 i : Bool, wf (!i) = 1 - wf i := by\n  intro i; cases i <;> \u00b7 simp only [wf]; norm_num\n",
+  "hypotheses": [],
+  "conclusion": "\u2211 i \u2208 (Finset.univ : Finset Bool), (wf i - 1/2) = 0 \u2227 (Finset.univ : Finset Bool).card = 2 \u2227 wf true \u2260 1/2",
+  "proof": "by\n  refine \u27e8?_, by decide, wf_off_line.1\u27e9\n  exact refl_first_moment _ wf (fun i _ => !i) (fun i _ => Finset.mem_univ _) (fun i _ => by simp) (fun i _ => wf_reflects i)"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 99.5,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-reflection-first-moment-witness-171.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 88.5,
+  "declarations": [
+   {
+    "declaration": "refl_first_moment",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "wf_off_line",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "wf_reflects",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   {
+    "declaration": "msl_rh_reflection_first_moment_witness_171",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-reflection-first-moment-witness-171\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-reflection-first-moment-witness-171.lean\n  THEOREMS msl_rh_reflection_first_moment_witness_171\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T19:24:12Z"
+}

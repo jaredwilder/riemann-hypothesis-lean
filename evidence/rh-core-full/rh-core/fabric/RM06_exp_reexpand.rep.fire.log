@@ -1,0 +1,42 @@
+ERRORS
+f.lean:8:114: error: unexpected token 'open'; expected 'lemma'
+f.lean:20:55: error: Type mismatch
+  L n * ‖w‖
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  ?m.175 ∈ nhds (NormedSpace.exp ℝ)
+of sort `Prop`
+f.lean:20:15: error: failed to synthesize instance of type class
+  NormedDivisionRing Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+f.lean:33:36: error: unsolved goals
+c : ℕ → ℝ
+hc : ∀ (n : ℕ), 0 ≤ c n
+L : ℕ → ℝ
+hL : ∀ (n : ℕ), 0 ≤ L n
+w : ℂ
+hs : Summable fun n => c n * Real.exp (L n * ‖w‖)
+hinner : ∀ (k : ℕ), Summable fun n => c n * (L n ^ k / ↑k.factorial)
+F : ℕ × ℕ → ℝ := fun p => c p.1 * (L p.1 ^ p.2 / ↑p.2.factorial) * ‖w‖ ^ p.2
+hF : F = fun p => c p.1 * (L p.1 ^ p.2 / ↑p.2.factorial) * ‖w‖ ^ p.2
+hF0 : 0 ≤ F
+hFrow : ∀ (n : ℕ), HasSum (fun k => F (n, k)) (c n * Real.exp (L n * ‖w‖))
+hFsum : Summable F
+G : ℕ × ℕ → ℂ := fun p => ↑(c p.1 * (L p.1 ^ p.2 / ↑p.2.factorial)) * w ^ p.2
+hG : G = fun p => ↑(c p.1 * (L p.1 ^ p.2 / ↑p.2.factorial)) * w ^ p.2
+p : ℕ × ℕ
+⊢ c p.1 * |L p.1 ^ p.2 / ↑p.2.factorial| * ‖w‖ ^ p.2 = c p.1 * (L p.1 ^ p.2 / ↑p.2.factorial) * ‖w‖ ^ p.2
+f.lean:40:55: error: Type mismatch
+  ↑(L n) * w
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  ?m.341 ∈ nhds (NormedSpace.exp ℂ)
+of sort `Prop`
+f.lean:40:15: error: failed to synthesize instance of type class
+  NormedDivisionRing Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+f.lean:60:0: info: 'RM06_exp_reexpand' depends on axioms: [propext, sorryAx, choice, Quot.sound]

@@ -1,0 +1,2 @@
+CLEAN (re-checked by oracle.sequitur.fabric watch on the pool)
+f.lean:88:0: info: 'band_glue_shardd' depends on axioms: [propext, Classical.choice, Quot.sound]

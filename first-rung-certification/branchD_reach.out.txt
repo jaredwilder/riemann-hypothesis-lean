@@ -1,0 +1,4 @@
+   one zeta evaluation: 0.1372 ms   -> 437236 evaluations in 60 s
+   budget 327927 evaluations per edge; d = 4*(T-1)/NP
+      T      NP        d certified      count            time
+      16.0   163963    0.000365936      -1.0319133e-14   76.6s

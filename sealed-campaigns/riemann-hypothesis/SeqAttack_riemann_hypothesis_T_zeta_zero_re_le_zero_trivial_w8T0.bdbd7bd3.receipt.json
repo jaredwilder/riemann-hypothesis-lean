@@ -1,0 +1,15 @@
+{
+ "verdict": {
+  "status": "SEALED",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "stmt_hash": "38a434618abc76156f7b767fab216746dc46dfb40bd7fa7c285a1f8527810d88",
+ "backend": "box:local-w8-c0",
+ "box_file": "oracle/sequitur/campaigns/riemann-hypothesis/bundles/local-w8-c0.lean",
+ "returncode": 0,
+ "found_in": "oracle/sequitur/campaigns/riemann-hypothesis/box-receipts/local-w8-c0.lean.T_zeta_zero_re_le_zero_trivial.local-w8-c0.json"
+}

@@ -1,0 +1,13 @@
+   contour count; EXPECTED printed beside every measurement (SA13)
+      separation   expected   NP=40        NP=80        NP=160       max err
+      1e-2          6          6.0          6.0          6.0          7.89933e-31
+      1e-6          6          6.0          6.0          6.0          3.15544e-30
+      1e-10         6          6.0          6.0          6.0          2.36848e-30
+      1e-15         6          6.0          6.0          6.0          3.15563e-30
+      1e-20         6          6.0          6.0          6.0          3.94434e-30
+
+   and a contour EXCLUDING the close pair: expected 4
+      sep 1e-2        expected 4         got 4.0            err 4.76972e-16
+      sep 1e-15       expected 4         got 4.0            err 6.24329e-16
+
+DONE

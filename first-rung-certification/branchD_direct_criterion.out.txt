@@ -1,0 +1,7 @@
+   informative regime, T = 16, N = 1, spacing rule NP = 4T/d
+      d          NP        A                  R = N - 2A       time
+      0.001      60000     1.413579858e-16    1.0              29.6s
+      0.0005     120000    6.043053895e-15    1.0              59.5s
+      Richardson A_ext = 1.19447498e-14       R = 1.0
+
+DONE

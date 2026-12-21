@@ -1,0 +1,59 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-correction-vanishes-213",
+ "spec": {
+  "id": "rh-correction-vanishes-213",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(r : \u211d)"
+  ],
+  "conclusion": "Filter.Tendsto (fun \u03b5 : \u211d => \u03b5^2/2 * Real.log r - \u03b5^2/2 * Real.log \u03b5 + \u03b5^2/4) (nhds 0) (nhds 0)",
+  "proof": "by\n  have hml : Continuous fun x : \u211d => x * Real.log x := Real.continuous_mul_log\n  have hfun : (fun \u03b5 : \u211d => \u03b5^2/2 * Real.log r - \u03b5^2/2 * Real.log \u03b5 + \u03b5^2/4)\n      = (fun \u03b5 : \u211d => \u03b5^2/2 * Real.log r - \u03b5/2 * (\u03b5 * Real.log \u03b5) + \u03b5^2/4) := by\n    funext \u03b5\n    ring\n  rw [hfun]\n  have hcont : Continuous\n      (fun \u03b5 : \u211d => \u03b5^2/2 * Real.log r - \u03b5/2 * (\u03b5 * Real.log \u03b5) + \u03b5^2/4) := by\n    exact ((continuous_pow 2).div_const 2 |>.mul continuous_const).sub\n      ((continuous_id.div_const 2).mul hml) |>.add ((continuous_pow 2).div_const 4)\n  have := hcont.tendsto 0\n  simpa using this"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 45.2,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-correction-vanishes-213.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 36.1,
+  "declarations": [
+   {
+    "declaration": "msl_rh_correction_vanishes_213",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-correction-vanishes-213\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-correction-vanishes-213.lean\n  THEOREMS msl_rh_correction_vanishes_213\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T22:37:28Z"
+}

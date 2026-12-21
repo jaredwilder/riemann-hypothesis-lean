@@ -1,0 +1,64 @@
+{
+ "schema": "oracle.msl.cable.v1",
+ "id": "rh-removal-lowers-sum-089",
+ "spec": {
+  "id": "rh-removal-lowers-sum-089",
+  "imports": "Mathlib",
+  "hypotheses": [
+   "(s : Finset Nat)",
+   "(f : Nat -> Real)",
+   "(hf : \u2200 i \u2208 s, 0 \u2264 f i)",
+   "(a : Nat)",
+   "(ha : a \u2208 s)",
+   "(hpos : 0 < f a)"
+  ],
+  "conclusion": "\u2211 i \u2208 s.erase a, f i < \u2211 i \u2208 s, f i",
+  "proof": "by\n  have h := Finset.sum_erase_add s f ha\n  have hnn : (0:Real) \u2264 \u2211 i \u2208 s.erase a, f i := Finset.sum_nonneg (fun i hi => hf i (Finset.mem_of_mem_erase hi))\n  linarith [h, hpos]"
+ },
+ "formal_status": "KERNEL_CHECKED",
+ "events": [],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "attempts": [
+  {
+   "tactic": "(supplied proof)",
+   "status": "VERIFIED",
+   "seconds": 90.7,
+   "errors": [],
+   "exitCode": 0,
+   "resource_limit": null
+  }
+ ],
+ "budget_history": [
+  {
+   "tier_seconds": 120.0,
+   "outcome": "KERNEL_CHECKED"
+  }
+ ],
+ "kernel_result": {
+  "status": "VERIFIED",
+  "file": "oracle/frontier_formalizer/cable/theorems/msl_rh-removal-lowers-sum-089.lean",
+  "backend": "wsl",
+  "project": "/root/erdosfire-bench/proofs",
+  "needsMathlib": true,
+  "exitCode": 0,
+  "seconds": 79.2,
+  "declarations": [
+   {
+    "declaration": "msl_rh_removal_lowers_sum_089",
+    "clean": true,
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   }
+  ],
+  "errors": []
+ },
+ "lean_result_block": "LEAN_RESULT rh-removal-lowers-sum-089\n  FORMAL_STATUS KERNEL_CHECKED\n  FILE oracle/frontier_formalizer/cable/theorems/msl_rh-removal-lowers-sum-089.lean\n  THEOREMS msl_rh_removal_lowers_sum_089\n  BACKEND wsl\n  AXIOMS Classical.choice, Quot.sound, propext\n  TACTIC (supplied proof)\n  BUDGET 120s:KERNEL_CHECKED\n  FAILURE NONE",
+ "timestamp": "2026-09-12T10:15:51Z"
+}

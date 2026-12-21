@@ -1,0 +1,6 @@
+CLEAN (re-checked by oracle.sequitur.fabric on the pool)
+f.lean:1481:0: info: 'hyc_tail_moments_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1482:0: info: 'hyc_moments_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+f.lean:1483:0: info: 'hardy_of_limitC' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+

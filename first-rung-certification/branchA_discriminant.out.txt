@@ -1,0 +1,24 @@
+   CONTROL FIRST: sign of the discriminant, one complex pair, imaginary part -> 0
+      imag        discriminant             sign     detects?
+      2.0         -4981151367.0            neg      YES
+      1.0         -559531.0622             neg      YES
+      0.5         -422.7656567             neg      YES
+      0.1         -0.179718994             neg      YES
+      0.01        -0.001328488718          neg      YES
+      0.001       -1.324356356e-5          neg      YES
+      1e-5        -1.324314672e-9          neg      YES
+
+   ALL-REAL arm: any negative here is a false alarm
+      cfg 0   discriminant 1712894499.0             ok
+      cfg 1   discriminant 1.55347738e+13           ok
+      cfg 2   discriminant 5.181606117e+12          ok
+      cfg 3   discriminant 2311401971.0             ok
+      cfg 4   discriminant 665.6089246              ok
+
+   and the MARGIN behaviour: does it go to 0 as the pair reaches the axis?
+      imag 0.1       |D| = 0.17971899              |D|/imag^2 = 17.9718994
+      imag 0.01      |D| = 0.0013284887            |D|/imag^2 = 13.28488718
+      imag 0.001     |D| = 1.3243564e-5            |D|/imag^2 = 13.24356356
+      imag 0.0001    |D| = 1.3243151e-7            |D|/imag^2 = 13.24315085
+
+DONE

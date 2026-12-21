@@ -1,0 +1,9 @@
+   FIXED: roots UNIFORM on [0,10] (same measure at every n), precision 400   (K811)
+      pair at        n=16   n=32   n=64   n=128  n=256   increments
+      EDGE  0.5      4      5      9      10     11      [1, 4, 1, 1]
+      CENTER 5.0     11     15     19     21     25      [4, 4, 2, 4]
+
+   READING: with the distribution held fixed, a constant increment is the log law and a
+   zero increment is the bounded refuter the dichotomy names.
+
+DONE

@@ -1,0 +1,2 @@
+CLEAN
+f.lean:5501:0: info: 'RM15_notRH_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
